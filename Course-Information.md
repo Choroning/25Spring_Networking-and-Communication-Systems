@@ -19,10 +19,9 @@
 
 ## 1. Instructor, Teaching Assistant, and Research Lab
 
-- **Instructor:** Prof. Si-bok Yu, an adjunct professor of the Department of Autonomous Mobility and a research fellow in the autonomous driving research division of the Korea Automotive Technology Institute (KATECH).
-- **Office:** Building 12, Korea Automotive Technology Institute
-- **Office Hours:** Weekdays after 6 p.m.
-- **Teaching Assistant:** 주철우, affiliated with the Department of Computer and Information Science, with the lab listed under the Computer Science major.
+- **Instructor:** Prof. Si-bok Yu (유시복)
+- **Teaching Assistant:** 주철우
+- **Office Hours:** Weekdays after 6 p.m., and the professor's office is Building 12, Korea Automotive Technology Institute.
 
 ---
 
@@ -30,29 +29,15 @@
 
 ## 2. Schedule and Class Format
 
-- **Department:** Department of Autonomous Mobility
-- **Shared Course:** The course is offered as a shared course, so there are syllabi under two codes, `DAMO423-00` and `DSC-211012`. The `DSC-211012` syllabus (a competency-based syllabus) lists the course category as major elective (211012), the operating university as Korea University Sejong Campus, the operating department as the Autonomous Driving Systems major, and the English course title as Networking and Communication Systems.
-- **Type:** Major elective
-- **Credits:** 3 (credits/theory/lab in the `DSC-211012` syllabus: 3/3/0)
-- **Class Time:** Saturday period 2
+- **Course Description:** This course covers wired in-vehicle communication and wireless communication linked with C-ITS, which are needed for the control, sensor processing, and software development of autonomous vehicles. Students study the need for, types, connection structures, and use of wired communication for vehicles with a focus on how to use CAN communication, as well as the concepts and types of vehicular wireless communication such as V2I and V2V, cooperative automated driving systems linked with C-ITS infrastructure, and the direction of development in future mobility. The course also introduces the major automotive research institutes of Korea, Japan, the United Kingdom, and France, and includes basic material so that students without background knowledge of communication can take it.
+- **Course Type:** Major Elective
+- **Department:** Department of Autonomous Mobility. As a shared course of the DSC Shared University (Daejeon-Sejong-Chungnam Regional Innovation Platform), it is also offered by the Autonomous Driving Systems major under `DSC-211012`.
+- **Prerequisites:** None
+- **Credits:** 3 (3 hours per week)
+- **Class Times:** Saturday period 2
 - **Classroom:** Accelerator ICT Convergence Building, Room 324
-- **Class Format:** The course ran as an online MOOC of the DSC shared university (Daejeon-Sejong-Chungnam Regional Innovation Platform), and each week's video lectures, divided into three sessions, were taken on the LMS operated by Chungnam National University.
-  - The activity types are lectures and quizzes.
-  - The `DSC-211012` syllabus allocates the class methods as 90% lectures and 10% experiments and lab exercises.
-- **Interaction Plan:** The instructor and students interact through weekly monitoring, individual guidance and meetings, email, and mentoring when needed, and students interact with each other through discussion and sharing of materials (`DSC-211012` syllabus).
-- **Course Description:** This course builds an understanding of wired communication and of wireless communication linked with C-ITS, which are essential to most jobs related to autonomous vehicles, such as control, sensor processing, and software development. Students study the need for, types, connection structures, and use of wired communication for autonomous vehicles as a whole, with a particular focus on how to use CAN communication, the most fundamental wired communication in vehicles. They study the concepts and types of wireless communication for autonomous vehicles, such as V2I between autonomous vehicles and infrastructure and V2V between vehicles, the concepts and use cases of cooperative automated driving systems linked with C-ITS infrastructure, and the direction of development in future mobility. The course also introduces the major automotive research institutes of Korea, Japan, the United Kingdom, and France. It includes basic material so that students without background knowledge of communication can take it, and some background knowledge for understanding the characteristics of the automotive industry, which students aiming for the automotive field need.
-- **Course Goals:** The `DSC-211012` syllabus states that students study in-vehicle communication and communication between the vehicle and the outside world as a whole, centered on autonomous driving, and sets the course goals as follows.
-  1. Understand the need for, types, and composition of wired and wireless communication systems for autonomous vehicles.
-  2. Understand wired in-vehicle communication networks such as CAN, FlexRay, and Ethernet and their application to autonomous driving system architectures.
-  3. Understand wireless communication technologies for vehicles such as WAVE, C-V2X, and CALM.
-  4. Understand the composition and direction of development of cooperative automated driving and C-ITS systems.
-- **Learning Goals:**
-  1. Acquire basic knowledge of networks and communication, and study the in-vehicle networks LIN, CAN, FlexRay, and Ethernet. Also study the concepts of the vehicular wireless communication networks WAVE, C-V2X, and DSRC and of CALM, the standard that links them.
-  2. Acquire knowledge of how wired and wireless networks are applied to vehicles and why they are needed. In particular, study the use of wired and wireless networks in the architecture of autonomous driving systems, and examine the situation in each country regarding how vehicle application services built on them are developing.
-- **Core Competency Weights in the `DSC-211012` Syllabus:** 25% ICT skill application, 35% systems thinking, 10% project execution, 10% convergent problem-solving, 10% creative innovation, and 10% career learning. Technical communication, community contribution, and aesthetic sensibility are 0%.
-- **Competency-Based Learning Goals:** Learning goal 1 corresponds to ICT skill application, and learning goal 2 to systems thinking. Project execution corresponds to the goal of examining the technical understanding and use of the CAN network, the most common and important wired network in vehicles, and convergent problem-solving corresponds to the goal of covering the functions that can be implemented in autonomous vehicles by using wired and wireless networks.
-- **Main Core Competency and Links to Other Courses:** Students build the competency in wired and wireless networks that is essential for implementing autonomous driving systems in vehicles. The course includes basic material on communication and networking so that students without background knowledge of communication can take it, and it includes basic, advanced, and hands-on material on CAN communication, regarded as the most frequently used and most important of the vehicle communication technologies.
-- **Prerequisites:** There is no recommended prerequisite or enrollment requirement.
+- **Class Format:** The course ran as an online MOOC of the DSC Shared University, and each week's video lectures were divided into three sessions. The activity types are lectures and quizzes, and the class methods are allocated as 90% lectures and 10% experiments and lab exercises.
+- **Course Website:** The video lectures were taken on the LMS operated by Chungnam National University.
 
 ---
 
@@ -67,8 +52,12 @@
 | Final Exam | 40% |
 | Assignments | 10% |
 
-- The weights follow the `DSC-211012` syllabus. No assessment method was entered in the `DAMO423-00` syllabus.
-- **Assignments:** The syllabus states that assignments are distributed as needed. Three assignments were given, and their handouts consist of essay questions on the material of weeks 2 and 3, weeks 4 and 5, and weeks 6, 7, and 8, respectively. The handouts and the assignment explanations are in [`Coursework`](Coursework/README.md).
+- **Grading:** Assessment scores are not disclosed.
+- **Assignments:** Assignments are distributed as needed, and three were given. Their handouts consist of essay questions on the material of weeks 2 and 3, weeks 4 and 5, and weeks 6, 7, and 8, respectively. The handouts and the assignment explanations are in the [`Coursework` index](Coursework/README.md).
+- **Midterm Exam:** Held as an online exam over 24 hours, from the release of the questions to the submission of the answers, 2025-04-26 (Sat) 18:00 ~ 04-27 (Sun) 18:00. It consisted of 10 written questions, including concept explanations, drawings, and a CRC calculation.
+- **Midterm Exam Scope:** from the `1주차 자율주행통신시스템` deck through the `7주차 자율주행통신시스템` deck, that is, Weeks 1-7.
+- **Final Exam:** Held in the same format as the midterm exam over 24 hours, 2025-06-13 (Fri) 18:00 ~ 06-14 (Sat) 18:00. It consisted of problems that compute a lane function, a steering angle, and a steering input CAN signal in turn from camera lane information given as CAN signals, and written questions on CAN frames, V2X message standards, and C-V2X.
+- **Final Exam Scope:** from the `9주차 자율주행통신시스템` deck through the `14주차 자율주행통신시스템` deck, that is, Weeks 9-14.
 
 ---
 
@@ -76,9 +65,7 @@
 
 ## 4. Course Policies
 
-- **Attendance:** Attendance is checked (the course is not exempt from attendance checks).
-- **Exam Proctoring:** Exams are not held without proctoring.
-- **Assessment Scores:** Assessment scores are not disclosed.
+- **Attendance:** Attendance is checked.
 
 ---
 
@@ -112,8 +99,5 @@
 
 | Type | Contents |
 |:-----|:-----|
-| Main Textbook | PPT lecture materials |
-| Lecture Materials | Weekly PPT and video materials provided by the instructor, and appendix materials introducing research institutes and the physical composition of autonomous vehicles |
+| Lecture Materials | Weekly PPT lecture materials (the main textbook) and video lectures provided by the instructor, and appendix materials introducing research institutes and the physical composition of autonomous vehicles |
 | Main Sources Cited in the Lecture Materials | KATECH materials, Networking for Control & Automation, Frost & Sullivan's Global Connected Car Market Outlook and Global Autonomous Driving Industry Outlook, C2C-CC reports, SAE J2735, SAE J3216, 3GPP TR 36.885, ITU-R M.2083, ISO TC204 WG14 materials, JARI AAI Summit presentations, the SIP-adus R&D Plan, U.S. Department of Transportation (U.S. DOT) materials, Bosch, IT Wiki, 모두의 네트워크 |
-
-- Neither syllabus lists designated books or references.
