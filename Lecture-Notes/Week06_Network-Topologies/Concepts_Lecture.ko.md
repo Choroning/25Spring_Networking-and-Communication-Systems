@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-16
 
 > **학습 목표:**
 > 1. 리피터, 허브, 브리지, 스위치, 라우터, 게이트웨이를 동작 계층과 기능으로 구분하고, 브리지의 다섯 동작을 예에 적용할 수 있다
@@ -89,7 +89,7 @@
 - 물리 계층(1계층) 장비이다.
 - 세그먼트를 단순히 연결하여 통신 거리를 늘리는 재생 장치이다. 전선 속을 지나는 신호는 거리에 따라 약해지고(감쇠) 모양이 일그러지므로, 리피터가 신호를 받아 원래의 세기와 모양으로 재생하여 다시 보낸다.
 - LAN의 한 세그먼트에서 다른 세그먼트로 전송 신호를 재생하여 송신한다.
-- 최근의 네트워크 장비들에는 리피터 기능이 기본으로 들어 있어 리피터를 따로 쓰는 일은 드물다.
+- 스위치 같은 네트워크 장비에는 리피터 기능이 기본으로 들어 있어 리피터를 따로 쓰는 일은 드물다.
 
 > **참고:** 리피터를 신호의 세기를 키우는 단순 증폭 장치(앰프)로 설명하는 경우가 있으나, 디지털 LAN의 리피터는 받은 신호에서 0과 1을 판별한 뒤 깨끗한 신호를 새로 만들어 내보내는 재생 장치이다. 앰프는 잡음까지 함께 키우지만, 리피터는 판별이 틀리지 않는 한 잡음을 다음 세그먼트로 넘기지 않는다(4주차의 앰프와 리피터).
 
@@ -150,7 +150,7 @@
 - 데이터 링크 계층(2계층) 장비이다.
 - 브리지와의 차이점은 처리 방식이다. 스위치는 프레임 전달을 전용 하드웨어(ASIC 같은 회로)로 처리하고, 브리지는 소프트웨어로 처리한다.
 - 그래서 스위치의 속도가 훨씬 빠르며, 제공하는 포트 수가 많고, 포트별로 속도를 지정할 수 있다.
-- 스위치는 브리지의 상위 호환 장비이므로, 최근에는 브리지를 따로 쓰지 않는다.
+- 스위치는 브리지의 상위 호환 장비이므로, 브리지를 따로 쓰는 일은 드물다.
 
 스위치는 어느 계층의 정보까지 보고 전달하는지에 따라 다음과 같이 나뉜다.
 
@@ -209,7 +209,7 @@ LAN과 MAN의 기술은 세 요소로 결정된다.
 
 **버스 토폴로지(bus topology)** 의 특징은 다음과 같다.
 
-- 전송 매체를 선형으로 배치한 가장 단순한 형태이며, 소규모 네트워크에 흔하다.
+- 전송 매체를 선형으로 배치한 가장 단순한 형태이며, 1980년대의 소규모 LAN에 흔했다.
 - 스위치나 리피터가 없다.
 - 스테이션들은 **탭(tap)** 을 통해 버스에 직접 연결된다. 탭은 케이블에 장치를 연결하는 접속 부품이다.
 - 한 스테이션이 전송하는 데이터는 전송 매체 전체를 통해 퍼져 나가며, 연결된 모든 스테이션이 받는다.
@@ -266,6 +266,8 @@ LAN과 MAN의 기술은 세 요소로 결정된다.
 - 속도가 느리며, 여러 노드를 지나오는 데이터는 많이 느려진다.
 - 새 노드를 추가하면 그만큼 더 느려진다.
 - 노드를 추가하거나 고장을 찾을 때 링 전체를 다루어야 하므로 네트워크의 유지 비용이 높다.
+
+> **참고:** **동축 버스와 링에서 스위치 이더넷으로.** 동축 케이블 버스 LAN과 링 LAN은 1990년대에 꼬임쌍선 스타 LAN으로 대체되었다. 10BASE-T(IEEE 802.3i-1990)는 각 스테이션을 꼬임쌍선으로 허브에 연결하여 버스를 물리적인 스타로 바꾸었고 [2], IEEE 802.3x-1997은 스위치 포트를 혼자 쓰는 스테이션이 송신과 수신을 동시에 하는 전이중(full duplex) 동작을 더했다 [3]. 스위치를 둔 스타에서는 케이블 고장이 버스나 링 전체가 아니라 스테이션 하나만 끊고, 스테이션들이 용량을 나누어 쓰지 않는다(3.3절). 토큰 링을 맡은 IEEE 802.5 작업 그룹은 2004년에 이미 휴면 상태였고 [4], 2008년 10월에 해산되었다 [5]. 차량도 높은 대역폭이 필요한 구간에서는 같은 방향을 따른다. 100BASE-T1(IEEE 802.3bw-2015)은 꼬임쌍선 한 쌍으로 100 Mbps를 전송하는 점대점 전이중 링크이다 [6]. 버스 토폴로지는 CAN(3주차)에 그대로 쓰인다.
 
 ### 1.9 스타 토폴로지
 
@@ -336,7 +338,7 @@ LAN과 MAN의 기술은 세 요소로 결정된다.
 
 *표 8. 대표적인 전송 매체의 특징*
 
-> **참고:** 광섬유를 점대점 링크에만 쓴다는 설명은 1990년대까지의 상황이다. 오늘날에는 광 신호를 수동 분배기로 나누어 하나의 광섬유를 여러 가입자가 나누어 쓰는 점대다점(point-to-multipoint) 방식인 수동형 광 네트워크(PON, passive optical network)가 가정용 광 인터넷(FTTH)에 널리 쓰인다 [2].
+> **참고:** 광섬유를 점대점 링크에만 쓴다는 설명은 1990년대까지의 상황이다. 그 뒤에는 광 신호를 수동 분배기로 나누어 하나의 광섬유를 여러 가입자가 나누어 쓰는 점대다점(point-to-multipoint) 방식인 수동형 광 네트워크(PON, passive optical network)가 가정용 광 인터넷(FTTH)에 쓰이게 되었고, ITU-T 권고 G.984.1(2008)이 기가비트급 PON의 일반 특성을 정한다 [7].
 
 매체와 토폴로지 사이에는 다음 상관성이 있다.
 
@@ -395,7 +397,7 @@ LAN의 전송 기술은 다음 세 종류이다.
 - 가장 가까운 수신기에서도 수신기가 허용하는 최대 세기보다 약해야 한다. 너무 강한 신호는 수신기의 회로를 포화시켜 왜곡을 만든다.
 - 이 조건을 각각의 스테이션에 대해 맞추어야 하고, 리피터나 앰프로 다른 부분과 연결된 네트워크 세그먼트 안에서도 맞추어야 한다.
 
-스테이션이 $N$개이면 송신자와 수신자의 쌍은 $N(N-1)$개이고, 이 모든 쌍에서 신호 세기가 허용 범위 안에 들어야 한다 [3]. 스테이션이 100개이면 $100 \times 99 = 9900$개의 쌍을 모두 만족시켜야 하므로, 멀티포인트 네트워크의 설계는 점대점 링크보다 훨씬 까다롭다.
+스테이션이 $N$개이면 송신자와 수신자의 쌍은 $N(N-1)$개이고, 이 모든 쌍에서 신호 세기가 허용 범위 안에 들어야 한다 [8]. 스테이션이 100개이면 $100 \times 99 = 9900$개의 쌍을 모두 만족시켜야 하므로, 멀티포인트 네트워크의 설계는 점대점 링크보다 훨씬 까다롭다.
 
 ### 2.2 기저대역 동축 케이블
 
@@ -446,7 +448,7 @@ T: terminator
 
 이름의 10은 전송 속도 10 Mbps를, BASE는 기저대역을, 끝의 숫자는 최대 세그먼트 길이를 대략 100 m 단위로 나타낸다(5는 500 m, 2는 185 m를 반올림한 200 m). 10BASE5는 굵고 단단한 동축 케이블을 써서 thick Ethernet, 10BASE2는 가는 케이블을 써서 thin Ethernet이라고도 부른다.
 
-> **참고:** 10BASE2의 네트워크 범위는 세그먼트 5개를 리피터 4개로 이은 경우 $185 \times 5 = 925$ m이며, 이를 약 1000 m로 적기도 한다. 10BASE5도 같은 방식으로 $500 \times 5 = 2500$ m이다 [4].
+> **참고:** 10BASE2의 네트워크 범위는 세그먼트 5개를 리피터 4개로 이은 경우 $185 \times 5 = 925$ m이며, 이를 약 1000 m로 적기도 한다. 10BASE5도 같은 방식으로 $500 \times 5 = 2500$ m이다 [9].
 
 기저대역 동축 케이블에는 다음 **트레이드오프(trade-off)** 가 있다.
 
@@ -531,7 +533,7 @@ T: terminator
 - FDM 없이 전송 매체의 전체 스펙트럼을 하나의 채널로 쓰는 아날로그 시그널링이다.
 - 버스 토폴로지에서 양방향으로 전송한다.
 - 모뎀 출력을 좁은 대역 안에 맞출 필요가 없으므로 광대역용 모뎀보다 단순하지만, 디지털 신호를 그대로 싣는 기저대역보다는 모뎀이 필요한 만큼 하드웨어 가격이 비싸다.
-- 성능과 가격 면에서 기저대역에 견줄 만한 수준이다 [3].
+- 성능과 가격 면에서 기저대역에 견줄 만한 수준이다 [8].
 
 ### 2.5 광섬유 버스
 
@@ -597,7 +599,7 @@ T: terminator
 - 리피터가 전송 권한을 얻으면, 스테이션으로부터 받은 비트를 다음 링크로 전달한다.
 - 이 동안에도 링에서 비트가 들어올 수 있으며, 다음과 같이 처리한다.
   - 자신이 송신하는 프레임이 한 바퀴 돌아온 것이면 스테이션에 전달한다. 스테이션은 이것으로 확인 응답을 점검하거나 프레임을 회수한다.
-  - 다른 스테이션의 패킷이면 버퍼에 넣어 두었다가 나중에 다시 보낸다. 링에 여러 패킷이 동시에 있을 수 있는 MAC 방식에서 생기는 경우이다 [3].
+  - 다른 스테이션의 패킷이면 버퍼에 넣어 두었다가 나중에 다시 보낸다. 링에 여러 패킷이 동시에 있을 수 있는 MAC 방식에서 생기는 경우이다 [8].
 
 **(3) 바이패스 상태(bypass state).** 오른쪽 그림처럼 신호가 리피터를 거치지 않고 지나간다. 스테이션이 꺼져 있거나 고장 났을 때 바이패스 릴레이가 작동한다.
 
@@ -723,7 +725,7 @@ T: terminator
 
 **StarLAN**은 꼬임쌍선 스타 LAN의 초기 규격으로, 다음과 같이 발전했다.
 
-- 1 Mbps로 시작했다. IEEE 802.3의 1BASE5 규격이다 [4].
+- 1 Mbps로 시작했다. IEEE 802.3의 1BASE5 규격이다 [9].
 - 이후 같은 스타 배선 방식이 10 Mbps와 100 Mbps를 거쳐 1 Gbps의 꼬임쌍선 이더넷(10BASE-T, 100BASE-TX, 1000BASE-T)으로 진화했다.
 - 기존 전화선을 그대로 쓰는 방식은 기술적 문제로 10 Mbps와 100 Mbps 수준까지만 발전했다. 전화선은 고속 전송용으로 만든 것이 아니어서 감쇠가 크고, 꼬임선이 빽빽하게 묶여 있으면 이웃 쌍 사이의 간섭(누화, cross-talk)이 생기기 때문이다. 더 높은 속도에는 더 좋은 등급의 케이블이 필요하다.
 
@@ -872,8 +874,8 @@ LAN 스위치는 프레임을 언제 내보내는지에 따라 두 종류로 나
 
 상업용 건물의 배선 표준은 다음과 같다.
 
-- **EIA/TIA-568** Commercial Building Telecommunications Cabling Standard: 미국의 상업용 건물 통신 배선 표준이며, 현재는 ANSI/TIA-568 시리즈로 이어진다 [5].
-- **ISO/IEC 11801**: 국제 표준이며, 현재의 판은 ISO/IEC 11801-1 "Information technology - Generic cabling for customer premises"이다 [6].
+- **EIA/TIA-568** Commercial Building Telecommunications Cabling Standard: 미국의 상업용 건물 통신 배선 표준이며, 이후 ANSI/TIA-568 시리즈로 이어졌다 [10].
+- **ISO/IEC 11801**: 국제 표준이며, 2017년 판은 ISO/IEC 11801-1 "Information technology - Generic cabling for customer premises"이다 [11].
 
 배선은 수직적인 스타 구조로 배치한다.
 
@@ -901,7 +903,7 @@ flowchart TB
 
 *그림 22. 구조화된 케이블 시스템의 계층적 스타 구조*
 
-그림 22처럼 구조화된 케이블 시스템은 장비실을 뿌리로 하는 2단계의 스타, 즉 트리 모양이다. TIA-568은 수평 케이블의 고정 배선을 최대 90 m로 하고, 양 끝의 패치 코드를 더한 전체 채널을 100 m 이하로 정한다 [5]. 3.1절에서 UTP의 스테이션과 허브 사이 거리가 약 100 m인 것과 같은 값이다. 배선이 표준화되어 있으므로, 나중에 허브를 스위치로 바꾸거나 전화 대신 이더넷을 쓰더라도 벽 속의 케이블을 다시 깔 필요가 없다.
+그림 22처럼 구조화된 케이블 시스템은 장비실을 뿌리로 하는 2단계의 스타, 즉 트리 모양이다. TIA-568은 수평 케이블의 고정 배선을 최대 90 m로 하고, 양 끝의 패치 코드를 더한 전체 채널을 100 m 이하로 정한다 [10]. 3.1절에서 UTP의 스테이션과 허브 사이 거리가 약 100 m인 것과 같은 값이다. 배선이 표준화되어 있으므로, 나중에 허브를 스위치로 바꾸거나 전화 대신 이더넷을 쓰더라도 벽 속의 케이블을 다시 깔 필요가 없다.
 
 ---
 
@@ -913,9 +915,9 @@ flowchart TB
 
 **HORIBA MIRA**는 영국의 자동차 연구 기관이다.
 
-- 1946년에 MIRA(Motor Industry Research Association)라는 이름의 정부 지원 자동차 산업 연구 기관으로 영국에서 설립되었다 [7].
+- 1946년에 MIRA(Motor Industry Research Association)라는 이름의 정부 지원 자동차 산업 연구 기관으로 영국에서 설립되었다 [12].
 - 엔지니어링 서비스, 기술 개발 컨설팅, 시험 인증 등의 업무를 수행한다.
-- 2015년에 일본의 계측 장비 기업 HORIBA가 MIRA를 인수하여 사명을 HORIBA MIRA로 바꾸었다 [7].
+- 2015년에 일본의 계측 장비 기업 HORIBA가 MIRA를 인수하여 사명을 HORIBA MIRA로 바꾸었다 [12].
 - 잉글랜드 중부의 워릭셔(Warwickshire) 주 너니턴(Nuneaton)에 있다. 버밍엄과 코번트리 인근이며, 런던 시내에서 북쪽으로 약 160 km 떨어져 있어 차로 2시간 정도 걸린다.
 
 ![그림 23. MIRA 테크놀로지 파크의 전경과 주요 수치](../../images/Week06_Appendix_p02.png)
@@ -932,9 +934,9 @@ HORIBA MIRA의 현황은 다음과 같다.
 
 - 다양한 산업 분야의 기업 고객을 대상으로 업무를 수행하며, 업무 비중은 자동차 분야가 75%, 국방 분야가 25%이다. 사업 분야는 자동차(automotive), 국방(defence), 건설과 농업용 같은 비도로 차량(off highway), 모터스포츠(motorsport)에 걸친다. 고객으로는 Airbus, Boeing, Bombardier 같은 항공 우주 기업, JCB, Caterpillar, Terex 같은 건설 장비 기업, Jaguar, Land Rover, Ford, Toyota, Volkswagen, Hyundai, Tata, Geely 같은 자동차 제조사, Bosch, ZF, Continental 같은 부품 기업, BAE Systems, Thales, Lockheed Martin, General Dynamics 같은 방산 기업, Red Bull Racing, Williams Martini Racing 같은 모터스포츠 팀, Innovate UK와 유럽 연합 같은 공공 기관이 있다.
 - 600명 이상의 직원이 39개의 주요 시험 장비를 가지고 다양한 형태의 시험 인증과 연구 개발 지원 업무를 수행한다.
-- 총 길이 약 100 km의 시험로를 갖춘 프루빙 그라운드를 보유하여 다양한 종류의 차량을 시험할 수 있다. 부지는 297 ha에 이른다 [7].
+- 총 길이 약 100 km의 시험로를 갖춘 프루빙 그라운드를 보유하여 다양한 종류의 차량을 시험할 수 있다. 부지는 297 ha에 이른다 [12].
 - MIRA 테크놀로지 파크(MTP)라는 자동차 기술 클러스터 단지를 영국 정부와 함께 구축하고 지원한다. 40여 개의 자동차 관련 기관, 업체, 대학이 입주하여 기술적, 상업적 시너지를 만든다.
-- 최근 자동차 산업의 흐름에 맞추어 친환경, 고효율 미래차 기술에 집중하여 연구하고 투자한다.
+- 자동차 산업의 흐름에 맞추어 친환경, 고효율 미래차 기술에 집중하여 연구하고 투자한다.
 
 ### 4.3 메인 프루빙 그라운드
 
@@ -1019,11 +1021,11 @@ N \cos\theta = mg, \qquad N \sin\theta = \frac{mv^2}{r}
 
 ### 4.5 CAV 시험장
 
-HORIBA MIRA는 최근 커넥티드 자율주행차(CAV, connected automated vehicle)를 위한 시험장인 ASSURED CAV를 건설했다. 전체 시설에는 약 1억 파운드가 투입되었다 [8].
+HORIBA MIRA는 커넥티드 자율주행차(CAV, connected automated vehicle)를 위한 시험장인 ASSURED CAV를 건설했다. 전체 시설에는 약 1억 파운드가 투입되었다 [13].
 
 - **CAV 시험장(HIGHWAY):** 직선로가 대형 원선회로에 연결된 형태이다. 지름 300 m의 평탄한 동적 플랫폼에서 차선과 교차로 표시를 자유롭게 바꾸어, 차로 합류, 차선 유지 보조, 충돌 회피 같은 ADAS와 자율주행 기능을 시나리오에 따라 차량의 제어 한계까지 시험한다.
-- **도심 자율주행 시험로(CITY):** 주차 건물, 교차로, 모의 건물, 통신 인프라 등으로 구성된, 제어할 수 있고 설정을 바꿀 수 있는 연결된 도심과 교외 주행 환경이다. 여러 형태의 교차로와 도로 시설물로 복잡한 자율주행 시스템과 교통 시나리오를 안전하게 반복 검증한다. 교차로의 신호등은 V2X 통신(유럽의 ITS-G5)으로 차량과 정보를 주고받는다 [8].
-- **주차 시험 건물(PARKING):** 여러 층의 주차 건물로, 좁은 시야, 좁은 공간의 기동, GPS 신호 단절을 재현하여 자동 발레 주차(automated valet parking) 시스템을 개발한다 [8].
+- **도심 자율주행 시험로(CITY):** 주차 건물, 교차로, 모의 건물, 통신 인프라 등으로 구성된, 제어할 수 있고 설정을 바꿀 수 있는 연결된 도심과 교외 주행 환경이다. 여러 형태의 교차로와 도로 시설물로 복잡한 자율주행 시스템과 교통 시나리오를 안전하게 반복 검증한다. 교차로의 신호등은 V2X 통신(유럽의 ITS-G5)으로 차량과 정보를 주고받는다 [13].
+- **주차 시험 건물(PARKING):** 여러 층의 주차 건물로, 좁은 시야, 좁은 공간의 기동, GPS 신호 단절을 재현하여 자동 발레 주차(automated valet parking) 시스템을 개발한다 [13].
 
 ![그림 26. ASSURED CAV의 고속도로 시험장과 도심 시험장](../../images/Week06_Appendix_p08.png)
 
@@ -1195,10 +1197,15 @@ HORIBA MIRA는 최근 커넥티드 자율주행차(CAV, connected automated vehi
 ## 참고 문헌
 
 1. IEEE, *IEEE Standard for Local and Metropolitan Area Networks: Media Access Control (MAC) Bridges*, IEEE Std 802.1D-2004, 2004.
-2. ITU-T, *Recommendation G.984.1: Gigabit-capable passive optical networks (GPON): General characteristics*, International Telecommunication Union, 2008.
-3. W. Stallings, *Data and Computer Communications*, 10th ed. Boston, MA, USA: Pearson, 2014.
-4. IEEE, *IEEE Standard for Ethernet*, IEEE Std 802.3-2022, 2022.
-5. Telecommunications Industry Association, *ANSI/TIA-568 Commercial Building Telecommunications Cabling Standard* series, Arlington, VA, USA.
-6. ISO/IEC 11801-1:2017, *Information technology - Generic cabling for customer premises - Part 1: General requirements*, International Organization for Standardization, 2017.
-7. HORIBA, Ltd., "HORIBA acquires UK based company MIRA Ltd.," news release, Jul. 14, 2015. https://www-origin.horiba.com/corporate-news/news/article/horiba-acquires-uk-based-company-mira-ltd-39703
-8. HORIBA MIRA, "HORIBA MIRA's ASSURED CAV is Now Open," HORIBA MIRA news. https://www.horiba-mira.com/?p=39649
+2. IEEE, *IEEE Standard for Local and Metropolitan Area Networks - System Considerations for Multi-segment 10 Mb/s Baseband Networks (Section 13) and Twisted-Pair Medium Attachment Unit (MAU) and Baseband Medium, Type 10BASE-T (Section 14)*, IEEE Std 802.3i-1990, 1990. https://standards.ieee.org/ieee/802.3i/1068/
+3. IEEE, *IEEE Standards for Local and Metropolitan Area Networks: Supplements to Carrier Sense Multiple Access With Collision Detection (CSMA/CD) Access Method and Physical Layer Specifications - Specification for 802.3 Full Duplex Operation and Physical Layer Specification for 100 Mb/s Operation on Two Pairs of Category 3 or Better Balanced Twisted Pair Cable (100BASE-T2)*, IEEE Std 802.3x-1997, 1997. https://standards.ieee.org/ieee/802.3x/1082/
+4. IEEE 802.5 Working Group, "IEEE 802.5 Web Site," Mar. 2004. https://www.ieee802.org/5/www8025org/
+5. P. Nikolich, "[802SEC] final tally+++30 day EC Email Ballot+++ to disband the IEEE 802.5 Working Group+++closed 27OCT2008+++," IEEE 802 Executive Committee mailing list, Oct. 29, 2008. https://ieee802.org/secmail/msg11243.html
+6. IEEE, *IEEE Standard for Ethernet Amendment 1: Physical Layer Specifications and Management Parameters for 100 Mb/s Operation over a Single Balanced Twisted Pair Cable (100BASE-T1)*, IEEE Std 802.3bw-2015, 2016. https://standards.ieee.org/ieee/802.3bw/5969/
+7. ITU-T, *Recommendation G.984.1: Gigabit-capable passive optical networks (GPON): General characteristics*, International Telecommunication Union, 2008.
+8. W. Stallings, *Data and Computer Communications*, 10th ed. Boston, MA, USA: Pearson, 2014.
+9. IEEE, *IEEE Standard for Ethernet*, IEEE Std 802.3-2022, 2022.
+10. Telecommunications Industry Association, *ANSI/TIA-568 Commercial Building Telecommunications Cabling Standard* series, Arlington, VA, USA.
+11. ISO/IEC 11801-1:2017, *Information technology - Generic cabling for customer premises - Part 1: General requirements*, International Organization for Standardization, 2017.
+12. HORIBA, Ltd., "HORIBA acquires UK based company MIRA Ltd.," news release, Jul. 14, 2015. https://www-origin.horiba.com/corporate-news/news/article/horiba-acquires-uk-based-company-mira-ltd-39703
+13. HORIBA MIRA, "HORIBA MIRA's ASSURED CAV is Now Open," HORIBA MIRA news. https://www.horiba-mira.com/?p=39649

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-12-16
 
 > **Learning Objectives:**
 > 1. Distinguish repeaters, hubs, bridges, switches, routers, and gateways by operating layer and function, and apply the five bridge operations to an example
@@ -89,7 +89,7 @@ The characteristics of a **repeater** are as follows.
 - It is a physical layer (layer 1) device.
 - It is a regenerating device that simply joins segments to extend the communication distance. A signal traveling along a wire weakens (attenuates) and becomes distorted with distance, so the repeater receives the signal, regenerates it to its original strength and shape, and sends it on.
 - It regenerates and retransmits the transmitted signal from one segment of a LAN to another segment.
-- Recent network equipment has the repeater function built in, so separate repeaters are rarely used.
+- Network equipment such as switches has the repeater function built in, so separate repeaters are rarely used.
 
 > **Note:** A repeater is sometimes described as a simple amplifier that boosts signal strength, but a repeater in a digital LAN is a regenerator that decides the 0s and 1s of the incoming signal and generates a clean new signal. An amplifier boosts the noise along with the signal, whereas a repeater does not pass noise on to the next segment as long as its decisions are correct (the amplifiers and repeaters of Week 4).
 
@@ -150,7 +150,7 @@ The characteristics of a **switch** are as follows.
 - It is a data link layer (layer 2) device.
 - The difference from a bridge is the processing method. A switch handles frame forwarding with dedicated hardware (circuits such as ASICs), while a bridge handles it in software.
 - A switch is therefore much faster, offers more ports, and allows the speed to be set per port.
-- Since a switch is an upward-compatible replacement for a bridge, separate bridges are no longer used.
+- Since a switch is an upward-compatible replacement for a bridge, separate bridges are rarely used.
 
 Switches are classified as follows according to how far up the layers they look before forwarding.
 
@@ -209,7 +209,7 @@ The four topologies in Figure 1 are as follows. A bus is a single cable with ter
 
 The characteristics of the **bus topology** are as follows.
 
-- It is the simplest form, with the transmission medium laid out linearly, and is common in small networks.
+- It is the simplest form, with the transmission medium laid out linearly, and was common in small LANs of the 1980s.
 - It has no switches or repeaters.
 - Stations attach directly to the bus through **taps**. A tap is a connection component that attaches a device to the cable.
 - Data transmitted by one station propagate through the entire transmission medium and are received by all attached stations.
@@ -266,6 +266,8 @@ The disadvantages of the ring topology are as follows.
 - It is slow, and data that pass through many nodes become much slower.
 - Adding a new node makes it correspondingly slower.
 - Adding nodes or locating faults requires dealing with the whole ring, so network maintenance costs are high.
+
+> **Note:** **From coaxial buses and rings to switched Ethernet.** Coaxial bus LANs and ring LANs gave way to twisted-pair star LANs in the 1990s. 10BASE-T (IEEE 802.3i-1990) connected each station to a hub over twisted pair, which turned the bus into a physical star [2], and IEEE 802.3x-1997 added full-duplex operation, in which a station with its own switch port sends and receives at the same time [3]. In a star with a switch, a cable fault cuts off one station rather than the whole bus or ring, and stations do not share capacity (Section 3.3). The IEEE 802.5 working group, responsible for token ring, was already in hibernation in 2004 [4] and was disbanded in October 2008 [5]. Vehicles follow the same direction where high bandwidth is needed. 100BASE-T1 (IEEE 802.3bw-2015) is a point-to-point full-duplex link that carries 100 Mbps over a single twisted pair [6]. The bus topology remains in use in CAN (Week 3).
 
 ### 1.9 Star Topology
 
@@ -336,7 +338,7 @@ The characteristics of representative media are as follows. The structure of eac
 
 *Table 8. Characteristics of representative transmission media*
 
-> **Note:** The statement that optical fiber is used only for point-to-point links reflects the situation up to the 1990s. Today, passive optical networks (PON), a point-to-multipoint method in which a passive splitter divides the optical signal so that several subscribers share one fiber, are widely used for home fiber Internet (FTTH) [2].
+> **Note:** The statement that optical fiber is used only for point-to-point links reflects the situation up to the 1990s. Since then, passive optical networks (PON), a point-to-multipoint method in which a passive splitter divides the optical signal so that several subscribers share one fiber, have come into use for home fiber Internet (FTTH), and ITU-T Recommendation G.984.1 (2008) defines the general characteristics of gigabit-capable PON [7].
 
 Media and topologies are related as follows.
 
@@ -395,7 +397,7 @@ The problems of multipoint links are as follows.
 - Even at the nearest receiver, it must be weaker than the maximum strength the receiver allows. An overly strong signal saturates the receiver circuit and causes distortion.
 - These conditions must be met for each station, and also within network segments connected to other parts through repeaters or amplifiers.
 
-With $N$ stations there are $N(N-1)$ sender-receiver pairs, and the signal strength must fall within the allowed range for all of them [3]. With 100 stations, all $100 \times 99 = 9900$ pairs must be satisfied, so designing a multipoint network is far more demanding than designing a point-to-point link.
+With $N$ stations there are $N(N-1)$ sender-receiver pairs, and the signal strength must fall within the allowed range for all of them [8]. With 100 stations, all $100 \times 99 = 9900$ pairs must be satisfied, so designing a multipoint network is far more demanding than designing a point-to-point link.
 
 ### 2.2 Baseband Coaxial Cable
 
@@ -446,7 +448,7 @@ Baseband Ethernet (Ethernet with baseband) became the basis of the IEEE 802.3 st
 
 In the names, 10 stands for the 10 Mbps data rate, BASE for baseband, and the final digit for the maximum segment length in units of roughly 100 m (5 for 500 m, and 2 for 185 m rounded to 200 m). 10BASE5 uses thick, stiff coaxial cable and is also called thick Ethernet, and 10BASE2 uses thin cable and is also called thin Ethernet.
 
-> **Note:** The network span of 10BASE2 is $185 \times 5 = 925$ m when five segments are joined by four repeaters, and this is sometimes given as about 1000 m. For 10BASE5, the same reasoning gives $500 \times 5 = 2500$ m [4].
+> **Note:** The network span of 10BASE2 is $185 \times 5 = 925$ m when five segments are joined by four repeaters, and this is sometimes given as about 1000 m. For 10BASE5, the same reasoning gives $500 \times 5 = 2500$ m [9].
 
 Baseband coaxial cable involves the following **trade-off**.
 
@@ -531,7 +533,7 @@ The photographs in Figure 7 show, from the left in the top row, a bundle of trun
 - It is analog signaling that uses the entire spectrum of the transmission medium as one channel, without FDM.
 - It transmits in both directions on a bus topology.
 - Since the modem output need not be confined to a narrow band, it is simpler than a broadband modem, but because a modem is needed, the hardware is more expensive than baseband, which carries the digital signal as it is.
-- In performance and cost, it is comparable to baseband [3].
+- In performance and cost, it is comparable to baseband [8].
 
 ### 2.5 Optical Fiber Bus
 
@@ -597,7 +599,7 @@ The three boxes in Figure 10 are, from the left, a repeater in the listen state,
 - When the repeater gains permission to transmit, it passes the bits received from the station onto the next link.
 - Bits may still arrive from the ring during this time, and they are handled as follows.
   - If they are the repeater's own frame returning after a trip around the ring, they are passed to the station. The station uses them to check the acknowledgment or to reclaim the frame.
-  - If they are another station's packet, they are buffered and sent later. This occurs with MAC schemes that allow several packets on the ring at once [3].
+  - If they are another station's packet, they are buffered and sent later. This occurs with MAC schemes that allow several packets on the ring at once [8].
 
 **(3) Bypass state.** As in the right drawing, the signal passes without going through the repeater. A bypass relay activates when the station is switched off or has failed.
 
@@ -723,7 +725,7 @@ In Figure 12, each of the five stations is connected to the hub by two twisted p
 
 **StarLAN** was an early specification for twisted-pair star LANs and evolved as follows.
 
-- It started at 1 Mbps. It is the 1BASE5 specification of IEEE 802.3 [4].
+- It started at 1 Mbps. It is the 1BASE5 specification of IEEE 802.3 [9].
 - The same star wiring later evolved through 10 Mbps and 100 Mbps to 1 Gbps twisted-pair Ethernet (10BASE-T, 100BASE-TX, 1000BASE-T).
 - Using existing telephone wire as it is developed only to the 10 Mbps and 100 Mbps level because of technical problems. Telephone wire was not made for high-speed transmission, so its attenuation is high, and when twisted pairs are densely bundled, interference between neighboring pairs (crosstalk) occurs. Higher speeds require better grades of cable.
 
@@ -872,8 +874,8 @@ For example, with $N = 16$ the coupler uses 12.04 dB, and subtracting the 9 dB f
 
 The cabling standards for commercial buildings are as follows.
 
-- **EIA/TIA-568** Commercial Building Telecommunications Cabling Standard: the U.S. telecommunications cabling standard for commercial buildings, now continued as the ANSI/TIA-568 series [5].
-- **ISO/IEC 11801**: the international standard, whose current edition is ISO/IEC 11801-1 "Information technology - Generic cabling for customer premises" [6].
+- **EIA/TIA-568** Commercial Building Telecommunications Cabling Standard: the U.S. telecommunications cabling standard for commercial buildings, later continued as the ANSI/TIA-568 series [10].
+- **ISO/IEC 11801**: the international standard, whose 2017 edition is ISO/IEC 11801-1 "Information technology - Generic cabling for customer premises" [11].
 
 The cabling is laid out in a hierarchical star structure.
 
@@ -901,7 +903,7 @@ flowchart TB
 
 *Figure 22. Hierarchical star structure of a structured cabling system*
 
-As Figure 22 shows, a structured cabling system is a two-level star rooted at the equipment room, that is, a tree. TIA-568 limits the fixed wiring of a horizontal cable to at most 90 m and the whole channel, including the patch cords at both ends, to 100 m or less [5]. This is the same value as the station-to-hub distance of about 100 m for UTP in Section 3.1. Because the cabling is standardized, the cables in the walls do not need to be laid again even if a hub is later replaced by a switch or Ethernet is used instead of telephones.
+As Figure 22 shows, a structured cabling system is a two-level star rooted at the equipment room, that is, a tree. TIA-568 limits the fixed wiring of a horizontal cable to at most 90 m and the whole channel, including the patch cords at both ends, to 100 m or less [10]. This is the same value as the station-to-hub distance of about 100 m for UTP in Section 3.1. Because the cabling is standardized, the cables in the walls do not need to be laid again even if a hub is later replaced by a switch or Ethernet is used instead of telephones.
 
 ---
 
@@ -913,9 +915,9 @@ As Figure 22 shows, a structured cabling system is a two-level star rooted at th
 
 **HORIBA MIRA** is an automotive research institute in the United Kingdom.
 
-- It was founded in the United Kingdom in 1946 as a government-funded automotive industry research body named MIRA (Motor Industry Research Association) [7].
+- It was founded in the United Kingdom in 1946 as a government-funded automotive industry research body named MIRA (Motor Industry Research Association) [12].
 - It provides engineering services, technology development consulting, testing and certification, and similar work.
-- In 2015, the Japanese measurement equipment company HORIBA acquired MIRA and renamed it HORIBA MIRA [7].
+- In 2015, the Japanese measurement equipment company HORIBA acquired MIRA and renamed it HORIBA MIRA [12].
 - It is located in Nuneaton, Warwickshire, in central England. It is near Birmingham and Coventry, about 160 km north of central London, about two hours by car.
 
 ![Figure 23. Aerial view and key figures of MIRA Technology Park](../../images/Week06_Appendix_p02.png)
@@ -932,9 +934,9 @@ The current status of HORIBA MIRA is as follows.
 
 - It works for corporate customers in a variety of industries, with the automotive sector accounting for 75% of the work and the defense sector for 25%. Its business areas span automotive, defence, off-highway vehicles such as construction and agricultural machines, and motorsport. Its customers include aerospace companies such as Airbus, Boeing, and Bombardier; construction equipment companies such as JCB, Caterpillar, and Terex; vehicle manufacturers such as Jaguar, Land Rover, Ford, Toyota, Volkswagen, Hyundai, Tata, and Geely; suppliers such as Bosch, ZF, and Continental; defense companies such as BAE Systems, Thales, Lockheed Martin, and General Dynamics; motorsport teams such as Red Bull Racing and Williams Martini Racing; and public bodies such as Innovate UK and the European Union.
 - More than 600 employees, with 39 major test facilities, carry out various forms of testing, certification, and R&D support.
-- It has a proving ground with test tracks totaling about 100 km, allowing many types of vehicles to be tested. The site covers 297 ha [7].
+- It has a proving ground with test tracks totaling about 100 km, allowing many types of vehicles to be tested. The site covers 297 ha [12].
 - Together with the UK government, it built and supports an automotive technology cluster called MIRA Technology Park (MTP). Some 40 automotive institutions, companies, and universities are located there, creating technical and commercial synergy.
-- In line with recent trends in the automotive industry, it focuses its research and investment on eco-friendly, high-efficiency future vehicle technologies.
+- In line with trends in the automotive industry, it focuses its research and investment on eco-friendly, high-efficiency future vehicle technologies.
 
 ### 4.3 Main Proving Ground
 
@@ -1019,11 +1021,11 @@ On ceramic tiles, the braking distance from 80 km/h far exceeds the 100 m length
 
 ### 4.5 CAV Test Facility
 
-HORIBA MIRA recently built ASSURED CAV, a test facility for connected automated vehicles (CAV). About £100 million was invested in the whole facility [8].
+HORIBA MIRA built ASSURED CAV, a test facility for connected automated vehicles (CAV). About £100 million was invested in the whole facility [13].
 
 - **CAV test area (HIGHWAY):** A straight track connected to a large circular area. On a level dynamic platform 300 m in diameter, lane and junction markings can be reconfigured freely to test ADAS and automated driving functions, such as merging, lane assist, and collision avoidance, scenario by scenario up to the limit of the vehicle's controllability.
-- **Urban automated driving test track (CITY):** A controllable, configurable, connected urban and suburban driving environment made up of a parking building, junctions, mock buildings, communication infrastructure, and so on. A variety of junction types and street furniture allow complex automated driving systems and traffic scenarios to be validated repeatedly and safely. The traffic lights at the junctions exchange information with vehicles by V2X communication (ITS-G5 in Europe) [8].
-- **Parking test building (PARKING):** A multi-story car park that reproduces restricted visibility, tight maneuvers, and GPS signal loss for developing automated valet parking systems [8].
+- **Urban automated driving test track (CITY):** A controllable, configurable, connected urban and suburban driving environment made up of a parking building, junctions, mock buildings, communication infrastructure, and so on. A variety of junction types and street furniture allow complex automated driving systems and traffic scenarios to be validated repeatedly and safely. The traffic lights at the junctions exchange information with vehicles by V2X communication (ITS-G5 in Europe) [13].
+- **Parking test building (PARKING):** A multi-story car park that reproduces restricted visibility, tight maneuvers, and GPS signal loss for developing automated valet parking systems [13].
 
 ![Figure 26. Highway and city test areas of ASSURED CAV](../../images/Week06_Appendix_p08.png)
 
@@ -1195,10 +1197,15 @@ The left of Figure 26 is an aerial photograph of the highway test area (ASSURED 
 ## References
 
 1. IEEE, *IEEE Standard for Local and Metropolitan Area Networks: Media Access Control (MAC) Bridges*, IEEE Std 802.1D-2004, 2004.
-2. ITU-T, *Recommendation G.984.1: Gigabit-capable passive optical networks (GPON): General characteristics*, International Telecommunication Union, 2008.
-3. W. Stallings, *Data and Computer Communications*, 10th ed. Boston, MA, USA: Pearson, 2014.
-4. IEEE, *IEEE Standard for Ethernet*, IEEE Std 802.3-2022, 2022.
-5. Telecommunications Industry Association, *ANSI/TIA-568 Commercial Building Telecommunications Cabling Standard* series, Arlington, VA, USA.
-6. ISO/IEC 11801-1:2017, *Information technology - Generic cabling for customer premises - Part 1: General requirements*, International Organization for Standardization, 2017.
-7. HORIBA, Ltd., "HORIBA acquires UK based company MIRA Ltd.," news release, Jul. 14, 2015. https://www-origin.horiba.com/corporate-news/news/article/horiba-acquires-uk-based-company-mira-ltd-39703
-8. HORIBA MIRA, "HORIBA MIRA's ASSURED CAV is Now Open," HORIBA MIRA news. https://www.horiba-mira.com/?p=39649
+2. IEEE, *IEEE Standard for Local and Metropolitan Area Networks - System Considerations for Multi-segment 10 Mb/s Baseband Networks (Section 13) and Twisted-Pair Medium Attachment Unit (MAU) and Baseband Medium, Type 10BASE-T (Section 14)*, IEEE Std 802.3i-1990, 1990. https://standards.ieee.org/ieee/802.3i/1068/
+3. IEEE, *IEEE Standards for Local and Metropolitan Area Networks: Supplements to Carrier Sense Multiple Access With Collision Detection (CSMA/CD) Access Method and Physical Layer Specifications - Specification for 802.3 Full Duplex Operation and Physical Layer Specification for 100 Mb/s Operation on Two Pairs of Category 3 or Better Balanced Twisted Pair Cable (100BASE-T2)*, IEEE Std 802.3x-1997, 1997. https://standards.ieee.org/ieee/802.3x/1082/
+4. IEEE 802.5 Working Group, "IEEE 802.5 Web Site," Mar. 2004. https://www.ieee802.org/5/www8025org/
+5. P. Nikolich, "[802SEC] final tally+++30 day EC Email Ballot+++ to disband the IEEE 802.5 Working Group+++closed 27OCT2008+++," IEEE 802 Executive Committee mailing list, Oct. 29, 2008. https://ieee802.org/secmail/msg11243.html
+6. IEEE, *IEEE Standard for Ethernet Amendment 1: Physical Layer Specifications and Management Parameters for 100 Mb/s Operation over a Single Balanced Twisted Pair Cable (100BASE-T1)*, IEEE Std 802.3bw-2015, 2016. https://standards.ieee.org/ieee/802.3bw/5969/
+7. ITU-T, *Recommendation G.984.1: Gigabit-capable passive optical networks (GPON): General characteristics*, International Telecommunication Union, 2008.
+8. W. Stallings, *Data and Computer Communications*, 10th ed. Boston, MA, USA: Pearson, 2014.
+9. IEEE, *IEEE Standard for Ethernet*, IEEE Std 802.3-2022, 2022.
+10. Telecommunications Industry Association, *ANSI/TIA-568 Commercial Building Telecommunications Cabling Standard* series, Arlington, VA, USA.
+11. ISO/IEC 11801-1:2017, *Information technology - Generic cabling for customer premises - Part 1: General requirements*, International Organization for Standardization, 2017.
+12. HORIBA, Ltd., "HORIBA acquires UK based company MIRA Ltd.," news release, Jul. 14, 2015. https://www-origin.horiba.com/corporate-news/news/article/horiba-acquires-uk-based-company-mira-ltd-39703
+13. HORIBA MIRA, "HORIBA MIRA's ASSURED CAV is Now Open," HORIBA MIRA news. https://www.horiba-mira.com/?p=39649
