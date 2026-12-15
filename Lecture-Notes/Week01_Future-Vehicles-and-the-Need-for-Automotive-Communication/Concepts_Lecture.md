@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-26
+> **Last Updated:** 2026-12-16
 
 > **Learning Objectives:**
 > 1. Explain the four keywords of the future vehicle industry, C.A.S.E., and interpret the market outlook of each area together with its source
@@ -773,7 +773,7 @@ Before that, the United States had tried to mandate WAVE-based connected cars. I
 
 *Table 26. U.S. connected automated driving milestones (2015 plan)*
 
-**Europe.** In March 2020 Europe extended the ITS frequency band from a 70 MHz bandwidth to an 80 MHz bandwidth. In January 2019 an EC delegated regulation mandating ITS-G5 (WAVE) was submitted as the legal basis for promoting C-ITS deployment on European roads, but it was finally rejected by the Council of the EU in July 2019. A new regulation that would also include C-V2X was then expected to be enacted in 2021.
+**Europe.** In March 2019 the European Commission adopted a delegated regulation as the legal basis for promoting C-ITS deployment on European roads, but it was rejected after the Council of the EU objected in July 2019 [31]. The spectrum implementing decision of October 2020 widened the safety-related ITS band from 5.875-5.905 GHz to 5.875-5.935 GHz without naming a technology, and described ITS-G5 and LTE-V2X as two competing technologies [32].
 
 > **Definition:** **ITS-G5** is the European vehicle communication standard defined by the European standards body ETSI on the basis of IEEE 802.11p. It belongs to the same family of technology as WAVE in the United States.
 
@@ -781,7 +781,7 @@ Before that, the United States had tried to mandate WAVE-based connected cars. I
 
 ### 3.8 Connected Car Policy in Korea
 
-In 2016 Korea allocated 70 MHz of the 5.9 GHz band (5.855-5.925 GHz) for ITS use but did not specify the communication method [31]. The C-ITS infrastructure plan included in the social overhead capital (SOC) digitalization projects of the Korean New Deal in July 2020 announced that C-ITS would be installed on 2,085 km, half of the national expressways, by 2022, and on the entire 4,075 km by 2025 [32].
+In 2016 Korea allocated 70 MHz of the 5.9 GHz band (5.855-5.925 GHz) for ITS use but did not specify the communication method [33]. The C-ITS infrastructure plan included in the social overhead capital (SOC) digitalization projects of the Korean New Deal in July 2020 announced that C-ITS would be installed on 2,085 km, half of the national expressways, by 2022, and on the entire 4,075 km by 2025 [34].
 
 The procedure for deciding the communication method was planned as follows.
 
@@ -790,7 +790,7 @@ The procedure for deciding the communication method was planned as follows.
 3. **Selection:** After the LTE-V2X demonstration, a dual-mode pilot project using both WAVE and LTE-V2X (a 2,000 km section) compares performance in 2023, and then a single V2X communication method is selected.
 4. **Deployment:** From 2024, the main C-ITS infrastructure deployment project proceeds based on the selected method.
 
-> **Note:** For the pilot projects of the two methods, in March 2022 the lower 20 MHz of the 70 MHz was assigned to LTE-V2X and the upper 30 MHz to WAVE, with the 20 MHz between them kept as a guard band to prevent interference between the two technologies [31]. Then, in December 2023, the Ministry of Science and ICT and the Ministry of Land, Infrastructure and Transport, following the recommendation of an expert committee, chose LTE-V2X as the single communication method for C-ITS and announced follow-up measures such as revising the technical standards [33].
+> **Note:** For the pilot projects of the two methods, in March 2022 the lower 20 MHz of the 70 MHz was assigned to LTE-V2X and the upper 30 MHz to WAVE, with the 20 MHz between them kept as a guard band to prevent interference between the two technologies [33]. Then, in December 2023, the Ministry of Science and ICT and the Ministry of Land, Infrastructure and Transport, following the recommendation of an expert committee, chose LTE-V2X as the single communication method for C-ITS and announced follow-up measures such as revising the technical standards [35].
 
 ![Figure 10. Components of Korean C-ITS and the pilot operation section](../../images/Week01_p89.png)
 
@@ -1004,6 +1004,8 @@ Connect each situation with the concept that serves as the basis for judgment.
 28. Federal Communications Commission, *Use of the 5.850-5.925 GHz Band*, First Report and Order, FCC 20-164, ET Docket No. 19-138, Nov. 2020.
 29. Federal Communications Commission, *Use of the 5.850-5.925 GHz Band*, Second Report and Order, FCC 24-123, ET Docket No. 19-138, Nov. 2024.
 30. NHTSA, "Federal Motor Vehicle Safety Standards; V2V Communications," withdrawal of notice of proposed rulemaking, *Federal Register*, vol. 88, no. 222, pp. 80685-80686, Nov. 20, 2023.
-31. 과학기술정보통신부, 국토교통부, "자율주행 시대를 앞당기기 위해 과기정통부와 국토부 맞손," 보도자료, 2022년 3월 16일.
-32. 관계부처 합동, "한국판 뉴딜 종합계획," 2020년 7월.
-33. 김병욱, "정부, 지능형 교통체계 통신방식 'LTE-V2X'로 통합 추진," *뉴데일리*, 2023년 12월 12일.
+31. European Parliament, "2019/2651(DEA): Deployment and operational use of cooperative intelligent transport systems," Legislative Observatory. https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2019/2651(DEA)
+32. European Commission, "Commission Implementing Decision (EU) 2020/1426 of 7 October 2020 on the harmonised use of radio spectrum in the 5 875-5 935 MHz frequency band for safety-related applications of intelligent transport systems (ITS) and repealing Decision 2008/671/EC," *Official Journal of the European Union*, L 328, p. 19, Oct. 9, 2020.
+33. 과학기술정보통신부, 국토교통부, "자율주행 시대를 앞당기기 위해 과기정통부와 국토부 맞손," 보도자료, 2022년 3월 16일.
+34. 관계부처 합동, "한국판 뉴딜 종합계획," 2020년 7월.
+35. 김병욱, "정부, 지능형 교통체계 통신방식 'LTE-V2X'로 통합 추진," *뉴데일리*, 2023년 12월 12일.

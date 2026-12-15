@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-16
 
 > **학습 목표:**
 > 1. 미래차 산업의 네 키워드 C.A.S.E.의 뜻을 설명하고, 각 분야의 시장 전망을 출처와 함께 해석할 수 있다
@@ -773,7 +773,7 @@ C-V2X의 직접 통신(PC5)과 WAVE(DSRC)는 모두 5.9 GHz 대역을 쓴다(일
 
 *표 26. 미국의 커넥티드 자율주행 이정표 (2015년 계획)*
 
-**유럽.** 유럽은 2020년 3월에 ITS 주파수 대역을 70 MHz 대역폭에서 80 MHz 대역폭으로 확장했다. 2019년 1월에는 유럽 도로에서 C-ITS 구축을 촉진할 법적 기반으로 ITS-G5(WAVE)를 강제하는 EC 위임 규정(delegated regulation)이 제출되었으나, 2019년 7월 EU 각료이사회에서 최종 부결되었다. 이후 C-V2X까지 포함하는 새로운 규정을 2021년에 제정할 예정이었다.
+**유럽.** 유럽연합 집행위원회는 2019년 3월에 유럽 도로의 C-ITS 구축을 촉진할 법적 기반으로 위임 규정(delegated regulation)을 채택했으나, 2019년 7월 EU 각료이사회의 반대로 폐기되었다 [31]. 2020년 10월의 주파수 시행 결정은 안전 관련 ITS 대역을 5.875\~5.905 GHz에서 5.875\~5.935 GHz로 넓히면서 기술을 지정하지 않았고, ITS-G5와 LTE-V2X를 경쟁하는 두 기술로 적었다 [32].
 
 > **용어 정의:** **ITS-G5**는 IEEE 802.11p를 바탕으로 유럽 표준화 기구 ETSI가 정한 유럽의 차량 통신 표준이다. 미국의 WAVE와 같은 계열의 기술이다.
 
@@ -781,7 +781,7 @@ C-V2X의 직접 통신(PC5)과 WAVE(DSRC)는 모두 5.9 GHz 대역을 쓴다(일
 
 ### 3.8 한국의 커넥티드카 정책
 
-한국은 2016년에 5.9 GHz 대역(5.855\~5.925 GHz)의 70 MHz를 ITS 용도로 할당했으나 통신 방식은 지정하지 않았다 [31]. 2020년 7월 한국판 뉴딜의 사회간접자본(SOC) 디지털화 사업에 포함된 C-ITS 인프라 구축 계획은 2022년까지 전국 고속국도의 절반에 해당하는 2,085 km에, 2025년까지 전 구간인 4,075 km에 C-ITS를 설치하겠다고 발표했다 [32].
+한국은 2016년에 5.9 GHz 대역(5.855\~5.925 GHz)의 70 MHz를 ITS 용도로 할당했으나 통신 방식은 지정하지 않았다 [33]. 2020년 7월 한국판 뉴딜의 사회간접자본(SOC) 디지털화 사업에 포함된 C-ITS 인프라 구축 계획은 2022년까지 전국 고속국도의 절반에 해당하는 2,085 km에, 2025년까지 전 구간인 4,075 km에 C-ITS를 설치하겠다고 발표했다 [34].
 
 통신 방식을 정하기 위한 절차는 다음과 같이 계획되었다.
 
@@ -790,7 +790,7 @@ C-V2X의 직접 통신(PC5)과 WAVE(DSRC)는 모두 5.9 GHz 대역을 쓴다(일
 3. **선정:** LTE-V2X 실증이 끝나면 2023년에 WAVE와 LTE-V2X를 함께 쓰는 듀얼 모드 시범 사업(2,000 km 구간)으로 성능을 비교한 뒤 단일 V2X 통신 방식을 선정한다.
 4. **구축:** 2024년부터 선정된 통신 방식을 기반으로 C-ITS 인프라 구축 본사업을 진행한다.
 
-> **참고:** 두 방식의 시범 사업을 위해 2022년 3월에 70 MHz 가운데 하위 20 MHz는 LTE-V2X, 상위 30 MHz는 WAVE에 배치하고, 사이의 20 MHz는 두 기술 사이의 간섭을 막는 보호 대역으로 두었다 [31]. 이후 과학기술정보통신부와 국토교통부는 2023년 12월에 전문가 위원회의 제안에 따라 C-ITS의 단일 통신 방식을 LTE-V2X로 정하고 기술 기준 개정 등 후속 조치를 예고했다 [33].
+> **참고:** 두 방식의 시범 사업을 위해 2022년 3월에 70 MHz 가운데 하위 20 MHz는 LTE-V2X, 상위 30 MHz는 WAVE에 배치하고, 사이의 20 MHz는 두 기술 사이의 간섭을 막는 보호 대역으로 두었다 [33]. 이후 과학기술정보통신부와 국토교통부는 2023년 12월에 전문가 위원회의 제안에 따라 C-ITS의 단일 통신 방식을 LTE-V2X로 정하고 기술 기준 개정 등 후속 조치를 예고했다 [35].
 
 ![그림 10. 한국 C-ITS의 구성 요소와 시범 운행 구간](../../images/Week01_p89.png)
 
@@ -1004,6 +1004,8 @@ flowchart LR
 28. Federal Communications Commission, *Use of the 5.850-5.925 GHz Band*, First Report and Order, FCC 20-164, ET Docket No. 19-138, Nov. 2020.
 29. Federal Communications Commission, *Use of the 5.850-5.925 GHz Band*, Second Report and Order, FCC 24-123, ET Docket No. 19-138, Nov. 2024.
 30. NHTSA, "Federal Motor Vehicle Safety Standards; V2V Communications," withdrawal of notice of proposed rulemaking, *Federal Register*, vol. 88, no. 222, pp. 80685-80686, Nov. 20, 2023.
-31. 과학기술정보통신부, 국토교통부, "자율주행 시대를 앞당기기 위해 과기정통부와 국토부 맞손," 보도자료, 2022년 3월 16일.
-32. 관계부처 합동, "한국판 뉴딜 종합계획," 2020년 7월.
-33. 김병욱, "정부, 지능형 교통체계 통신방식 'LTE-V2X'로 통합 추진," *뉴데일리*, 2023년 12월 12일.
+31. European Parliament, "2019/2651(DEA): Deployment and operational use of cooperative intelligent transport systems," Legislative Observatory. https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2019/2651(DEA)
+32. European Commission, "Commission Implementing Decision (EU) 2020/1426 of 7 October 2020 on the harmonised use of radio spectrum in the 5 875-5 935 MHz frequency band for safety-related applications of intelligent transport systems (ITS) and repealing Decision 2008/671/EC," *Official Journal of the European Union*, L 328, p. 19, Oct. 9, 2020.
+33. 과학기술정보통신부, 국토교통부, "자율주행 시대를 앞당기기 위해 과기정통부와 국토부 맞손," 보도자료, 2022년 3월 16일.
+34. 관계부처 합동, "한국판 뉴딜 종합계획," 2020년 7월.
+35. 김병욱, "정부, 지능형 교통체계 통신방식 'LTE-V2X'로 통합 추진," *뉴데일리*, 2023년 12월 12일.
