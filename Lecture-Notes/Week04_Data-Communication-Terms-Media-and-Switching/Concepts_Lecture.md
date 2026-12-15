@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-26
+> **Last Updated:** 2026-12-16
 
 > **Learning Objectives:**
 > 1. Distinguish information, data, signal, signaling, and transmission, and explain the four combinations of encoding data into signals
@@ -518,7 +518,7 @@ The cladding diameter of both kinds is usually 125 µm (Figure 19).
 
 Multimode fiber is further divided into two types. In **step-index** fiber, the refractive index of the core is uniform, so the index changes abruptly like a step at the boundary, and in **graded-index** fiber, the refractive index of the core decreases gradually from the center outward. In graded-index fiber, light on longer paths that swing outward travels faster through the regions of lower refractive index, so the difference in arrival times between paths is reduced [1].
 
-| Fiber type | Core diameter (µm) | Cladding diameter (µm) | Attenuation 850 nm (dB/km) | Attenuation 1300 nm (dB/km) | Attenuation 1500 nm (dB/km) | Bandwidth (MHz·km) |
+| Fiber type | Core diameter (µm) | Cladding diameter (µm) | Attenuation 850 nm (dB/km) | Attenuation 1300 nm (dB/km) | Attenuation 1500 nm (dB/km) | Bandwidth ($\text{MHz} \cdot \text{km}$) |
 |:-----|:-----|:-----|:-----|:-----|:-----|:-----|
 | Single mode | 5.0 | 85 or 125 | 2.3 | | | 5000 @ 850 nm |
 | Single mode | 8.1 | 125 | | 0.5 | 0.25 | |
@@ -529,7 +529,7 @@ Multimode fiber is further divided into two types. In **step-index** fiber, the 
 
 *Table 9. Characteristics of typical optical fibers*
 
-The attenuation values in Table 9 are maximums, and step-index fiber has the worst attenuation and bandwidth while single mode has the best. Even in the same fiber, the longer the wavelength of the light (1300 nm or 1500 nm rather than 850 nm), the smaller the attenuation. The bandwidth unit MHz·km means that the product of distance and bandwidth is approximately constant. For example, 50 µm graded-index fiber has 1500 MHz·km at 1300 nm, so to a first approximation it provides a bandwidth of about 1500 MHz over 1 km and about $1500 / 3 = 500$ MHz over 3 km.
+The attenuation values in Table 9 are maximums, and step-index fiber has the worst attenuation and bandwidth while single mode has the best. Even in the same fiber, the longer the wavelength of the light (1300 nm or 1500 nm rather than 850 nm), the smaller the attenuation. The bandwidth unit $\text{MHz} \cdot \text{km}$ means that the product of distance and bandwidth is approximately constant. For example, 50 µm graded-index fiber has 1500 $\text{MHz} \cdot \text{km}$ at 1300 nm, so to a first approximation it provides a bandwidth of about 1500 MHz over 1 km and about $1500 / 3 = 500$ MHz over 3 km.
 
 ### 2.6 Unguided Media: Microwave and Infrared
 
@@ -721,6 +721,8 @@ The characteristics of frame relay are as follows.
 - It evolved from frame relay. Like frame relay, it reduces error control at the nodes, and in addition it fixes the length.
 - It is more advanced than multirate circuit switching (MRCS), because it can provide any rate by adjusting the number of cells rather than a few fixed rates.
 - An ATM cell is 53 bytes, consisting of a 5-byte header and a 48-byte payload [4]. Because the length is fixed, nodes can switch cells quickly in hardware, and the delay is easy to predict. The DQDB of Week 3 uses 53-byte slots for compatibility with ATM.
+
+> **Note:** **What came after frame relay and ATM.** MPLS (multiprotocol label switching) was standardized in 2001 [5]. Like an ATM switch, it forwards by a short fixed-length label (the label-swapping method behind the virtual circuit of Section 3.4), but it attaches the label to variable-length packets, so packets are not cut into 53-byte cells [5]. In 2006 the IETF defined how to carry frame relay frames and ATM cells across an MPLS network [6], [7]. The stated purpose is to support existing and new services on a single packet network infrastructure and so reduce the complexity of a service provider's infrastructure [7].
 
 Placing the switching techniques covered so far on one line gives the following.
 
@@ -1012,3 +1014,6 @@ Platooning can keep short gaps safely only if acceleration and braking are synch
 2. J. Postel, "Internet Protocol," RFC 791, Sep. 1981. https://www.rfc-editor.org/rfc/rfc791
 3. ITU-T, *Recommendation I.430: Basic user-network interface - Layer 1 specification*, International Telecommunication Union, 1995.
 4. ITU-T, *Recommendation I.361: B-ISDN ATM layer specification*, International Telecommunication Union, 1999.
+5. E. Rosen, A. Viswanathan, and R. Callon, "Multiprotocol Label Switching Architecture," RFC 3031, Jan. 2001. https://www.rfc-editor.org/rfc/rfc3031
+6. L. Martini, C. Kawa, and A. Malis, Eds., "Encapsulation Methods for Transport of Frame Relay over Multiprotocol Label Switching (MPLS) Networks," RFC 4619, Sep. 2006. https://www.rfc-editor.org/rfc/rfc4619
+7. L. Martini, J. Jayakumar, M. Bocci, N. El-Aawar, J. Brayley, and G. Koleyni, "Encapsulation Methods for Transport of Asynchronous Transfer Mode (ATM) over MPLS Networks," RFC 4717, Dec. 2006. https://www.rfc-editor.org/rfc/rfc4717

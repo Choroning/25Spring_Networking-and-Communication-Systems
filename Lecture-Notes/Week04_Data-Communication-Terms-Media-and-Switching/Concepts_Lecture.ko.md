@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-16
 
 > **학습 목표:**
 > 1. 정보, 데이터, 신호, 신호 방식, 전송을 구분하고, 데이터를 신호로 인코딩하는 네 가지 조합을 설명할 수 있다
@@ -518,7 +518,7 @@ RZ                ┌──┐        ┌──┐  ┌──┐
 
 멀티 모드 광섬유는 다시 둘로 나뉜다. **계단형(step-index)** 은 코어의 굴절률이 균일하여 경계에서 굴절률이 계단처럼 갑자기 바뀌고, **언덕형(graded-index)** 은 코어의 굴절률이 중심에서 바깥으로 갈수록 서서히 낮아진다. 언덕형에서는 바깥쪽으로 돌아가는 긴 경로의 빛이 굴절률이 낮은 곳을 지나며 더 빨리 진행하므로, 경로 사이의 도착 시간 차이가 줄어든다 [1].
 
-| 광섬유 종류 | 코어 지름 (µm) | 클래딩 지름 (µm) | 감쇠 850 nm (dB/km) | 감쇠 1300 nm (dB/km) | 감쇠 1500 nm (dB/km) | 대역폭 (MHz·km) |
+| 광섬유 종류 | 코어 지름 (µm) | 클래딩 지름 (µm) | 감쇠 850 nm (dB/km) | 감쇠 1300 nm (dB/km) | 감쇠 1500 nm (dB/km) | 대역폭 ($\text{MHz} \cdot \text{km}$) |
 |:-----|:-----|:-----|:-----|:-----|:-----|:-----|
 | 단일 모드 | 5.0 | 85 또는 125 | 2.3 | | | 5000 @ 850 nm |
 | 단일 모드 | 8.1 | 125 | | 0.5 | 0.25 | |
@@ -529,7 +529,7 @@ RZ                ┌──┐        ┌──┐  ┌──┐
 
 *표 9. 대표적인 광섬유의 특성*
 
-표 9의 감쇠는 최댓값이며, 계단형의 감쇠와 대역폭이 가장 나쁘고 단일 모드가 가장 좋다. 같은 광섬유에서도 빛의 파장이 길수록(850 nm보다 1300 nm, 1500 nm) 감쇠가 작다. 대역폭의 단위 MHz·km는 거리와 대역폭의 곱이 대략 일정하다는 뜻이다. 예를 들어 50 µm 언덕형 광섬유는 1300 nm에서 1500 MHz·km이므로, 1차 근사로 1 km에서는 약 1500 MHz, 3 km에서는 약 $1500 / 3 = 500$ MHz의 대역폭을 낼 수 있다.
+표 9의 감쇠는 최댓값이며, 계단형의 감쇠와 대역폭이 가장 나쁘고 단일 모드가 가장 좋다. 같은 광섬유에서도 빛의 파장이 길수록(850 nm보다 1300 nm, 1500 nm) 감쇠가 작다. 대역폭의 단위 $\text{MHz} \cdot \text{km}$는 거리와 대역폭의 곱이 대략 일정하다는 뜻이다. 예를 들어 50 µm 언덕형 광섬유는 1300 nm에서 1500 $\text{MHz} \cdot \text{km}$이므로, 1차 근사로 1 km에서는 약 1500 MHz, 3 km에서는 약 $1500 / 3 = 500$ MHz의 대역폭을 낼 수 있다.
 
 ### 2.6 비유도 매체: 마이크로파와 적외선
 
@@ -721,6 +721,8 @@ ISDN은 다중화 회선 교환의 대표적인 예이다. 기본 접속(BRI, ba
 - 프레임 릴레이에서 발전한 형태이다. 프레임 릴레이처럼 노드의 오류 제어를 줄였고, 여기에 길이를 고정했다.
 - 다중화 회선 교환(MRCS)보다 진보한 형태로, 고정된 몇 가지 속도가 아니라 셀의 수를 조절하여 어떤 속도든 낼 수 있다.
 - ATM의 셀은 5바이트 헤더와 48바이트 페이로드로 이루어진 53바이트이다 [4]. 길이가 고정되어 있으므로 노드가 하드웨어로 빠르게 교환할 수 있고, 지연을 예측하기 쉽다. 3주차의 DQDB가 53바이트 슬롯을 쓰는 것도 ATM과 호환하기 위해서이다.
+
+> **참고:** **프레임 릴레이와 ATM 뒤의 기술.** MPLS(multiprotocol label switching)는 2001년에 표준화되었다 [5]. MPLS는 짧은 고정 길이 레이블로 전달한다는 점에서 ATM 교환기와 같은 레이블 교환 방식(3.4절의 가상 회선)을 따르되, 레이블을 가변 길이 패킷에 붙이므로 패킷을 53바이트 셀로 자르지 않는다 [5]. 2006년에는 IETF가 프레임 릴레이 프레임과 ATM 셀을 MPLS 네트워크로 실어 나르는 방법을 정했다 [6], [7]. 그 목적은 기존 서비스와 새 서비스를 하나의 패킷 네트워크 기반에 수용하여 통신 사업자의 네트워크 기반 구조를 단순하게 하는 것이다 [7].
 
 지금까지의 교환 방식을 한 줄에 놓으면 다음과 같다.
 
@@ -1012,3 +1014,6 @@ JARI는 에너지 절약형 ITS 기술 개발의 하나로 자율주행과 군�
 2. J. Postel, "Internet Protocol," RFC 791, Sep. 1981. https://www.rfc-editor.org/rfc/rfc791
 3. ITU-T, *Recommendation I.430: Basic user-network interface - Layer 1 specification*, International Telecommunication Union, 1995.
 4. ITU-T, *Recommendation I.361: B-ISDN ATM layer specification*, International Telecommunication Union, 1999.
+5. E. Rosen, A. Viswanathan, and R. Callon, "Multiprotocol Label Switching Architecture," RFC 3031, Jan. 2001. https://www.rfc-editor.org/rfc/rfc3031
+6. L. Martini, C. Kawa, and A. Malis, Eds., "Encapsulation Methods for Transport of Frame Relay over Multiprotocol Label Switching (MPLS) Networks," RFC 4619, Sep. 2006. https://www.rfc-editor.org/rfc/rfc4619
+7. L. Martini, J. Jayakumar, M. Bocci, N. El-Aawar, J. Brayley, and G. Koleyni, "Encapsulation Methods for Transport of Asynchronous Transfer Mode (ATM) over MPLS Networks," RFC 4717, Dec. 2006. https://www.rfc-editor.org/rfc/rfc4717
