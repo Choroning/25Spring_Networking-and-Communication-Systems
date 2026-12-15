@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-16
 
 > **학습 목표:**
 > 1. IEEE 802 참조 모델이 OSI의 데이터 링크 계층을 LLC와 MAC으로 나누는 이유와 각 부계층의 기능을 설명할 수 있다
@@ -330,7 +330,7 @@ TCP/IP 응용의 데이터가 LAN으로 나갈 때 각 계층이 헤더를 붙�
 
 ### 2.1 CSMA/CD의 개념
 
-> **용어 정의:** **CSMA/CD(carrier sense multiple access with collision detection)** 는 보내기 전에 매체를 듣고, 보내는 동안에도 계속 들어 충돌을 검출하면 즉시 전송을 멈추는 경합 방식의 MAC 기법이다. 이더넷(Ethernet)과 IEEE 802.3 LAN이 이 방식을 쓴다.
+> **용어 정의:** **CSMA/CD(carrier sense multiple access with collision detection)** 는 보내기 전에 매체를 듣고, 보내는 동안에도 계속 들어 충돌을 검출하면 즉시 전송을 멈추는 경합 방식의 MAC 기법이다. 이더넷(Ethernet)과 IEEE 802.3 LAN의 반이중 모드가 이 방식을 쓴다.
 
 > **참고:** CSMA/CD를 IEEE 802.11 무선 LAN에서도 쓴다고 설명하는 자료가 있으나, 802.11은 충돌을 검출하는 대신 충돌을 피하려 하는 CSMA/CA를 쓴다(1.9절).
 
@@ -350,6 +350,8 @@ CSMA/CD는 사무실 같은 상용 네트워크와 산업 현장에서 쓰기 �
 
 CSMA/CD는 단번에 만들어진 것이 아니라 ALOHA, CSMA를 거쳐 다듬어진 방식이다. 이 흐름을 차례로 살핀다.
 
+> **참고:** **전이중 이더넷 이후의 CSMA/CD.** ALOHA, CSMA, CSMA/CD는 모두 여러 스테이션이 하나의 매체를 공유할 때 생기는 문제를 푼다. 스테이션마다 스위치로 가는 링크를 따로 가지면 이 문제 자체가 없어진다. IEEE 802.3x-1997은 링크의 양 끝이 송신과 수신을 동시에 하는 전이중(full duplex) 모드를 더했다 [5]. 전이중 링크에서는 충돌이 일어날 수 없으므로 CSMA/CD를 쓰지 않으며, CSMA/CD는 IEEE 802.3에 매체를 공유하는 반이중(half duplex) 동작을 위해서만 남아 있다 [6]. 차량용 이더넷도 같은 방향을 따라, 100BASE-T1(IEEE 802.3bw-2015)은 점대점 전이중 링크로만 정의되었다 [7]. 다만 2절의 원리는 공유 버스를 유지하면서 충돌 검출 대신 비트 단위 중재로 경합을 푸는 CAN(3주차)과 CSMA/CA를 쓰는 무선 LAN(1.9절)을 이해하는 데 그대로 필요하다.
+
 ### 2.2 ALOHA와 Slotted ALOHA
 
 CSMA/CD와 비슷한 기술로 **임의 접근(random access)** 또는 **경합(contention)** 기술이 있다. 이 기술들의 공통점은 다음 두 가지이다.
@@ -357,7 +359,7 @@ CSMA/CD와 비슷한 기술로 **임의 접근(random access)** 또는 **경합(
 - 전송에 정해진 시간이나 순서가 없다.
 - 공유하는 전송 매체의 사용 시간을 스테이션들이 경합한다.
 
-**ALOHA(Pure ALOHA).** 가장 오래된 경합 방식이며, 하와이 대학교가 섬들 사이를 지상 무선으로 연결한 패킷 무선(packet radio) 네트워크에서 처음 쓰였다 [5]. 동작은 다음과 같다.
+**ALOHA(Pure ALOHA).** 가장 오래된 경합 방식이며, 하와이 대학교가 섬들 사이를 지상 무선으로 연결한 패킷 무선(packet radio) 네트워크에서 처음 쓰였다 [8]. 동작은 다음과 같다.
 
 1. 스테이션은 보낼 프레임이 생길 때마다 곧바로 전송한다.
 2. 보낸 뒤에는 네트워크에서 가능한 최대 왕복 전파 지연(maximum round-trip propagation delay) 동안 기다린다.
@@ -615,8 +617,6 @@ L_{min} = 10^7\ \text{bps} \times 5 \times 10^{-6}\ \text{s} = 50\ \text{비트}
 - 송신용과 수신용 케이블을 따로 두는 이중 케이블(dual cable) 시스템에서는, 같은 주파수로 동시에 송신과 수신을 하는 두 RF 모뎀 사이에 신호 혼선(crosstalk)이 생기지 않도록 차폐(shield)가 중요하다.
 - 한 케이블에 두 주파수 채널을 두는 분할(split) 시스템에서는 충돌 검출 기능을 헤드엔드에 두는 것이 알맞다.
 
-> **참고:** 오늘날의 이더넷은 대부분 스위치에 꼬임쌍선으로 일대일 연결하고, 송신과 수신을 동시에 하는 전이중(full duplex) 방식으로 동작한다. 전이중 링크에서는 충돌 자체가 일어나지 않으므로 CSMA/CD가 실제로 쓰이지 않는다. CSMA/CD는 여러 스테이션이 매체를 공유하는 반이중(half duplex) 환경을 위한 방식이다 [6].
-
 ---
 
 <br>
@@ -650,7 +650,7 @@ L_{min} = 10^7\ \text{bps} \times 5 \times 10^{-6}\ \text{s} = 50\ \text{비트}
 
 그림 12에서 LAN A에는 스테이션 1\~10이, LAN B에는 스테이션 11\~20이 있다. 브리지는 LAN A에서 주소가 11\~20인 프레임을 받아 LAN B로 다시 보내고, LAN B에서 주소가 1\~10인 프레임을 받아 LAN A로 다시 보낸다. 같은 LAN 안의 스테이션끼리 주고받는 프레임은 다른 LAN으로 넘기지 않으므로 각 LAN의 트래픽이 줄어든다.
 
-> **참고:** 실제 브리지는 각 포트로 들어오는 프레임의 **출발지 주소**를 보고 어느 스테이션이 어느 쪽에 있는지 표를 스스로 만든다. 이를 학습 브리지(learning bridge)라 하며, 목적지가 표에 없으면 그 프레임을 받은 포트를 뺀 모든 포트로 내보낸다. 이 동작은 IEEE 802.1D가 표준화했다 [7].
+> **참고:** 실제 브리지는 각 포트로 들어오는 프레임의 **출발지 주소**를 보고 어느 스테이션이 어느 쪽에 있는지 표를 스스로 만든다. 이를 학습 브리지(learning bridge)라 하며, 목적지가 표에 없으면 그 프레임을 받은 포트를 뺀 모든 포트로 내보낸다. 이 동작은 IEEE 802.1D가 표준화했다 [9].
 
 ### 3.2 라우터
 
@@ -848,7 +848,7 @@ CRC로 검출하지 못하는 오류는 오류 다항식 $e(x)$가 $g(x)$로 나
 - $g(1) = 1 + 1 + 1 = 1 \ne 0$이므로 $(x + 1)$을 인수로 갖지 않는다. 따라서 홀수 개의 오류를 모두 검출한다고 보장할 수 없다. 실제로 $e(x) = x^4 + x^3 + 1$, 즉 세 비트가 틀린 오류는 $g(x)$ 자신이므로 검출되지 않는다.
 - 4차이므로 길이 4 이하의 연집 오류는 모두 검출한다.
 
-실제 통신 규격은 이런 성질을 고려하여 고른 생성 다항식을 쓴다. 예를 들어 CAN은 15차 다항식 $x^{15} + x^{14} + x^{10} + x^8 + x^7 + x^4 + x^3 + 1$을 쓰고(3주차, 9주차) [8], 이더넷은 32차 다항식으로 32비트 FCS를 만든다 [6].
+실제 통신 규격은 이런 성질을 고려하여 고른 생성 다항식을 쓴다. 예를 들어 CAN은 15차 다항식 $x^{15} + x^{14} + x^{10} + x^8 + x^7 + x^4 + x^3 + 1$을 쓰고(3주차, 9주차) [10], 이더넷은 32차 다항식으로 32비트 FCS를 만든다 [6].
 
 ### 3.8 비트 오류율과 프레임 오류 확률
 
@@ -887,7 +887,7 @@ P_{error} = 1 - (1 - p)^{1000} = 1 - 0.99999000005 \approx 9.99995 \times 10^{-6
 
 ### 4.1 위원회의 역할과 원칙
 
-**IEEE 802 기술위원회**(IEEE 802 LAN/MAN Standards Committee)는 LAN(local area network), PAN(personal area network), MAN(metropolitan area network)에 대한 표준을 담당한다 [9]. 위원회가 LAN 표준화를 시작한 배경은 LAN 개발에 필요한 저비용 인터페이스였다.
+**IEEE 802 기술위원회**(IEEE 802 LAN/MAN Standards Committee)는 LAN(local area network), PAN(personal area network), MAN(metropolitan area network)에 대한 표준을 담당한다 [11]. 위원회가 LAN 표준화를 시작한 배경은 LAN 개발에 필요한 저비용 인터페이스였다.
 
 - **저비용 인터페이스:** LAN이 널리 쓰이려면 각 장치를 네트워크에 붙이는 인터페이스가 싸야 하며, 이를 위해 저비용 칩과 VLSI(초고밀도 집적 회로)가 필요하다.
 - **대량 생산을 통한 비용 감소:** 칩을 대량으로 생산해야 가격이 내려간다.
@@ -953,7 +953,7 @@ IEEE 802 위원회는 주제별로 **작업 그룹(WG, working group)** 과 **�
 
 *표 19. IEEE 802 작업 그룹의 상태 구분 예*
 
-> **참고:** 작업 그룹의 상태는 시기에 따라 바뀐다. 표 19는 한 시점의 구분이며, 현재의 구성은 IEEE 802 위원회의 웹 사이트에서 확인할 수 있다 [9].
+> **참고:** 작업 그룹의 상태는 시기에 따라 바뀐다. 표 19는 한 시점의 구분이며, 그 뒤의 구성은 IEEE 802 위원회의 웹 사이트에서 확인할 수 있다 [11].
 
 ### 4.4 FDDI와 LAN/MAN 표준의 전체 구성
 
@@ -1140,8 +1140,10 @@ UTP(unshielded twisted pair)는 차폐하지 않은 꼬임쌍선, STP(shielded t
 2. ISO/IEC 8802-2:1998 (IEEE Std 802.2, 1998 Edition), *Information technology - Telecommunications and information exchange between systems - Local and metropolitan area networks - Specific requirements - Part 2: Logical Link Control*, IEEE, 1998.
 3. IEEE Std 802-2014, *IEEE Standard for Local and Metropolitan Area Networks: Overview and Architecture*, IEEE, 2014.
 4. A. S. Tanenbaum and D. J. Wetherall, *Computer Networks*, 5th ed. Boston, MA, USA: Pearson, 2011.
-5. N. Abramson, "The ALOHA System: Another alternative for computer communications," in *Proc. AFIPS Fall Joint Computer Conference*, 1970, pp. 281-285.
+5. IEEE Std 802.3x-1997, *IEEE Standards for Local and Metropolitan Area Networks: Supplements to Carrier Sense Multiple Access With Collision Detection (CSMA/CD) Access Method and Physical Layer Specifications - Specification for 802.3 Full Duplex Operation and Physical Layer Specification for 100 Mb/s Operation on Two Pairs of Category 3 or Better Balanced Twisted Pair Cable (100BASE-T2)*, IEEE, 1997. https://standards.ieee.org/ieee/802.3x/1082/
 6. IEEE Std 802.3-2022, *IEEE Standard for Ethernet*, IEEE, 2022.
-7. IEEE Std 802.1D-2004, *IEEE Standard for Local and Metropolitan Area Networks: Media Access Control (MAC) Bridges*, IEEE, 2004.
-8. Robert Bosch GmbH, *CAN Specification, Version 2.0*, Stuttgart, Germany, 1991.
-9. IEEE 802 LAN/MAN Standards Committee, "IEEE 802 LAN/MAN Standards Committee." https://www.ieee802.org/
+7. IEEE Std 802.3bw-2015, *IEEE Standard for Ethernet Amendment 1: Physical Layer Specifications and Management Parameters for 100 Mb/s Operation over a Single Balanced Twisted Pair Cable (100BASE-T1)*, IEEE, 2016. https://standards.ieee.org/ieee/802.3bw/5969/
+8. N. Abramson, "The ALOHA System: Another alternative for computer communications," in *Proc. AFIPS Fall Joint Computer Conference*, 1970, pp. 281-285.
+9. IEEE Std 802.1D-2004, *IEEE Standard for Local and Metropolitan Area Networks: Media Access Control (MAC) Bridges*, IEEE, 2004.
+10. Robert Bosch GmbH, *CAN Specification, Version 2.0*, Stuttgart, Germany, 1991.
+11. IEEE 802 LAN/MAN Standards Committee, "IEEE 802 LAN/MAN Standards Committee." https://www.ieee802.org/

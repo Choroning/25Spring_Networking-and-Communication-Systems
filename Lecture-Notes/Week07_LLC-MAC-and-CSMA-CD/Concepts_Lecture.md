@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-12-16
 
 > **Learning Objectives:**
 > 1. Explain why the IEEE 802 reference model divides the OSI data link layer into LLC and MAC, and describe the functions of each sublayer
@@ -330,7 +330,7 @@ In Figure 6, the TCP header plus the application data is a **TCP segment**, addi
 
 ### 2.1 Concept of CSMA/CD
 
-> **Definition:** **CSMA/CD (carrier sense multiple access with collision detection)** is a contention-based MAC technique in which a station listens to the medium before sending, keeps listening while sending, and stops transmitting immediately when it detects a collision. Ethernet and IEEE 802.3 LANs use this method.
+> **Definition:** **CSMA/CD (carrier sense multiple access with collision detection)** is a contention-based MAC technique in which a station listens to the medium before sending, keeps listening while sending, and stops transmitting immediately when it detects a collision. The half-duplex mode of Ethernet and IEEE 802.3 LANs uses this method.
 
 > **Note:** Some sources state that CSMA/CD is also used in IEEE 802.11 wireless LANs, but 802.11 uses CSMA/CA, which tries to avoid collisions instead of detecting them (Section 1.9).
 
@@ -350,6 +350,8 @@ CSMA/CD was developed for use in commercial networks such as offices and in indu
 
 CSMA/CD did not appear all at once; it was refined through ALOHA and CSMA. The following sections trace this development in order.
 
+> **Note:** **CSMA/CD after full-duplex Ethernet.** ALOHA, CSMA, and CSMA/CD all solve the problem that arises when several stations share one medium. The problem itself disappears when each station has its own link to a switch. IEEE 802.3x-1997 added a full-duplex mode in which both ends of a link send and receive at the same time [5]. No collision can occur on a full-duplex link, so CSMA/CD is not used there, and it remains in IEEE 802.3 only for half-duplex operation on a shared medium [6]. Automotive Ethernet follows the same direction: 100BASE-T1 (IEEE 802.3bw-2015) is defined only as a point-to-point full-duplex link [7]. The principles of Section 2 are still needed to understand CAN, which keeps a shared bus and resolves contention by bit-wise arbitration instead of collision detection (Week 3), and wireless LANs, which use CSMA/CA (Section 1.9).
+
 ### 2.2 ALOHA and Slotted ALOHA
 
 Techniques similar to CSMA/CD are called **random access** or **contention** techniques. They share two features.
@@ -357,7 +359,7 @@ Techniques similar to CSMA/CD are called **random access** or **contention** tec
 - There is no fixed time or order for transmission.
 - Stations contend for the time of the shared transmission medium.
 
-**ALOHA (pure ALOHA).** It is the oldest contention method and was first used in a packet radio network with which the University of Hawaii linked its islands by terrestrial radio [5]. It operates as follows.
+**ALOHA (pure ALOHA).** It is the oldest contention method and was first used in a packet radio network with which the University of Hawaii linked its islands by terrestrial radio [8]. It operates as follows.
 
 1. A station transmits a frame immediately whenever it has one to send.
 2. After sending, it waits for the maximum round-trip propagation delay possible in the network.
@@ -615,8 +617,6 @@ Figure 11 shows a hierarchical star with two intermediate hubs (IHUBs) below a h
 - In dual-cable systems, which have separate cables for transmission and reception, shielding between the two RF modems that transmit and receive at the same frequency at the same time is important to prevent crosstalk.
 - In split systems, which have two frequency channels on one cable, it is appropriate to place the collision detection function at the headend.
 
-> **Note:** Most of today's Ethernet connects each station one-to-one to a switch with twisted pair and operates in full duplex, sending and receiving at the same time. Collisions cannot occur on a full-duplex link, so CSMA/CD is not actually used there. CSMA/CD is a method for half-duplex environments in which several stations share the medium [6].
-
 ---
 
 <br>
@@ -650,7 +650,7 @@ The functions of a bridge are as follows.
 
 In Figure 12, LAN A has stations 1-10 and LAN B has stations 11-20. The bridge accepts frames on LAN A addressed to 11-20 and repeats them on LAN B, and accepts frames on LAN B addressed to 1-10 and repeats them on LAN A. Frames exchanged between stations on the same LAN are not passed to the other LAN, so the traffic on each LAN decreases.
 
-> **Note:** A real bridge builds its own table of which station lies in which direction by looking at the **source address** of the frames arriving on each port. Such a bridge is called a learning bridge, and when a destination is not in the table it sends the frame out of every port except the one on which it arrived. This behavior is standardized in IEEE 802.1D [7].
+> **Note:** A real bridge builds its own table of which station lies in which direction by looking at the **source address** of the frames arriving on each port. Such a bridge is called a learning bridge, and when a destination is not in the table it sends the frame out of every port except the one on which it arrived. This behavior is standardized in IEEE 802.1D [9].
 
 ### 3.2 Routers
 
@@ -848,7 +848,7 @@ Applying these properties to the $g(x) = x^4 + x^3 + 1$ of Section 3.6 gives the
 - $g(1) = 1 + 1 + 1 = 1 \ne 0$, so it does not have $(x + 1)$ as a factor. Detection of all errors with an odd number of bits is therefore not guaranteed. Indeed, $e(x) = x^4 + x^3 + 1$, an error in three bits, is $g(x)$ itself and goes undetected.
 - It has degree 4, so it detects all burst errors of length 4 or less.
 
-Real communication standards use generator polynomials chosen with these properties in mind. For example, CAN uses the degree-15 polynomial $x^{15} + x^{14} + x^{10} + x^8 + x^7 + x^4 + x^3 + 1$ (Weeks 3 and 9) [8], and Ethernet uses a degree-32 polynomial to form a 32-bit FCS [6].
+Real communication standards use generator polynomials chosen with these properties in mind. For example, CAN uses the degree-15 polynomial $x^{15} + x^{14} + x^{10} + x^8 + x^7 + x^4 + x^3 + 1$ (Weeks 3 and 9) [10], and Ethernet uses a degree-32 polynomial to form a 32-bit FCS [6].
 
 ### 3.8 Bit Error Rate and Frame Error Probability
 
@@ -887,7 +887,7 @@ As Table 16 shows, the longer the frame and the higher the BER, the greater the 
 
 ### 4.1 Role and Principles of the Committee
 
-The **IEEE 802 committee** (IEEE 802 LAN/MAN Standards Committee) is responsible for standards for LANs (local area networks), PANs (personal area networks), and MANs (metropolitan area networks) [9]. The committee began standardizing LANs because LAN development needed low-cost interfaces.
+The **IEEE 802 committee** (IEEE 802 LAN/MAN Standards Committee) is responsible for standards for LANs (local area networks), PANs (personal area networks), and MANs (metropolitan area networks) [11]. The committee began standardizing LANs because LAN development needed low-cost interfaces.
 
 - **Low-cost interfaces:** For LANs to spread, the interface that attaches each device to the network must be cheap, which requires low-cost chips and VLSI (very large scale integration).
 - **Cost reduction through mass production:** Prices fall only when chips are produced in large volumes.
@@ -953,7 +953,7 @@ A working group is active while work remains to complete and maintain its standa
 
 *Table 19. An example classification of the status of IEEE 802 working groups*
 
-> **Note:** The status of the working groups changes over time. Table 19 is a classification at one point in time, and the current organization can be checked on the website of the IEEE 802 committee [9].
+> **Note:** The status of the working groups changes over time. Table 19 is a classification at one point in time, and the organization since then can be checked on the website of the IEEE 802 committee [11].
 
 ### 4.4 FDDI and the Overall LAN/MAN Standards
 
@@ -1140,8 +1140,10 @@ UTP (unshielded twisted pair) is twisted pair without shielding, and STP (shield
 2. ISO/IEC 8802-2:1998 (IEEE Std 802.2, 1998 Edition), *Information technology - Telecommunications and information exchange between systems - Local and metropolitan area networks - Specific requirements - Part 2: Logical Link Control*, IEEE, 1998.
 3. IEEE Std 802-2014, *IEEE Standard for Local and Metropolitan Area Networks: Overview and Architecture*, IEEE, 2014.
 4. A. S. Tanenbaum and D. J. Wetherall, *Computer Networks*, 5th ed. Boston, MA, USA: Pearson, 2011.
-5. N. Abramson, "The ALOHA System: Another alternative for computer communications," in *Proc. AFIPS Fall Joint Computer Conference*, 1970, pp. 281-285.
+5. IEEE Std 802.3x-1997, *IEEE Standards for Local and Metropolitan Area Networks: Supplements to Carrier Sense Multiple Access With Collision Detection (CSMA/CD) Access Method and Physical Layer Specifications - Specification for 802.3 Full Duplex Operation and Physical Layer Specification for 100 Mb/s Operation on Two Pairs of Category 3 or Better Balanced Twisted Pair Cable (100BASE-T2)*, IEEE, 1997. https://standards.ieee.org/ieee/802.3x/1082/
 6. IEEE Std 802.3-2022, *IEEE Standard for Ethernet*, IEEE, 2022.
-7. IEEE Std 802.1D-2004, *IEEE Standard for Local and Metropolitan Area Networks: Media Access Control (MAC) Bridges*, IEEE, 2004.
-8. Robert Bosch GmbH, *CAN Specification, Version 2.0*, Stuttgart, Germany, 1991.
-9. IEEE 802 LAN/MAN Standards Committee, "IEEE 802 LAN/MAN Standards Committee." https://www.ieee802.org/
+7. IEEE Std 802.3bw-2015, *IEEE Standard for Ethernet Amendment 1: Physical Layer Specifications and Management Parameters for 100 Mb/s Operation over a Single Balanced Twisted Pair Cable (100BASE-T1)*, IEEE, 2016. https://standards.ieee.org/ieee/802.3bw/5969/
+8. N. Abramson, "The ALOHA System: Another alternative for computer communications," in *Proc. AFIPS Fall Joint Computer Conference*, 1970, pp. 281-285.
+9. IEEE Std 802.1D-2004, *IEEE Standard for Local and Metropolitan Area Networks: Media Access Control (MAC) Bridges*, IEEE, 2004.
+10. Robert Bosch GmbH, *CAN Specification, Version 2.0*, Stuttgart, Germany, 1991.
+11. IEEE 802 LAN/MAN Standards Committee, "IEEE 802 LAN/MAN Standards Committee." https://www.ieee802.org/
