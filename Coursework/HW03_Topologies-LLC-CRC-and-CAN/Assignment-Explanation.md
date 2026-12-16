@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-16
+> **Last Updated:** 2026-12-17
 
 > **Learning Objectives:**
 > 1. Explain the kinds of network interconnection devices and the characteristics of each
@@ -29,8 +29,6 @@
 - [9. Master and Slave in LIN (Question 8)](#9-master-and-slave-in-lin-question-8)
 - [10. The CAN 2.0A Message Frame (Question 9)](#10-the-can-20a-message-frame-question-9)
 - [11. CAN and CAN FD (Question 10)](#11-can-and-can-fd-question-10)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 - [References](#references)
 
 ---
@@ -458,94 +456,6 @@ CAN FD is faster for two reasons. First, the data a frame can carry grows eightf
 The ESI bit reports the error state of the sending node (dominant for error active, recessive for error passive). The CRC was lengthened to 17 and 21 bits and the stuff count was added to keep the error detection capability even with long data fields. The generator polynomial of CRC-17 is 0x3685B, and that of CRC-21 is 0x302899 [8].
 
 > **Caution:** A CAN FD controller can also send and receive classical CAN frames, but the reverse does not hold. A classical CAN controller that does not know CAN FD interprets the bits after FDF in the classical format, detects errors in the CAN FD frame, and destroys it by sending an error frame. Therefore, to use CAN FD frames on a bus, every node must support CAN FD or be an FD-tolerant controller made to ignore CAN FD frames.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Network interconnection devices | Repeaters and hubs operate at the physical layer, bridges and switches at the data link layer, and routers at the network layer, and a gateway in the narrow sense converts protocols. |
-| Choosing a topology | Topologies are chosen by reliability, expandability, and performance, and when noise is high and simplicity is needed, a star suits best because noise stays on one link and the layout is easy. |
-| Choosing a transmission medium | Media are chosen by five factors: topology, capacity, reliability, types of data, and environment. |
-| LLC group addresses | The MAC address and the LSAP address each take individual, multicast, and broadcast forms, making nine kinds of recipients. |
-| CRC | The remainder of dividing $x^m d(x)$ by $g(x)$ is appended so that the transmitted $c(x)$ is divisible by $g(x)$, and the answer to the question is 1010110100. |
-| MAC | The means of controlling access to a shared medium, divided by where control is exercised (centralized, distributed) and how (synchronous, round robin, reservation, contention). |
-| Automotive CAN | It features multi-master broadcast, ID-based non-destructive arbitration, differential signaling, at most 1 Mbit/s, and five error detection methods, and jitter grows under high load. |
-| LIN | The master sends headers according to a schedule and provides the clock reference, and slaves respond according to the ID and synchronize themselves with the sync byte. |
-| CAN 2.0A frame | It consists of the SOF, the 11-bit ID and RTR, IDE, r0, and DLC, the data, the 15-bit CRC, ACK, and EOF, and a data frame with 8 bytes is 108 bits. |
-| CAN FD | Arbitration is the same as in classical CAN, while the data phase speed is raised, the data is extended to 64 bytes, and the CRC is strengthened to 17 and 21 bits. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Layer of a device:** How does a bridge behave when it receives a frame whose destination MAC address is not in its MAC address table?
-
-   <details>
-   <summary>Answer</summary>
-
-   It floods the frame. It sends the frame to every port except the one it arrived on, and it learns the source MAC address and arrival port by recording them in the table.
-
-   </details>
-
-2. **Group addresses:** How are the MAC address and the LSAP address combined to send a message to the station management process of every station with a single frame?
-
-   <details>
-   <summary>Answer</summary>
-
-   Combine the broadcast MAC address with the individual LSAP address assigned in common to the station management process (combination (g)). This works because a common process is assigned the same LSAP number at every station.
-
-   </details>
-
-3. **CRC calculation:** As in the Week 7 example, find the bit frame to transmit for data 110011 and generator polynomial $g(x) = x^4 + x^3 + 1$.
-
-   <details>
-   <summary>Answer</summary>
-
-   Divide 1100110000, the data with four zeros appended, by 11001. XORing 11001 at the first position gives 0000010000, and XORing again at the sixth position gives 0000001001, so the remainder is 1001. Therefore $c(x) = x^9 + x^8 + x^5 + x^4 + x^3 + 1$, and the bit frame is 1100111001.
-
-   </details>
-
-4. **Bus load:** On a 500 kbit/s CAN bus, what is the bus load when 2,000 frames of 111 bits are sent per second? Does it meet the recommendation of Week 9?
-
-   <details>
-   <summary>Answer</summary>
-
-   $2000 \times 111 / 500000 = 0.444$, so it is 44.4% (excluding stuff bits). It meets the recommendation of about 50% or less, but with little margin.
-
-   </details>
-
-5. **LIN synchronization:** Why do LIN slaves not need a crystal oscillator?
-
-   <details>
-   <summary>Answer</summary>
-
-   The master sends the sync byte (0x55), which alternates between 0 and 1, in the header of every frame, so a slave can readjust its clock each time by measuring the time between edges. Only the master needs an accurate clock.
-
-   </details>
-
-6. **Frame length:** How many bits from SOF to EOF does a CAN 2.0A data frame with 2 bytes of data have (excluding stuff bits)?
-
-   <details>
-   <summary>Answer</summary>
-
-   It has $44 + 8 \times 2 = 60$ bits.
-
-   </details>
-
-7. **CAN FD DLC:** If the DLC of a CAN FD frame is 13, how many bytes of data does it carry, and how many bits of CRC does it use?
-
-   <details>
-   <summary>Answer</summary>
-
-   DLC 9-15 mean 12, 16, 20, 24, 32, 48, and 64 bytes in order, so 13 means 32 bytes. This exceeds 16 bytes, so CRC-21 is used.
-
-   </details>
 
 ---
 

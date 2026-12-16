@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-16
+> **Last Updated:** 2026-12-17
 
 > **Learning Objectives:**
 > 1. Compare which property of the carrier ASK, FSK, and PSK change and the strengths and weaknesses of each method
@@ -25,8 +25,6 @@
   - [6.2 Fields of the IPv4 Header](#62-fields-of-the-ipv4-header)
   - [6.3 An Example of Computing Header Field Values](#63-an-example-of-computing-header-field-values)
 - [7. The Network Layer and the Transport Layer (Question 6)](#7-the-network-layer-and-the-transport-layer-question-6)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 - [References](#references)
 
 ---
@@ -338,84 +336,6 @@ The size and complexity of the transport layer depend on the type of service the
 > **Note:** The Week 5 lecture material states that "at least layer 4 is required for the virtual circuit function of layer 3," but the original meaning is that a minimal transport layer is enough when the network layer provides a reliable virtual circuit service [5]. The more responsibility for reliability the network layer takes, the simpler the transport layer becomes.
 
 > **Key Point:** The network layer is responsible for "by which path, to which host", and the transport layer for "to which process on that host, completely and in order".
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| ASK, FSK, PSK | They change the amplitude, frequency, or phase of the carrier according to the data, and in order of robustness to errors they rank PSK, FSK, ASK. |
-| Baud rate and data rate | With $M$ distinct symbols, each symbol carries $\log_2 M$ bits, so $R = B_s \log_2 M$. |
-| Sampling theorem | A signal whose highest frequency is $f_{\max}$ can be reconstructed only if sampled at $f_s > 2 f_{\max}$. |
-| Aliasing | With too low a sampling rate, a signal cannot be told apart from the lower-frequency signal at $\lvert f - k f_s \rvert$. |
-| FDM and TDM | FDM divides the frequency band and TDM divides time to carry several channels on one link. |
-| Synchronous and asynchronous TDM | Synchronous TDM assigns slots permanently and wastes empty slots, and asynchronous TDM assigns slots with addresses only to channels that have data. |
-| Five TCP/IP layers | The physical, network access, internet, transport, and application layers correspond to the OSI physical, data link, network, transport, and session, presentation, and application layers. |
-| IP header | It carries the address, fragmentation, TTL, upper-layer protocol, and header checksum information needed to cross several networks, and its basic length is 20 bytes. |
-| Network and transport layers | The network layer is responsible for the path between hosts using IP addresses, and the transport layer for reliable delivery between processes using port numbers. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Data rate:** What is the data rate of a 16PSK signal at 1,000 baud?
-
-   <details>
-   <summary>Answer</summary>
-
-   With $M = 16$, each symbol carries $\log_2 16 = 4$ bits. $R = 1000 \times 4 = 4000$ bps.
-
-   </details>
-
-2. **Alias:** At what frequency is a 5 kHz component reconstructed when sampled at 8 kHz?
-
-   <details>
-   <summary>Answer</summary>
-
-   The sampling rate is below the Nyquist rate of 10 kHz, so aliasing occurs. $\lvert 5 - 8 \rvert = 3$ kHz, and 3 kHz is at or below $f_s/2 = 4$ kHz, so it is reconstructed as a 3 kHz signal.
-
-   </details>
-
-3. **Efficiency of synchronous TDM:** In synchronous TDM that assigns one slot per frame to each of four users, what percentage of the link is wasted when only two users are sending at some moment?
-
-   <details>
-   <summary>Answer</summary>
-
-   Two of the four slots in each frame are sent empty, so 50% is wasted. Asynchronous TDM reduces this waste by assigning slots only to the two users that have data.
-
-   </details>
-
-4. **Header length:** The HLEN field of an IPv4 header is 6. What are the lengths of the header and of the options?
-
-   <details>
-   <summary>Answer</summary>
-
-   The header is $6 \times 4 = 24$ bytes, and subtracting the 20-byte basic header leaves 4 bytes of options (including padding).
-
-   </details>
-
-5. **Fragmentation:** A datagram with a 20-byte header and 2,000 bytes of data crosses a network with an MTU of 1,000 bytes. Give the data length and offset value of each fragment.
-
-   <details>
-   <summary>Answer</summary>
-
-   A fragment can carry $1000 - 20 = 980$ bytes of data, but this must be a multiple of 8, so it is 976 bytes. The fragments carry 976 bytes (offset 0, MF 1), 976 bytes (offset 976 / 8 = 122, MF 1), and 48 bytes (offset 1952 / 8 = 244, MF 0), and $976 + 976 + 48 = 2000$.
-
-   </details>
-
-6. **Scope of addresses:** When a datagram passes three routers on its way to the destination, which addresses change along the path and which do not?
-
-   <details>
-   <summary>Answer</summary>
-
-   The MAC addresses of the network access layer change at every hop because a new frame is built for each link. The source and destination IP addresses and the transport layer port numbers do not change along the whole path.
-
-   </details>
 
 ---
 

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-12-17
 
 > **Learning Objectives:**
 > 1. Explain why autonomous vehicles must evolve into connected automated driving with V2X communication, and its uses for safety and convenience
@@ -31,8 +31,6 @@
 - [6. Bus and Ring Topologies (Question 5)](#6-bus-and-ring-topologies-question-5)
 - [7. Bit Stuffing (Question 6)](#7-bit-stuffing-question-6)
 - [8. Priority of CAN IDs (Question 7)](#8-priority-of-can-ids-question-7)
-- [Summary](#summary)
-- [Self-Check Questions](#self-check-questions)
 - [References](#references)
 
 ---
@@ -411,84 +409,6 @@ Bits b10-b6 are the same for all three IDs. At b5 only 0x67F sends recessive (1)
 The RTR bit after the ID also takes part in arbitration, so for the same ID a data frame, whose RTR is dominant, beats a remote frame, whose RTR is recessive. System designers use this property to assign small IDs to messages that are dangerous if late, such as braking and steering, and large IDs to messages that are not urgent, such as information displays.
 
 > **Caution:** Arbitration decides only between different IDs. If two nodes on one network send data frames with the same ID, arbitration produces no winner in the arbitration field, both nodes keep transmitting together, and bit errors arise if the bits of the following control or data field differ, so data frame IDs are assigned so that they do not overlap between sending nodes.
-
----
-
-<br>
-
-## Summary
-
-| Concept | Key Summary |
-|:-----|:-----|
-| Need for connected automated driving | Autonomous vehicles need V2X for information beyond line of sight and wide-area information, fusion that complements sensors, services for occupants, and ripple effects on related industries. |
-| Safety and convenience uses | Safety uses require low latency to deliver small data within a fixed time, and convenience uses require high data rates for large data. |
-| Automotive Ethernet | Modules that send raw data such as lidar point clouds (about 52.8 Mbit/s) or precision maps connect to 100 Mbit/s-class Ethernet, and radars and cameras that send processed object information connect to CAN and CAN FD. |
-| Driving automation levels | Levels 0-5 are separated by who performs sustained lateral and longitudinal control, OEDR, and the DDT fallback, and by whether the ODD is limited. |
-| CAN 9-pin connector | In the CiA 303-1 assignment, pin 2 is CAN_L, pin 7 is CAN_H, and pin 3 is CAN_GND. |
-| Termination resistors | One 120 Ω resistor between CAN_H and CAN_L at each end of the bus suppresses reflections and restores the recessive state, and the equivalent resistance is 60 Ω. |
-| Bus and ring | A bus shares one medium and absorbs the signal at its ends, and in a ring, a one-way closed loop, the sending station removes the frame. |
-| Bit stuffing | Inserting an opposite bit after five identical bits guarantees resynchronization edges, and six identical bits are judged a stuff error. |
-| ID priority | IDs are compared from the most significant bit on a bus where dominant (0) wins, so the ID with the smallest binary value wins arbitration non-destructively. |
-
----
-
-<br>
-
-## Self-Check Questions
-
-1. **Latency and data rate:** What communication performance do V2V-based automatic braking for forward collision risk and remote software updates each require?
-
-   <details>
-   <summary>Answer</summary>
-
-   Automatic braking must deliver small messages within a fixed time (for example, 10 ms), so low latency matters. A software update can arrive somewhat late but is large, so a high data rate matters.
-
-   </details>
-
-2. **Bandwidth calculation:** Can the raw data of a lidar that outputs one million points per second, with 3 bytes per point, be carried on CAN running at 500 kbit/s?
-
-   <details>
-   <summary>Answer</summary>
-
-   It cannot. $`10^{6} \times 3 \times 8 = 24\ \text{Mbit/s}`$, which is 48 times 500 kbit/s. Raw point clouds are sent over Ethernet, and only processed object information is sent over CAN.
-
-   </details>
-
-3. **Levels 2 and 3:** What more must a system that performs lane keeping and adaptive cruise control at the same time take over to become level 3?
-
-   <details>
-   <summary>Answer</summary>
-
-   The system must take over monitoring of and response to the surroundings (OEDR). At level 2 the driver performs OEDR and supervises the system, and at level 3 the system also performs OEDR within the ODD, while the driver only stays ready to respond to requests to take over.
-
-   </details>
-
-4. **Checking termination:** On a CAN bus with the power off, the resistance between CAN_H and CAN_L measures 120 Ω. What is wrong?
-
-   <details>
-   <summary>Answer</summary>
-
-   Normally two 120 Ω resistors in parallel give 60 Ω. Measuring 120 Ω means one termination resistor is missing or the wire to one end is broken.
-
-   </details>
-
-5. **Bit stuffing:** Write the bit sequence after stuffing when ten dominant bits (d) are sent.
-
-   <details>
-   <summary>Answer</summary>
-
-   It is d d d d d Sr d d d d d Sr. Sr is inserted after five d's, and counting starts again from the d after Sr, so when five more d's follow, Sr is inserted again.
-
-   </details>
-
-6. **Arbitration:** Two nodes with IDs 0x123 and 0x121 start sending at the same time. Which node wins, and at which bit is the outcome decided?
-
-   <details>
-   <summary>Answer</summary>
-
-   0x123 is 00100100011 and 0x121 is 00100100001. The first nine bits from the most significant bit are the same, and at b1, the tenth bit sent, 0x123 sends recessive (1) and 0x121 sends dominant (0). Therefore 0x121 wins.
-
-   </details>
 
 ---
 
