@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-12-16
+> **Last Updated:** 2026-12-20
 
 > **Learning Objectives:**
 > 1. Explain the relationships among smart cars, connected cars, automated vehicles, CAVs, ITS, and C-ITS, and compare the Day phases of the European C2C-CC with the cooperation classes of the US SAE J3216
@@ -322,7 +322,7 @@ The POCF is the control function that manages the modes and transitions of a pla
 
 ### 1.12 ADAS Packages of Major Automakers
 
-Major automakers have sold sensors and ADAS functions bundled as packages. Examples are BMW Driver Assistance Plus, the Mercedes-Benz Driver Assistance Package, and Toyota Safety Sense 3.0, which combine sensors such as radars and cameras with functions such as highway assist, lane change assist, forward collision mitigation, and remote parking. The Mercedes-Benz package also includes Car-to-X communication, which receives hazard information from other vehicles and infrastructure and notifies the driver.
+Major automakers have sold ADAS packages that combine sensors such as radars and cameras with functions such as highway assist, lane change assist, forward collision mitigation, and remote parking, and the Mercedes-Benz package also includes Car-to-X communication, which receives hazard information from other vehicles and infrastructure and notifies the driver.
 
 ![Figure 11. Sensor configuration of Mercedes-Benz DRIVE PILOT](../../images/Week11_11-1_p28.png)
 
@@ -445,7 +445,7 @@ The **connected car** arose where the normal mobile communication domain, such a
 
 ### 2.3 Classification of Connected Car Services
 
-The areas and outlook of connected car services as summarized by Frost & Sullivan in 2020 (infotainment, smartphone integration, electric vehicle services, navigation, telematics) were covered in Week 1, Table 2. In its 2019 report, Frost & Sullivan divided the connected services that automakers can sell into seven areas (infotainment and telematics, ADAS and autonomous driving, location-based services, mobility services, powertrain performance and electric vehicles, value-added services, and smart interior and exterior) and grouped connected car services as a whole into four broad categories [18].
+The areas and representative services of connected cars were covered in Week 1 Section 1.2. In its 2019 report, Frost & Sullivan grouped connected car services as a whole into the following four broad categories [18].
 
 | Category | Example services |
 |:-----|:-----|
@@ -460,7 +460,7 @@ The areas and outlook of connected car services as summarized by Frost & Sulliva
 
 > **Definition:** A **human-machine interface (HMI)** is the point of contact through which people and machines exchange information. In a vehicle, displays, buttons, touchscreens, voice recognition, and head-up displays are HMIs.
 
-In 2020, Frost & Sullivan surveyed the HMI adoption of 15 automakers selling in Europe [19]. In this survey, displays, touchscreens, steering wheel buttons, and embedded voice recognition were standard at all 15 automakers, digital assistants were adopted by 11, and head-up displays (HUDs) by 9. Touchpads and gesture recognition were each used by only 2 automakers.
+A survey of the automakers selling in Europe around 2020 found that displays, touchscreens, steering wheel buttons, and embedded voice recognition were standard at all of them, and that digital assistants and head-up displays (HUDs) were adopted by more than half [19].
 
 The more information a connected car provides, the more important HMI design becomes.
 
@@ -1185,7 +1185,7 @@ What the two regimes share is that, where the driver has disappeared, a licensed
 33. SAE International, *On-Board System Requirements for V2V Safety Communications*, SAE J2945/1_201603, 2016.
 34. SAE International, *V2X Sensor-Sharing for Cooperative and Automated Driving*, SAE J3224_202208, 2022.
 35. ETSI TS 102 637-1, -2, -3, *Intelligent Transport Systems (ITS); Vehicular Communications; Basic Set of Applications; Parts 1-3*, 2010-2011.
-36. 국가기술표준원, KS R 1600-1\~7, 협력형 자율주행 시스템을 위한 V2X 메시지 명세.
+36. 국가기술표준원, KS R 1600-1 to KS R 1600-7, 협력형 자율주행 시스템을 위한 V2X 메시지 명세.
 37. 산업통상자원부 국가기술표준원, "데이터 표준화로 자율주행 상용화 목표 순항 중," 보도자료, 2023-06-26. https://m.korea.kr/briefing/pressReleaseView.do?newsId=156577006
 38. AASHTO, ITE, NEMA, and SAE, *Connected Intersections (CI) Implementation Guide*, CTI 4501 v01.01, Institute of Transportation Engineers, 2022. https://www.ite.org/ITEORG/assets/File/Standards/CTI%204501v0101.pdf
 39. *Automated and Electric Vehicles Act 2018*, United Kingdom, 2018. https://www.legislation.gov.uk/ukpga/2018/18

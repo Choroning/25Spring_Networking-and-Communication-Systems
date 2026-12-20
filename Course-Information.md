@@ -2,7 +2,7 @@
 
 [Repository Guide](README.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **Last Updated:** 2026-12-08
+> **Last Updated:** 2026-12-20
 
 ## Table of Contents
 
@@ -101,3 +101,4 @@
 |:-----|:-----|
 | Lecture Materials | Weekly PPT lecture materials (the main textbook) and video lectures provided by the instructor, and appendix materials introducing research institutes and the physical composition of autonomous vehicles |
 | Main Sources Cited in the Lecture Materials | KATECH materials, Networking for Control & Automation, Frost & Sullivan's Global Connected Car Market Outlook and Global Autonomous Driving Industry Outlook, C2C-CC reports, SAE J2735, SAE J3216, 3GPP TR 36.885, ITU-R M.2083, ISO TC204 WG14 materials, JARI AAI Summit presentations, the SIP-adus R&D Plan, U.S. Department of Transportation (U.S. DOT) materials, Bosch, IT Wiki, 모두의 네트워크 |
+| Supplementary-Unit Reference | No university course devoted to in-vehicle networks was found, so Chapters 15 and 16 and the supplement boxes of Week 9 follow public specifications and original papers. Chapter 15 follows the public AUTOSAR R23-11 specifications (SOME/IP, SOME/IP-SD, DCM, CanTp, DoIP), the Linux kernel ISO-TP documentation and source, and the IANA port registry; Chapter 16 follows the AUTOSAR SecOC specifications (R23-11), NIST SP 800-38B, vehicle attack studies (Koscher et al. 2010, Checkoway et al. 2011, Miller and Valasek 2015, Cho and Shin 2016), UN R155, IEEE 802.1 Working Group material on MACsec (802.1AE), RFC 9846, and a paper comparing security risk analysis methods for automotive systems; and the supplement boxes of Week 9 follow material from the IEEE P802.3cg working group, UNH-IOL, and CiA. The sources used in each unit are listed in that unit's references. |

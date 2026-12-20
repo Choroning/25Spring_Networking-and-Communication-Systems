@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-12-16
+> **Last Updated:** 2026-12-20
 
 > **Learning Objectives:**
 > 1. Distinguish information, data, signal, signaling, and transmission, and explain the four combinations of encoding data into signals
@@ -10,7 +10,7 @@
 > 3. Draw the waveforms of a given bit stream in NRZ-L, NRZI, RZ, Manchester, and differential Manchester codes
 > 4. Compute the transmission rate of voice with the sampling theorem and PCM, and compare FDM and TDM
 > 5. Compare the structure and characteristics of twisted pair, coaxial cable, optical fiber, and wireless media
-> 6. Compare circuit switching, packet switching (datagram and virtual circuit), multirate circuit switching, frame relay, and cell relay, and describe the facilities and research areas of JARI
+> 6. Compare circuit switching, packet switching (datagram and virtual circuit), multirate circuit switching, frame relay, and cell relay, and describe the research areas of JARI and its truck platooning research
 
 ---
 
@@ -42,12 +42,8 @@
   - [3.6 Frame Relay](#36-frame-relay)
   - [3.7 Cell Relay and the Spectrum of Switching Techniques](#37-cell-relay-and-the-spectrum-of-switching-techniques)
 - [4. Appendix: Japan Automobile Research Institute (JARI)](#4-appendix-japan-automobile-research-institute-jari)
-  - [4.1 Locations of JARI](#41-locations-of-jari)
-  - [4.2 Tsukuba Research Facility](#42-tsukuba-research-facility)
-  - [4.3 Shirosato Test Center](#43-shirosato-test-center)
-  - [4.4 Organization](#44-organization)
-  - [4.5 Major Facility: Hydrogen and Fuel Cell Test Facility](#45-major-facility-hydrogen-and-fuel-cell-test-facility)
-  - [4.6 Major Facility: Truck Platooning](#46-major-facility-truck-platooning)
+  - [4.1 Sites and Research Areas](#41-sites-and-research-areas)
+  - [4.2 Truck Platooning](#42-truck-platooning)
 - [Concept Applications](#concept-applications)
 - [Summary](#summary)
 - [Self-Check Questions](#self-check-questions)
@@ -668,7 +664,7 @@ The properties of datagrams are as follows.
 - It is a variable-length packet consisting of a header and a data part.
 - The packets of one message are handled independently of one another.
 
-> **Note:** The lecture material gives the maximum datagram size as 65,536 bytes, but because the total length field of the IPv4 header is 16 bits and expresses the length including the header, the maximum is $2^{16} - 1 = 65{,}535$ bytes [2].
+> **Note:** The lecture material gave the maximum datagram size as 65,536 bytes, which is an error: the total length field of the IPv4 header is 16 bits and expresses the length including the header, so the maximum is $2^{16} - 1 = 65{,}535$ bytes [2].
 
 ![Figure 23. Packet switching with the virtual circuit approach](../../images/Week04_p55.png)
 
@@ -697,9 +693,7 @@ Circuit switching operates only at a specific data rate. For example, sending da
 
 > **Definition:** **Multirate circuit switching (MRCS)** combines circuit switching with multiplexing to gain flexibility in data rate. It provides several channels of fixed data rates, and one or more channels are chosen to match the required rate.
 
-> **Definition:** **ISDN (integrated services digital network)** is a technology that supports the digital transmission of video, fax, voice, and data traffic in one network.
-
-ISDN is a typical example of multirate circuit switching. The basic rate interface (BRI) consists of two 64 kbps B channels and one 16 kbps D channel, providing $2 \times 64 + 16 = 144$ kbps in total [3]. A user can make a telephone call over one B channel (64 kbps) or bond the two B channels to send data at 128 kbps. In this way the data rate can be selected, but the choices are still the given fixed rates. ISDN spread in the 1990s but was later replaced by modern long-distance networking technologies.
+A typical example is **ISDN (integrated services digital network)**, which supports voice, fax, and data in one digital network. The basic rate interface (BRI) consists of two 64 kbps B channels and one 16 kbps D channel, providing $2 \times 64 + 16 = 144$ kbps in total [3], and a user chooses one B channel (64 kbps) or both (128 kbps). The rate can be selected, but the choices are still the given fixed rates. ISDN spread in the 1990s but was later replaced by modern long-distance networking technologies.
 
 ### 3.6 Frame Relay
 
@@ -707,20 +701,13 @@ ISDN is a typical example of multirate circuit switching. The basic rate interfa
 
 > **Definition:** **Frame relay** is a packet-switching protocol that improved the packet transmission technology of X.25 to suit high-speed data communication, leaving error handling to the end stations rather than to intermediate nodes.
 
-The characteristics of frame relay are as follows.
-
-- Data is placed in variable-length units called frames.
-- Error correction functions such as retransmission are left not to the intermediate nodes but to the end stations at both ends. In this way, the overall data rate is increased.
-- It assumes that modern transmission lines have low error rates and that end systems have intelligent logic to handle errors.
-- Therefore, no overhead for error control is needed at each node, and removing the overhead bits can increase the data rate.
+Frame relay places data in variable-length units called frames. Because it assumes that modern transmission lines have low error rates and that end systems have intelligent logic to handle errors, it leaves error correction such as retransmission to the end stations and removes the error control overhead at each node to raise the data rate.
 
 ### 3.7 Cell Relay and the Spectrum of Switching Techniques
 
 > **Definition:** **Cell relay** is a method that puts data into small fixed-length packets called cells and transmits them with statistical multiplexing. It is also called ATM (asynchronous transfer mode).
 
-- It evolved from frame relay. Like frame relay, it reduces error control at the nodes, and in addition it fixes the length.
-- It is more advanced than multirate circuit switching (MRCS), because it can provide any rate by adjusting the number of cells rather than a few fixed rates.
-- An ATM cell is 53 bytes, consisting of a 5-byte header and a 48-byte payload [4]. Because the length is fixed, nodes can switch cells quickly in hardware, and the delay is easy to predict. The DQDB of Week 3 uses 53-byte slots for compatibility with ATM.
+Cell relay reduces error control at the nodes like frame relay and in addition fixes the length. Unlike multirate circuit switching, which can choose only a few fixed rates, it can provide any rate by adjusting the number of cells. An ATM cell is 53 bytes, consisting of a 5-byte header and a 48-byte payload [4], and because the length is fixed, nodes can switch cells quickly in hardware and the delay is easy to predict. The DQDB of Week 3 uses 53-byte slots for compatibility with ATM.
 
 > **Note:** **What came after frame relay and ATM.** MPLS (multiprotocol label switching) was standardized in 2001 [5]. Like an ATM switch, it forwards by a short fixed-length label (the label-swapping method behind the virtual circuit of Section 3.4), but it attaches the label to variable-length packets, so packets are not cut into 53-byte cells [5]. In 2006 the IETF defined how to carry frame relay frames and ATM cells across an MPLS network [6], [7]. The stated purpose is to support existing and new services on a single packet network infrastructure and so reduce the complexity of a service provider's infrastructure [7].
 
@@ -747,89 +734,26 @@ Circuit switching at the left end of Figure 25 is a simple method that operates 
 
 > **Definition:** **JARI (Japan Automobile Research Institute)** is a Japanese research institute that researches and tests automotive safety, environment, energy, and intelligent transport systems (ITS).
 
-### 4.1 Locations of JARI
+### 4.1 Sites and Research Areas
 
-![Figure 26. JARI sites in the Kanto region, the Tsukuba Research Facility, and the Shirosato Test Center](../../images/Week04_p66.png)
+JARI has three sites, the Tsukuba headquarters, the Shirosato Test Center, and the Tokyo branch, all in the Kanto region northeast of Tokyo. The core of its research lies in the four research divisions of energy and environment, fuel cells and electric vehicles (FC-EV), ITS, and safety, which respond to the key challenges of the automotive industry: environmental friendliness, safety, and intelligence. The roles of the two research sites are shown in Table 13.
 
-*Figure 26. JARI sites in the Kanto region, the Tsukuba Research Facility, and the Shirosato Test Center*
-
-JARI has three sites: the Tsukuba headquarters, the Shirosato Test Center, and the Tokyo branch. On the map in Figure 26, all three are in the Kanto region northeast of Tokyo, with Tsukuba to the north between Tokyo and Narita Airport and Shirosato farther north. Of the photos on the right, the upper one is the Shirosato Test Center and the lower one is the Tsukuba Research Facility.
-
-### 4.2 Tsukuba Research Facility
-
-![Figure 27. Facilities of the Tsukuba Research Facility](../../images/Week04_p67.png)
-
-*Figure 27. Facilities of the Tsukuba Research Facility*
-
-The Tsukuba Research Facility has the following facilities.
-
-| Facility | Content |
+| Site | Main facilities and role |
 |:-----|:-----|
-| Laboratory for heavy-duty ultra-low emission vehicles | Researches technologies that reduce the emissions of heavy vehicles such as trucks and buses. |
-| Laboratories for EV, FC and batteries | Research electric vehicles (EV), fuel cells (FC), and batteries. |
-| Driving simulator | Places a real vehicle inside a round screen enclosure and studies driver responses in a virtual road environment. |
-| All-purpose test road | Total length of 1,500 m. |
-| Crash test facility | Evaluates safety by crashing vehicles into each other or into motorcycles on several runways that fan out. |
+| Tsukuba Research Facility | Has laboratories that research emission reduction for heavy vehicles, electric vehicles (EV), fuel cells (FC), and batteries, a driving simulator that studies driver responses, and a crash test facility. |
+| Shirosato Test Center | Has test roads such as a circling test site, a high-speed loop road (5,500 m), a low-friction road, and a bad road on its 302 ha site, and evaluates, for example, the fire safety of vehicles with high-pressure hydrogen tanks in its Hydrogen and Fuel Cell Vehicle Safety Evaluation Test Facility (Hy-SEF). |
 
-*Table 13. Facilities of the Tsukuba Research Facility*
+*Table 13. The two research sites of JARI*
 
-### 4.3 Shirosato Test Center
+### 4.2 Truck Platooning
 
-![Figure 28. Test roads of the Shirosato Test Center](../../images/Week04_p68.png)
+![Figure 26. Air flow simulation results and drag coefficients for platooning of three trucks](../../images/Week04_p71.png)
 
-*Figure 28. Test roads of the Shirosato Test Center*
-
-The Shirosato Test Center has an area of 302 ha (910,000 pyeong). One hectare is 10,000 m² and one pyeong (a Korean unit of area) is about 3.3058 m², so $3{,}020{,}000 / 3.3058 \approx 913{,}000$ pyeong, and the two values agree.
-
-| Facility | Scale |
-|:-----|:-----|
-| Circling test site | Turning radius of 80 m |
-| All-purpose test road | Total length of 1,500 m |
-| Multi-application test, NV test, and driving noise test road | Total length of 1,500 m. Tests noise and vibration (NV) and driving noise. |
-| Bad road test site | Gravel road, 620 m per lap |
-| Low friction road | Total length of 1,410 m. A slippery surface with a low friction coefficient (µ). |
-| High-speed loop road | Total length of 5,500 m |
-| Service road | Total length of 5,694 m |
-| Safety evaluation facilities for hydrogen and FCV | The facility of Section 4.5. |
-| Control building area | Manages the whole test center. |
-
-*Table 14. Facilities of the Shirosato Test Center*
-
-### 4.4 Organization
-
-As of April 2013, JARI's organization places the following departments under the president, the executive board (managing director, senior executive director, and executive director), and the auditor.
-
-| Category | Departments |
-|:-----|:-----|
-| Research divisions | Energy and Environment Research Division, FC-EV Research Division, ITS Research Division, Safety Research Division |
-| Research support and planning | Advanced Research Department, Global Networking, Strategic Planning and Management Department, Robot Project Promotion Department, Research Planning and Administration Division |
-| Operations and certification | General Administration Division, JNX Center, Registration Body, STC Administration Department |
-
-*Table 15. Organization of JARI (as of April 2013)*
-
-The core of the research lies in the four research divisions of energy and environment, fuel cells and electric vehicles, ITS, and safety, which respond to the key challenges of the automotive industry: environmental friendliness, safety, and intelligence.
-
-### 4.5 Major Facility: Hydrogen and Fuel Cell Test Facility
-
-![Figure 29. Safety evaluation facility for hydrogen and fuel cell vehicles, a battery cell, and vehicle fire testing](../../images/Week04_p70.png)
-
-*Figure 29. Safety evaluation facility for hydrogen and fuel cell vehicles, a battery cell, and vehicle fire testing*
-
-JARI conducts the following research on hydrogen and fuel cells, fuel cell vehicles (FCV), hybrid electric vehicles (HEV), and battery electric vehicles (BEV).
-
-- **Performance and safety evaluation:** The left side of Figure 29 is the Hydrogen and Fuel Cell Vehicle Safety Evaluation Test Facility (Hy-SEF), and the lower right is a vehicle fire test. It evaluates, for example, the safety of a vehicle with a high-pressure hydrogen tank when engulfed in fire.
-- **Standardization:** Evaluation methods are turned into standards and used in establishing international regulations.
-- **Highly efficient batteries:** The upper right of Figure 29 is the JARI standard cell, used as a reference for performance evaluation.
-
-### 4.6 Major Facility: Truck Platooning
-
-![Figure 30. Air flow simulation results and drag coefficients for platooning of three trucks](../../images/Week04_p71.png)
-
-*Figure 30. Air flow simulation results and drag coefficients for platooning of three trucks*
+*Figure 26. Air flow simulation results and drag coefficients for platooning of three trucks*
 
 > **Definition:** **Platooning** is a way of driving in which several vehicles, linked by communication, travel together in a line while keeping short gaps between them. The vehicle in front parts the air, so the vehicles behind meet less air resistance and save fuel.
 
-JARI researches autonomous driving and platooning as part of developing energy-saving ITS technologies. The results in Figure 30 are as follows.
+JARI researches autonomous driving and platooning as part of developing energy-saving ITS technologies. The results in Figure 26 are as follows.
 
 - **Air flow simulation (left graph):** Shows, for each inter-vehicle gap, the rate at which the total running resistance decreases when three trucks platoon. The improvement is about 24% at a gap of 2 m, about 15% at 4 m, about 10% at 8 m, and about 9% at 12 m, and an improvement of about 8.5% remains even at 24 m. The shorter the gap, the larger the effect. The condition noted in the figure is 80 km/h with a gap of 4-12 m.
 - **Drag coefficient (lower right graph):** With the drag coefficient (CD) of a stand-alone truck taken as 100%, the three trucks in the platoon, #3, #2, and #1, have about 75%, 50%, and 76%, respectively. The middle truck, shielded by trucks both in front and behind, has the lowest drag.
@@ -850,7 +774,7 @@ Platooning can keep short gaps safely only if acceleration and braking are synch
 | Communication errors are frequent in wiring that runs past a motor in a factory. | The location is noisy, so replacing UTP with STP or optical fiber reduces interference (Sections 2.3 and 2.5). |
 | A device that sends a short sensor value every few seconds is connected to a network. | The traffic is short and intermittent, so packet switching, especially datagrams with no setup delay, suits it better than circuit switching, which monopolizes a circuit (Sections 3.3 and 3.4). |
 
-*Table 16. Concept application cases*
+*Table 14. Concept application cases*
 
 **True/False Check:**
 

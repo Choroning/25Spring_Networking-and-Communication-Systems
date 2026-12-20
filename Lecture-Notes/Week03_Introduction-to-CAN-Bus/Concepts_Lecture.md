@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-26
+> **Last Updated:** 2026-12-20
 
 > **Learning Objectives:**
 > 1. Explain CAN differential signaling and the meaning of dominant and recessive bits, and explain why termination resistors are needed
@@ -44,11 +44,10 @@
   - [3.5 Basic Topologies: Bus and Ring](#35-basic-topologies-bus-and-ring)
   - [3.6 An Example Network Configuration and the Networks in a Vehicle](#36-an-example-network-configuration-and-the-networks-in-a-vehicle)
 - [4. Appendix: Physical Composition of Autonomous Vehicles](#4-appendix-physical-composition-of-autonomous-vehicles)
-  - [4.1 Technology Competitiveness of Autonomous Driving Companies](#41-technology-competitiveness-of-autonomous-driving-companies)
-  - [4.2 Waymo](#42-waymo)
-  - [4.3 Tesla](#43-tesla)
-  - [4.4 GM Cruise](#44-gm-cruise)
-  - [4.5 Comparison of the Three Sensor Configurations](#45-comparison-of-the-three-sensor-configurations)
+  - [4.1 Waymo](#41-waymo)
+  - [4.2 Tesla](#42-tesla)
+  - [4.3 GM Cruise](#43-gm-cruise)
+  - [4.4 Comparison of the Three Sensor Configurations](#44-comparison-of-the-three-sensor-configurations)
 - [Concept Applications](#concept-applications)
 - [Summary](#summary)
 - [Self-Check Questions](#self-check-questions)
@@ -746,8 +745,6 @@ Pins not listed in Table 15 are free for manufacturers to use. Which protocol a 
 
 *Table 16. In-vehicle multimedia network protocols*
 
-> **Note:** The lecture material states that IDB-C uses optical fiber media, but the physical layer of IDB-C is based on CAN 2.0B as defined in SAE J2284-2 and therefore uses copper twisted pair [9].
-
 Synchronous bandwidth is a part of the capacity reserved permanently for data that must flow at a constant rate without interruption, such as voice and video, and asynchronous bandwidth distributes the remaining capacity to data that arise irregularly, such as files and control messages.
 
 ---
@@ -812,13 +809,7 @@ flowchart LR
 
 *Figure 32. DQDB connecting hosts with two buses in opposite directions*
 
-In Figure 32, bus 1 carries data from A (head) toward D (tail), and bus 2 carries data from D toward A. Every host is connected to both buses, so it sends to hosts on its right over bus 1 and to hosts on its left over bus 2. The starting point of each bus continuously generates empty slots of a fixed size and sends them down the bus, and a host fills a passing empty slot with its data. The two ends of the buses are sometimes joined to form a loop.
-
-The characteristics of DQDB are as follows.
-
-- **Distributed data queue:** Each host maintains its own queue information by counting the requests from other hosts waiting to send before it. This means that the queue is distributed over the hosts without a central controller.
-- **FIFO-based shared slots:** To avoid collisions that can occur during data transmission, hosts take empty slots in the order of their requests (FIFO, first in first out). Therefore, no collision occurs in which two or more hosts write the same slot.
-- **ATM compatibility:** DQDB supports 53-byte frames (slots) compatible with ATM (asynchronous transfer mode). ATM is covered in Week 4.
+In Figure 32, bus 1 carries data from A (head) toward D (tail), and bus 2 carries data from D toward A. The starting point of each bus continuously sends empty slots of a fixed size down the bus, and a host fills a passing empty slot of bus 1 with data for hosts on its right and an empty slot of bus 2 with data for hosts on its left. Each host keeps a **distributed data queue**, counting the requests of hosts that are waiting to send before it, and takes empty slots in the order of request (FIFO), so two hosts never write into the same slot. The slots are 53 bytes long for compatibility with ATM, which is covered in Week 4. DQDB was standardized as IEEE 802.6, but that working group has since been disbanded (Week 7).
 
 ### 3.4 WAN
 
@@ -920,62 +911,23 @@ An autonomous vehicle perceives its surroundings with sensors such as cameras, L
 
 > **Definition:** An **HD map (high-definition map)** is a map for autonomous driving that contains lanes, signs, and road boundaries with centimeter-level precision.
 
-### 4.1 Technology Competitiveness of Autonomous Driving Companies
+### 4.1 Waymo
 
-![Figure 39. Ranking of the technology competitiveness of autonomous driving companies](../../images/Week03_Appendix_p02.png)
+The fifth-generation system (2020) of Waymo, Google's autonomous driving company, consists of 29 cameras, 5 LIDARs produced in-house, and short- and mid-range radars, and uses Google's HD maps. The sixth-generation system unveiled in 2024 reduces the sensor count to 13 cameras, 4 LIDARs, and 6 radars [10].
 
-*Figure 39. Ranking of the technology competitiveness of autonomous driving companies*
+![Figure 39. Sensor placement and sensor coordinate configuration of a Waymo vehicle](../../images/Week03_Appendix_p04.png)
 
-Figure 39 is the ranking of autonomous driving companies published by Navigant Research in 2020. The horizontal axis is strategy and the vertical axis is execution, and according to their scores on the two axes, the companies are divided into four groups: leaders, contenders, challengers, and followers.
+*Figure 39. Sensor placement and sensor coordinate configuration of a Waymo vehicle*
 
-- **Leaders:** Waymo, Ford Autonomous Vehicles, Cruise, Baidu.
-- **Contenders:** Intel-Mobileye, Aptiv-Hyundai, Zoox, Yandex, Volkswagen Group, Daimler-Bosch, Toyota, May Mobility, Voyage Auto. Intel-Mobileye and Aptiv-Hyundai lie on the boundary with the leaders, and BMW lies on the boundary with the challengers.
-- **Challengers:** Volvo, Renault-Nissan-Mitsubishi, NAVYA, Tesla. Tesla is in the lowest position.
+The upper part of Figure 39 marks the LIDAR on the roof of a Waymo vehicle and the cameras and radars around the body. The lower part shows, from above, the LIDAR placement (TOP, FRONT, SIDE_LEFT and SIDE_RIGHT, and REAR), the camera fields of view (FRONT, FRONT_LEFT, FRONT_RIGHT, SIDE_LEFT, SIDE_RIGHT), and the vehicle coordinate axes (x forward, y to the left, z up). To merge the data of many sensors, the position and orientation of every sensor must be expressed precisely in the vehicle coordinate system.
 
-This ranking evaluates the strategy and execution for commercializing fully autonomous driving without a driver, such as robotaxis, so a company that has sold many driver assistance functions can still be rated low.
+### 4.2 Tesla
 
-### 4.2 Waymo
+Tesla uses neither LIDAR nor HD maps and perceives its surroundings mainly with eight cameras, and until around 2020 it also used one front radar and ultrasonic sensors. In 2021 it moved to Tesla Vision, which perceives with cameras alone, by removing radar starting with Model 3 and Model Y vehicles built in North America, and in 2022 it began removing the ultrasonic sensors as well, starting with Model 3 and Model Y [11]. For computing, HW2 and HW2.5 (2016-2019) used a computer based on NVIDIA DRIVE PX 2, and from HW3 (2019) Tesla uses its own FSD chip [12].
 
-The vehicles of Waymo, Google's autonomous driving company, are equipped with about 40 sensors including 29 cameras, and use Google maps.
+![Figure 40. Sensing ranges of the Tesla Model 3 sensors](../../images/Week03_Appendix_p06.png)
 
-| Component | Details |
-|:-----|:-----|
-| Cameras | In 2016 there were 12 in total: 3 front, 4 surround, 3 for mirror replacement, and 2 for driver monitoring. The fifth-generation system of 2020 increased this to 29. |
-| LIDAR | 5 in total: 1 long-range and 4 corner units. Google produces them in-house. |
-| RADAR | Short- and mid-range corner radars, whose number the source material estimates at six. |
-| Computing module | The source material states that it uses Intel products. |
-| Map | Uses Google's HD map. |
-
-*Table 18. Configuration of Waymo autonomous vehicles*
-
-![Figure 40. Sensor placement and sensor coordinate configuration of a Waymo vehicle](../../images/Week03_Appendix_p04.png)
-
-*Figure 40. Sensor placement and sensor coordinate configuration of a Waymo vehicle*
-
-The upper part of Figure 40 marks the LIDAR on the roof of a Waymo vehicle and the cameras and radars around the body. The lower part shows, from above, the LIDAR placement (TOP, FRONT, SIDE_LEFT and SIDE_RIGHT, and REAR), the camera fields of view (FRONT, FRONT_LEFT, FRONT_RIGHT, SIDE_LEFT, SIDE_RIGHT), and the vehicle coordinate axes (x forward, y to the left, z up). To merge the data of many sensors, the position and orientation of every sensor must be expressed precisely in the vehicle coordinate system.
-
-### 4.3 Tesla
-
-Tesla does not use LIDAR, and until around 2020 it perceived its surroundings with eight cameras, one front radar, and ultrasonic sensors. The source material states that Tesla pursued automated driving with eight cameras alone and then adopted radar again.
-
-| Component | Details |
-|:-----|:-----|
-| Cameras | 8 in total: a triple front camera (3), forward looking side cameras (2), rearward looking side cameras (2), and a rear view camera (1). Developed in-house in cooperation with ON Semiconductor. Tesla parted ways with Mobileye after the first fatal crash with Autopilot engaged in 2016. |
-| RADAR | Has used Continental's combined long- and short-range radar. |
-| Computing module | HW2 and HW2.5 (2016-2019) used computers based on NVIDIA DRIVE PX 2, and from HW3 (2019) Tesla uses its own FSD chip [10]. The autonomous driving software is developed in-house. |
-| Map | Downloads navigation maps over Wi-Fi and does not use HD maps. |
-
-*Table 19. Configuration of Tesla autonomous vehicles*
-
-![Figure 41. Sensors and computing devices of the Tesla Model 3](../../images/Week03_Appendix_p05.png)
-
-*Figure 41. Sensors and computing devices of the Tesla Model 3*
-
-Figure 41 is the result of a teardown analysis of the Tesla Model 3 and marks the locations of the triple front camera above the windshield, the forward looking side cameras in the front fenders, the rearward looking side (repeater) cameras near the B-pillars, the rear camera in the trunk handle, the driver assistance controller (Autopilot 3.0), Continental's long- and short-range radar, and Valeo's ultrasonic sensors.
-
-![Figure 42. Sensing ranges of the Tesla Model 3 sensors](../../images/Week03_Appendix_p06.png)
-
-*Figure 42. Sensing ranges of the Tesla Model 3 sensors*
+*Figure 40. Sensing ranges of the Tesla Model 3 sensors*
 
 | Sensor | Maximum sensing distance |
 |:-----|:-----|
@@ -988,43 +940,33 @@ Figure 41 is the result of a teardown analysis of the Tesla Model 3 and marks th
 | Rear view camera | 50 m |
 | Ultrasonics | 8 m |
 
-*Table 20. Maximum sensing distances of the Tesla Model 3 sensors*
+*Table 18. Maximum sensing distances of the Tesla Model 3 sensors*
 
-In Figure 42 and Table 20, the front is covered by three cameras with different fields of view overlapping with the radar, the sides and rear by cameras, and the immediate surroundings of the vehicle by ultrasonic sensors. The narrower a camera's field of view, the farther it sees, and the wider the field of view, the wider the nearby area it sees.
+Figure 40 and Table 18 show the configuration of around 2020, when radar and ultrasonic sensors were still used. The front is covered by three cameras with different fields of view overlapping with the radar, the sides and rear by cameras, and the immediate surroundings of the vehicle by ultrasonic sensors. The narrower a camera's field of view, the farther it sees, and the wider the field of view, the wider the nearby area it sees.
 
-### 4.4 GM Cruise
+### 4.3 GM Cruise
 
-The vehicles of Cruise, GM's autonomous driving company, carry 42 sensors including 16 cameras, and GM has acquired major sensor companies with its financial resources.
+Around 2020 the vehicles of Cruise, GM's autonomous driving subsidiary, carried 42 sensors in all: 5 LIDARs, 16 cameras, and 21 radars. In December 2024 GM decided to stop funding Cruise's robotaxi development and to combine the Cruise and GM technical teams into a single effort focused on driver assistance and autonomous driving for personal vehicles [13].
 
-| Component | Details |
-|:-----|:-----|
-| Sensors | 5 LIDARs, 16 cameras, and 21 radars. GM acquired the LIDAR startup Strobe in 2017 and the radar manufacturer Astyx in 2020. |
-| Computing module | The source material states that it uses solutions from Intel and NVIDIA. |
-| Map | GM's driver assistance system Super Cruise uses HD maps made by Ushr of Detroit. Ushr was acquired by DMP (Dynamic Map Platform) of Japan in February 2019. |
+![Figure 41. Sensor configuration of a Cruise autonomous vehicle](../../images/Week03_Appendix_p08.png)
 
-*Table 21. Configuration of GM Cruise autonomous vehicles*
+*Figure 41. Sensor configuration of a Cruise autonomous vehicle*
 
-![Figure 43. Sensor configuration of a Cruise autonomous vehicle](../../images/Week03_Appendix_p08.png)
+In Figure 41, the LIDARs precisely detect fixed and moving objects, and the cameras detect and track pedestrians and cyclists and recognize features such as traffic lights and free space. The long-range radars detect moving vehicles and measure their velocity, the articulating radars detect moving vehicles at long range over a wide field of view, and the short-range radars detect objects around the vehicle.
 
-*Figure 43. Sensor configuration of a Cruise autonomous vehicle*
-
-In Figure 43, the LIDARs precisely detect fixed and moving objects, and the cameras detect and track pedestrians and cyclists and recognize features such as traffic lights and free space. The long-range radars detect moving vehicles and measure their velocity, the articulating radars detect moving vehicles at long range over a wide field of view, and the short-range radars detect objects around the vehicle.
-
-### 4.5 Comparison of the Three Sensor Configurations
+### 4.4 Comparison of the Three Sensor Configurations
 
 | Item | Waymo | Tesla | GM Cruise |
 |:-----|:-----|:-----|:-----|
 | Number of sensors | About 40 | Centered on 8 cameras | 42 |
 | Cameras | 29 | 8 | 16 |
-| LIDAR | 5 (produced in-house) | Not used | 5 (Strobe acquired) |
-| RADAR | 6 (source estimate) | Continental radar | 21 (Astyx acquired) |
-| Map | Google HD map | Navigation map (no HD map) | Ushr HD map (Super Cruise) |
+| LIDAR | 5 (produced in-house) | Not used | 5 |
+| RADAR | Short- and mid-range radars | 1 front radar (removed from 2021) | 21 |
+| Map | Google HD map | Navigation map (no HD map) | HD map |
 
-*Table 22. Comparison of the sensor configurations of Waymo, Tesla, and GM Cruise*
+*Table 19. Sensor configurations of Waymo, Tesla, and GM Cruise around 2020*
 
 Waymo and Cruise chose an approach that mounts many LIDARs, radars, and cameras and uses HD maps together. Sensors based on different principles compensate for each other's weaknesses, so robustness is high but the cost is large. Tesla chose an approach that reduces the number of sensors and the cost by centering on cameras and improves perception with software trained on large amounts of driving data. As the number of sensors grows, so does the amount of data exchanged inside the vehicle, so autonomous vehicles need high-speed networks much faster than CAN, such as automotive Ethernet.
-
-> **Note:** The configurations in Tables 18-21 are based on reports and analyses from around 2020. Each company's sensor configuration changes with every hardware generation.
 
 ---
 
@@ -1040,7 +982,7 @@ Waymo and Cruise chose an approach that mounts many LIDARs, radars, and cameras 
 | A new instrument cluster ECU is added to a vehicle to display the existing vehicle speed message. | Because CAN uses broadcast communication, there is no need to change the transmitting ECU; only the acceptance filter of the new ECU is set to the vehicle speed identifier (Section 1.7). |
 | Power windows and seat heaters are to be networked cheaply. | They are body electronics that need no fast response, so LIN, a single-wire low-speed network, is suitable (Section 2.2). |
 
-*Table 23. Concept application cases*
+*Table 20. Concept application cases*
 
 **True/False Check:**
 
@@ -1179,7 +1121,7 @@ Waymo and Cruise chose an approach that mounts many LIDARs, radars, and cameras 
     <details>
     <summary>Answer</summary>
 
-    Waymo uses a multi-sensor strategy with 29 cameras, 5 LIDARs, 6 radars, and HD maps, in which sensors based on different principles complement each other, giving high robustness at a high cost. Tesla uses a strategy centered on 8 cameras with radar as a supplement and without LIDAR or HD maps, reducing cost and improving perception with software. Cameras and LIDARs produce tens to hundreds of Mbps of data or more, which CAN, at up to 1 Mbps, cannot carry, so high-speed networks such as automotive Ethernet are needed.
+    Waymo uses a multi-sensor strategy with 29 cameras, 5 LIDARs, radars, and HD maps, in which sensors based on different principles complement each other, giving high robustness at a high cost. Tesla uses a strategy centered on 8 cameras without LIDAR or HD maps (and since 2021 without radar, using cameras alone), reducing cost and improving perception with software. Cameras and LIDARs produce tens to hundreds of Mbps of data or more, which CAN, at up to 1 Mbps, cannot carry, so high-speed networks such as automotive Ethernet are needed.
 
     </details>
 
@@ -1198,4 +1140,7 @@ Waymo and Cruise chose an approach that mounts many LIDARs, radars, and cameras 
 7. N. Navet, Y. Song, F. Simonot-Lion, and C. Wilwert, "Trends in automotive communication systems," *Proceedings of the IEEE*, vol. 93, no. 6, pp. 1204-1223, 2005.
 8. CSS Electronics, "OBD2 Explained - A Simple Intro," *CSS Electronics*. https://www.csselectronics.com/pages/obd2-explained-simple-intro
 9. SAE International, *ITS Data Bus - IDB-C Physical Layer*, SAE J2366/1, Nov. 2001.
-10. Tesla, Inc., "Tesla Autonomy Day," investor presentation, Palo Alto, CA, USA, Apr. 22, 2019.
+10. S. Jeyachandran, "Meet the 6th-generation Waymo Driver," *Waymo Blog*, Aug. 19, 2024. https://waymo.com/blog/2024/08/meet-the-6th-generation-waymo-driver/
+11. K. Korosec, "Tesla is now building Model 3 and Model Y vehicles without ultrasonic sensors," *TechCrunch*, Oct. 4, 2022. https://techcrunch.com/2022/10/04/tesla-is-now-building-model-3-and-model-y-vehicles-without-ultrasonic-sensors
+12. Tesla, Inc., "Tesla Autonomy Day," investor presentation, Palo Alto, CA, USA, Apr. 22, 2019.
+13. General Motors, "GM to refocus autonomous driving development on personal vehicles," news release, Dec. 10, 2024, reproduced in *Automotive World*. https://www.automotiveworld.com/news/gm-to-refocus-autonomous-driving-development-on-personal-vehicles/

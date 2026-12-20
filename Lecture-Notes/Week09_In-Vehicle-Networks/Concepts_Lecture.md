@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-12-16
+> **Last Updated:** 2026-12-20
 
 > **Learning Objectives:**
 > 1. Compare the in-vehicle networks of each domain (LIN, CAN, FlexRay, MOST, TTEthernet) by speed, cost, and communication method, and explain the difference between event-triggered and time-triggered communication
@@ -711,6 +711,8 @@ The IEEE standards used for automotive Ethernet fall into three groups.
 
 > **Definition:** **TSN (time-sensitive networking)** extends its scope to control data in vehicles and industry.
 
+> **Supplement:** **10BASE-T1S and the zonal architecture.** IEEE Std 802.3cg-2019 (approved on November 7, 2019) defined Ethernet running at 10 Mb/s over a single twisted pair [8]. Among its PHYs, 10BASE-T1S is a multidrop bus in which several nodes share one line; up to eight nodes are connected to one line, and PHY-level collision avoidance (PLCA) lets each node transmit only in its own turn, following the beacon sent by node 0 [9]. This has started a movement to move even the low-speed sensor data so far carried by CAN, LIN, and FlexRay onto Ethernet and to connect the whole vehicle by Ethernet, and the technology is regarded as a good fit for the zonal architecture, which groups controllers and wiring by location in the vehicle (zone) rather than by function (domain) [9].
+
 ---
 
 <br>
@@ -760,7 +762,7 @@ CAN (Controller Area Network) began development as an internal Bosch project in 
 
 Beyond the three years given in Section 3.2, the history of CAN continues with the publication of the Bosch CAN 2.0 specification in 1991, the first vehicle using CAN, released by Mercedes-Benz in 1992, the release of CAN FD (CAN with Flexible Data Rate) by Bosch in 2012, and the standardization of CAN FD in ISO 11898-1 in 2015.
 
-The CAN 2.0 specification defines both the standard frame (CAN 2.0A) and the extended frame (CAN 2.0B) [8]. The parts of ISO 11898 are listed in Table 2 of Week 3.
+The CAN 2.0 specification defines both the standard frame (CAN 2.0A) and the extended frame (CAN 2.0B) [10]. The parts of ISO 11898 are listed in Table 2 of Week 3.
 
 ### 3.4 Characteristics of CAN and Node Composition
 
@@ -883,9 +885,9 @@ The numbers in Figure 23 are bit counts. The arbitration field is 12 bits in a s
 
 *Table 18. Fields of the CAN standard data frame*
 
-> **Note:** Some sources reverse the RTR values, giving dominant (0) for remote frames and recessive (1) for data frames, but in the specification the RTR of a data frame is dominant [8]. Consequently, when a data frame and a remote frame with the same identifier arbitrate at the same time, the data frame wins (Section 3.13). Descriptions of the CRC as "16 bits" refer to the whole CRC field, the 15-bit CRC sequence plus the 1-bit CRC delimiter.
+> **Note:** Some sources reverse the RTR values, giving dominant (0) for remote frames and recessive (1) for data frames, but in the specification the RTR of a data frame is dominant [10]. Consequently, when a data frame and a remote frame with the same identifier arbitrate at the same time, the data frame wins (Section 3.13). Descriptions of the CRC as "16 bits" refer to the whole CRC field, the 15-bit CRC sequence plus the 1-bit CRC delimiter.
 
-The 4 bits of the DLC give the number of data bytes, 0-8, in binary (for example, 1000 means 8 bytes). If the DLC is 9-15 (1001-1111), classical CAN treats it as 8 bytes [8]. CAN FD assigns longer lengths to these values (Section 3.22).
+The 4 bits of the DLC give the number of data bytes, 0-8, in binary (for example, 1000 means 8 bytes). If the DLC is 9-15 (1001-1111), classical CAN treats it as 8 bytes [10]. CAN FD assigns longer lengths to these values (Section 3.22).
 
 ### 3.11 Intermission and the Bus Idle State
 
@@ -901,7 +903,7 @@ After the EOF comes a 3-bit **intermission (ITM)** needed before the next messag
 
 *Figure 24. Recessive bits from the ACK delimiter to bus idle*
 
-The 1-bit ACK delimiter, the 7-bit EOF, and the 3-bit ITM add up to $1 + 7 + 3 = 11$ consecutive recessive bits. When 11 recessive bits have followed from the ACK delimiter and the intermission has ended, a node judges that the bus is **idle**. Within a frame, bit stuffing prevents the same value from continuing for more than five bits, so 11 consecutive recessive bits are a sure sign that a frame has ended. For this reason a newly powered node also joins bus communication only after observing 11 consecutive recessive bits [8].
+The 1-bit ACK delimiter, the 7-bit EOF, and the 3-bit ITM add up to $1 + 7 + 3 = 11$ consecutive recessive bits. When 11 recessive bits have followed from the ACK delimiter and the intermission has ended, a node judges that the bus is **idle**. Within a frame, bit stuffing prevents the same value from continuing for more than five bits, so 11 consecutive recessive bits are a sure sign that a frame has ended. For this reason a newly powered node also joins bus communication only after observing 11 consecutive recessive bits [10].
 
 ### 3.12 Broadcast Communication and the Communication Procedure
 
@@ -945,7 +947,7 @@ The CAN protocol allows different nodes to access the bus at the same time. When
 
 **The CSMA/CD part.** Each node keeps listening to the bus line while transmitting and compares the data it sent with the data on the bus. If the two differ, it stops transmitting immediately. Continuing to transmit after another node's transmission has already won is meaningless, so this avoids wasting time.
 
-> **Note:** Saying in a description of CSMA/CD that a node "waits for a random time and then tries again" describes the behavior of Ethernet (Section 2.8 of Week 7). In CAN, a node that loses arbitration does not wait for a random time; it rejoins arbitration as soon as the winner's frame ends and the bus becomes idle again [8]. Unlike in Ethernet, a collision in CAN does not destroy the winning frame, so there is no need to back off randomly.
+> **Note:** Saying in a description of CSMA/CD that a node "waits for a random time and then tries again" describes the behavior of Ethernet (Section 2.8 of Week 7). In CAN, a node that loses arbitration does not wait for a random time; it rejoins arbitration as soon as the winner's frame ends and the bus becomes idle again [10]. Unlike in Ethernet, a collision in CAN does not destroy the winning frame, so there is no need to back off randomly.
 
 **The AMP part.** Priority is determined by the identifier, and the dominant bit wins in the arbitration phase. Dominant (0) is a state that a transceiver actively drives and recessive (1) is a state that nobody drives, so if even one node sends dominant the bus becomes dominant (wired-AND). In terms of the controller's logic signal, the recessive bus state corresponds to a high signal and the dominant bus state to a low signal.
 
@@ -978,7 +980,7 @@ The bit sequence that appeared on the bus is identical to node 3's bit sequence 
 
 *Table 19. Types of CAN message frames*
 
-An overload frame has the same shape as an error frame, consisting of an overload flag of 6 dominant bits and an overload delimiter of 8 recessive bits. It is also sent when a dominant bit is detected during the intermission, and up to two can be sent in a row to delay the next frame [8].
+An overload frame has the same shape as an error frame, consisting of an overload flag of 6 dominant bits and an overload delimiter of 8 recessive bits. It is also sent when a dominant bit is detected during the intermission, and up to two can be sent in a row to delay the next frame [10].
 
 ### 3.16 The Error Frame
 
@@ -1025,7 +1027,7 @@ As Figure 27 shows, when an error is detected while a data frame is being sent, 
 
 *Table 21. Types of CAN errors and the nodes that detect them*
 
-**Fault confinement.** So that a node that keeps causing errors does not paralyze the whole bus, each node keeps a transmit error counter (TEC) and a receive error counter (REC) and moves among the error active, error passive, and bus off states according to their values (Figure 14 and Table 9 of Week 3). The main rules for changing the counters are as follows [8].
+**Fault confinement.** So that a node that keeps causing errors does not paralyze the whole bus, each node keeps a transmit error counter (TEC) and a receive error counter (REC) and moves among the error active, error passive, and bus off states according to their values (Figure 14 and Table 9 of Week 3). The main rules for changing the counters are as follows [10].
 
 | Event | Change in counter |
 |:-----|:-----|
@@ -1039,7 +1041,7 @@ As Figure 27 shows, when an error is detected while a data frame is being sent, 
 
 ### 3.18 Bit Timing
 
-A CAN controller analyzes one bit of a message by dividing it into four parts according to time segments [9].
+A CAN controller analyzes one bit of a message by dividing it into four parts according to time segments [11].
 
 - Segments that compensate for synchronization (sync) and delay in the message: Sync_Seg and Prop_Seg
 - The point at which the value of the bit is read: the sample point
@@ -1095,18 +1097,18 @@ If ECUs kept drawing power while the engine is off, the battery would drain, so 
 
 *Figure 29. Detection of a wake-up pattern*
 
-Figure 29 shows the waveform of the differential voltage $`V_{Diff} = V_{CAN\_H} - V_{CAN\_L}`$ and the RxD output of the transceiver. All pulses shorter than the filter time $t_{Filter}$ ($`t < t_{Filter}`$) are ignored. A **pattern of a dominant period longer than $t_{Filter}$, then a recessive period longer than $t_{Filter}$, then again a dominant period longer than $t_{Filter}$** is a valid WUP if it is completed within the wake-up timeout $t_{Wake}$. At the moment the last dominant period exceeds $t_{Filter}$, the wake-up is detected and RxD changes to the low level to inform the microcontroller [10]. ISO 11898-2:2016 specifies the filter time as either a long one (0.5-5.0 µs) or a short one (0.15-1.8 µs) and the wake-up timeout as 0.8-10 ms [11]. A short filter time raises the risk of unwanted wake-ups caused by noise, and a long one limits the messages usable for wake-up at high bit rates, so the range is a compromise between the two requirements.
+Figure 29 shows the waveform of the differential voltage $`V_{Diff} = V_{CAN\_H} - V_{CAN\_L}`$ and the RxD output of the transceiver. All pulses shorter than the filter time $t_{Filter}$ ($`t < t_{Filter}`$) are ignored. A **pattern of a dominant period longer than $t_{Filter}$, then a recessive period longer than $t_{Filter}$, then again a dominant period longer than $t_{Filter}$** is a valid WUP if it is completed within the wake-up timeout $t_{Wake}$. At the moment the last dominant period exceeds $t_{Filter}$, the wake-up is detected and RxD changes to the low level to inform the microcontroller [12]. ISO 11898-2:2016 specifies the filter time as either a long one (0.5-5.0 µs) or a short one (0.15-1.8 µs) and the wake-up timeout as 0.8-10 ms [13]. A short filter time raises the risk of unwanted wake-ups caused by noise, and a long one limits the messages usable for wake-up at high bit rates, so the range is a compromise between the two requirements.
 
 **A worked example.** At 500 kbps one bit is 2 µs (1 µs at 1 Mbps). To pass the wake-up filter safely even with the longest filter time (5.0 µs), a message must contain at least 3 consecutive bits of the same level ($`3 \times 2 = 6\ \mu\text{s} > 5.0\ \mu`$s). Two bits ($`4\ \mu`$s) may not be enough.
 
 ### 3.20 Emergence of CAN FD
 
-> **Definition:** **CAN FD (CAN with Flexible Data rate)** is a protocol that keeps the arbitration method of classical CAN but raises the bit rate only in the data phase and enlarges the data field to up to 64 bytes [12].
+> **Definition:** **CAN FD (CAN with Flexible Data rate)** is a protocol that keeps the arbitration method of classical CAN but raises the bit rate only in the data phase and enlarges the data field to up to 64 bytes [14].
 
 As vehicle data volumes grew with ADAS, software updates, and other applications, the limits of CAN at 1 Mbps and 8 bytes became apparent, and Bosch released CAN FD in 2012 to overcome them (Section 3.3).
 
 - **Flexible bit rate switching:** The bit rate can be changed in the middle of sending one message, improving network efficiency. The arbitration phase, in which several nodes compete, uses the original rate, and the data phase, in which only one node sends, uses the higher rate.
-- **Standards:** The protocol is defined in ISO 11898-1 and the high-speed physical layer in ISO 11898-2 [13], [11].
+- **Standards:** The protocol is defined in ISO 11898-1 and the high-speed physical layer in ISO 11898-2 [15], [13].
 
 The compatibility of the two protocols is as follows.
 
@@ -1149,7 +1151,7 @@ The upper part of Figure 30 is the CAN FD data frame and the lower part the clas
 
 *Table 25. Fields of the CAN FD data frame*
 
-The DLC of CAN FD denotes the data length as follows. Values 0-8 are the same as in classical CAN, and 9-15 denote longer lengths [13].
+The DLC of CAN FD denotes the data length as follows. Values 0-8 are the same as in classical CAN, and 9-15 denote longer lengths [15].
 
 | DLC | 0-8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
 |:-----|:-----|:-----|:-----|:-----|:-----|:-----|:-----|:-----|
@@ -1157,7 +1159,7 @@ The DLC of CAN FD denotes the data length as follows. Values 0-8 are the same as
 
 *Table 26. DLC and data length in CAN FD*
 
-The longer the data, the greater the chance of missing an error, so longer data uses a longer CRC. In addition, in classical CAN a corrupted stuff bit could make the receiver misalign the bit positions so that the CRC missed the error; CAN FD remedies this weakness by including the stuff bits in the CRC calculation and sending their number separately as the stuff count [13].
+The longer the data, the greater the chance of missing an error, so longer data uses a longer CRC. In addition, in classical CAN a corrupted stuff bit could make the receiver misalign the bit positions so that the CRC missed the error; CAN FD remedies this weakness by including the stuff bits in the CRC calculation and sending their number separately as the stuff count [15].
 
 **A worked example.** Let us compare the time needed to send 64 bytes. Take the arbitration rate as 500 kbit/s and the CAN FD data rate as 2 Mbit/s, and compute an approximation that leaves out stuff bits and the interframe space.
 
@@ -1167,6 +1169,8 @@ The longer the data, the greater the chance of missing an error, so longer data 
 4. The transmission time of one CAN FD frame is $`52 + 271.5 = 323.5\ \mu`$s, about one fifth of that of classical CAN.
 
 Besides sending the same data about 5 times faster, CAN FD has the advantage that all 64 bytes are delivered together consistently because they fit in one frame.
+
+> **Supplement:** **CAN XL.** CAN XL is the third generation of the CAN data link layer and is standardized in ISO 11898-1:2024 [16]. The data field can be set from 1 to 2048 bytes in one-byte steps, and with the PWM coding of CAN SIC XL transceivers the data phase can reach bit rates of 20 Mbit/s and higher. It supports all three frame types, Classical CAN (CAN CC), CAN FD, and CAN XL, and like CAN FD it uses two bit-timing configurations, but it differs in splitting the identifier into an 11-bit priority ID and a 32-bit acceptance field. It targets vehicle backbone and sub-backbone networks and easy integration with TCP/IP systems [16].
 
 ---
 
@@ -1336,9 +1340,12 @@ Besides sending the same data about 5 times faster, CAN FD has the advantage tha
 5. IEEE Std 802.3bw-2015, *IEEE Standard for Ethernet Amendment 1: Physical Layer Specifications and Management Parameters for 100 Mb/s Operation over a Single Balanced Twisted Pair Cable (100BASE-T1)*, IEEE, 2016. https://standards.ieee.org/ieee/802.3bw/5969/
 6. OPEN Alliance, "OPEN Alliance: One-Pair Ether-Net." https://www.opensig.org/
 7. IEEE Std 802.3bp-2016, *IEEE Standard for Ethernet Amendment 4: Physical Layer Specifications and Management Parameters for 1 Gb/s Operation over a Single Twisted-Pair Copper Cable*, IEEE, 2016.
-8. Robert Bosch GmbH, *CAN Specification, Version 2.0*, Stuttgart, Germany, 1991.
-9. F. Hartwich and A. Bassemir, "The Configuration of the CAN Bit Timing," in *Proc. 6th International CAN Conference (iCC)*, Turin, Italy, 1999.
-10. Infineon Technologies AG, *TLE9251V High Speed CAN Transceiver, Data Sheet*, Munich, Germany.
-11. ISO 11898-2:2016, *Road vehicles - Controller area network (CAN) - Part 2: High-speed medium access unit*, International Organization for Standardization, 2016.
-12. Robert Bosch GmbH, *CAN with Flexible Data-Rate Specification, Version 1.0*, Gerlingen, Germany, 2012.
-13. ISO 11898-1:2015, *Road vehicles - Controller area network (CAN) - Part 1: Data link layer and physical signalling*, International Organization for Standardization, 2015.
+8. IEEE 802.3 Working Group, "IEEE P802.3cg 10 Mb/s Single Pair Ethernet Task Force." https://www.ieee802.org/3/cg/
+9. UNH InterOperability Laboratory, "10BASE-T1S/L Connects sensors in cars and buildings." https://www.iol.unh.edu/news/2024/06/27/10base-t1s-l-connects-sensors-cars-and-buildings
+10. Robert Bosch GmbH, *CAN Specification, Version 2.0*, Stuttgart, Germany, 1991.
+11. F. Hartwich and A. Bassemir, "The Configuration of the CAN Bit Timing," in *Proc. 6th International CAN Conference (iCC)*, Turin, Italy, 1999.
+12. Infineon Technologies AG, *TLE9251V High Speed CAN Transceiver, Data Sheet*, Munich, Germany.
+13. ISO 11898-2:2016, *Road vehicles - Controller area network (CAN) - Part 2: High-speed medium access unit*, International Organization for Standardization, 2016.
+14. Robert Bosch GmbH, *CAN with Flexible Data-Rate Specification, Version 1.0*, Gerlingen, Germany, 2012.
+15. ISO 11898-1:2015, *Road vehicles - Controller area network (CAN) - Part 1: Data link layer and physical signalling*, International Organization for Standardization, 2015.
+16. CAN in Automation (CiA), "CAN XL." https://www.can-cia.org/can-knowledge/can-xl

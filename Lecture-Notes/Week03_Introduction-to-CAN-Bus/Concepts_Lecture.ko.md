@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-26
+> **최종 수정일:** 2026-12-20
 
 > **학습 목표:**
 > 1. CAN의 차동 신호 방식과 우성, 열성 비트의 의미를 설명하고, 종단 저항이 필요한 이유를 설명할 수 있다
@@ -44,11 +44,10 @@
   - [3.5 기본 토폴로지: 버스형과 링형](#35-기본-토폴로지-버스형과-링형)
   - [3.6 네트워크 구성 사례와 차량의 네트워크](#36-네트워크-구성-사례와-차량의-네트워크)
 - [4. 부록: 자율주행차의 물리적 구성](#4-부록-자율주행차의-물리적-구성)
-  - [4.1 자율주행 기업의 기술 경쟁력](#41-자율주행-기업의-기술-경쟁력)
-  - [4.2 Waymo](#42-waymo)
-  - [4.3 Tesla](#43-tesla)
-  - [4.4 GM Cruise](#44-gm-cruise)
-  - [4.5 세 회사의 센서 구성 비교](#45-세-회사의-센서-구성-비교)
+  - [4.1 Waymo](#41-waymo)
+  - [4.2 Tesla](#42-tesla)
+  - [4.3 GM Cruise](#43-gm-cruise)
+  - [4.4 세 회사의 센서 구성 비교](#44-세-회사의-센서-구성-비교)
 - [개념 적용](#개념-적용)
 - [요약](#요약)
 - [점검 문제](#점검-문제)
@@ -746,8 +745,6 @@ KWP2000의 메시지는 헤더, 데이터, 체크섬으로 이루어진다.
 
 *표 16. 차량용 멀티미디어 네트워크 프로토콜*
 
-> **참고:** 강의자료는 IDB-C가 광섬유 매체를 쓴다고 적지만, IDB-C의 물리 계층은 SAE J2284-2의 CAN 2.0B를 바탕으로 하므로 구리 꼬임쌍선을 쓴다 [9].
-
 동기 대역폭은 음성과 영상처럼 일정한 속도로 끊김 없이 흘러야 하는 데이터를 위해 대역의 일부를 고정으로 예약해 둔 것이고, 비동기 대역폭은 파일이나 제어 메시지처럼 불규칙하게 생기는 데이터에 남는 대역을 나누어 주는 것이다.
 
 ---
@@ -812,13 +809,7 @@ flowchart LR
 
 *그림 32. 방향이 반대인 두 버스로 호스트를 연결하는 DQDB*
 
-그림 32에서 버스 1은 A(헤드)에서 D(테일) 방향으로, 버스 2는 D에서 A 방향으로 데이터를 나른다. 모든 호스트가 두 버스에 모두 연결되므로, 자기보다 오른쪽 호스트에는 버스 1로, 왼쪽 호스트에는 버스 2로 보낸다. 각 버스의 시작점이 일정한 크기의 빈 슬롯을 계속 만들어 버스에 흘려보내면, 호스트는 지나가는 빈 슬롯에 데이터를 채워 보낸다. 두 버스의 양 끝을 이어 고리 형태로 구성하기도 한다.
-
-DQDB의 특징은 다음과 같다.
-
-- **분산 데이터 큐:** 각 호스트가 자기보다 먼저 보내려고 기다리는 요청의 수를 세어 큐 정보를 각자 유지한다. 중앙 제어기 없이 큐가 여러 호스트에 분산되어 있다는 뜻이다.
-- **FIFO 기반의 공유 슬롯 방식:** 데이터 전송 중 생길 수 있는 충돌을 피하기 위해, 요청한 순서대로(FIFO, first in first out) 빈 슬롯을 차지한다. 그래서 둘 이상이 같은 슬롯에 쓰는 충돌이 생기지 않는다.
-- **ATM 호환:** ATM(asynchronous transfer mode)과 호환되는 53바이트 프레임(슬롯)을 지원한다. ATM은 4주차에서 다룬다.
+그림 32에서 버스 1은 A(헤드)에서 D(테일) 방향으로, 버스 2는 D에서 A 방향으로 데이터를 나른다. 각 버스의 시작점이 일정한 크기의 빈 슬롯을 계속 흘려보내면, 호스트는 자기보다 오른쪽 호스트에는 버스 1의, 왼쪽 호스트에는 버스 2의 빈 슬롯에 데이터를 채워 보낸다. 각 호스트는 자기보다 먼저 보내려고 기다리는 요청의 수를 세어 큐 정보를 각자 유지하는 **분산 데이터 큐**를 두고, 요청한 순서대로(FIFO) 빈 슬롯을 차지하므로 둘 이상이 같은 슬롯에 쓰는 충돌이 생기지 않는다. 슬롯은 ATM과 호환되는 53바이트이며, ATM은 4주차에서 다룬다. DQDB는 IEEE 802.6으로 표준화되었지만, 이 작업 그룹은 이미 해산되었다(7주차).
 
 ### 3.4 WAN
 
@@ -920,62 +911,23 @@ flowchart LR
 
 > **용어 정의:** **HD 맵(high-definition map)** 은 차선, 표지판, 도로 경계를 센티미터 수준의 정밀도로 담은 자율주행용 지도이다.
 
-### 4.1 자율주행 기업의 기술 경쟁력
+### 4.1 Waymo
 
-![그림 39. 자율주행 기업의 기술 경쟁력 순위](../../images/Week03_Appendix_p02.png)
+Google의 자율주행 회사 Waymo의 5세대 시스템(2020년)은 카메라 29개, 직접 생산하는 라이다 5개, 중단거리 레이더로 구성되고 Google의 HD 맵을 쓴다. 2024년에 공개된 6세대 시스템은 카메라 13개, 라이다 4개, 레이더 6개로 센서 수를 줄였다 [10].
 
-*그림 39. 자율주행 기업의 기술 경쟁력 순위*
+![그림 39. Waymo 차량의 센서 배치와 센서 좌표 구성](../../images/Week03_Appendix_p04.png)
 
-그림 39는 Navigant Research가 2020년에 발표한 자율주행 기업의 순위이다. 가로축은 전략(strategy), 세로축은 실행력(execution)이며, 두 축의 점수에 따라 기업을 선도(leaders), 경쟁(contenders), 도전(challengers), 추종(followers)의 네 집단으로 나눈다.
+*그림 39. Waymo 차량의 센서 배치와 센서 좌표 구성*
 
-- **선도 집단:** Waymo, Ford Autonomous Vehicles, Cruise, Baidu.
-- **경쟁 집단:** Intel-Mobileye, Aptiv-Hyundai, Zoox, Yandex, Volkswagen Group, Daimler-Bosch, Toyota, May Mobility, Voyage Auto. Intel-Mobileye와 Aptiv-Hyundai는 선도 집단과의 경계에, BMW는 도전 집단과의 경계에 있다.
-- **도전 집단:** Volvo, Renault-Nissan-Mitsubishi, NAVYA, Tesla. Tesla가 가장 낮은 위치에 있다.
+그림 39의 위쪽은 Waymo 차량의 지붕 위 라이다와 차체 곳곳의 카메라, 레이더를 표시한다. 아래쪽은 위에서 본 차량의 라이다 배치(위쪽 TOP, 앞쪽 FRONT, 옆쪽 SIDE_LEFT와 SIDE_RIGHT, 뒤쪽 REAR)와 카메라의 시야(FRONT, FRONT_LEFT, FRONT_RIGHT, SIDE_LEFT, SIDE_RIGHT), 차량 좌표축(x축은 앞, y축은 왼쪽, z축은 위)을 보여 준다. 여러 센서의 데이터를 하나로 합치려면 모든 센서의 위치와 방향을 차량 좌표계로 정확히 표현해야 한다.
 
-이 순위는 로보택시처럼 운전자 없는 완전 자율주행을 상용화하는 전략과 실행력을 기준으로 평가한 것이므로, 운전자 보조 기능을 많이 판매한 회사라도 낮게 평가될 수 있다.
+### 4.2 Tesla
 
-### 4.2 Waymo
+Tesla는 라이다와 HD 맵을 쓰지 않고 카메라 8대를 중심으로 주변을 인식하며, 2020년 무렵까지는 전방 레이더 1대와 초음파 센서를 함께 썼다. 2021년 북미에서 만든 Model 3와 Model Y부터 레이더를 빼고 카메라만으로 인식하는 Tesla Vision으로 옮겨 갔고, 2022년에는 Model 3와 Model Y부터 초음파 센서도 빼기 시작했다 [11]. 컴퓨팅 모듈은 2016\~2019년의 HW2와 HW2.5에서 NVIDIA DRIVE PX 2 기반 컴퓨터를 썼고, 2019년의 HW3부터 Tesla가 자체 설계한 FSD 칩을 쓴다 [12].
 
-Google의 자율주행 회사 Waymo의 차량은 카메라 29개를 포함한 약 40개의 센서로 구성되며, Google 지도를 쓴다.
+![그림 40. Tesla Model 3 센서의 감지 범위](../../images/Week03_Appendix_p06.png)
 
-| 구성 요소 | 내용 |
-|:-----|:-----|
-| 카메라 | 2016년에는 전방 3개, 서라운드 4개, 미러 대체용 3개, 운전자 모니터링 2개로 총 12개였으나, 2020년의 5세대 시스템에서는 총 29개로 늘었다. |
-| 라이다 | 장거리 1개와 코너 4개로 총 5개이다. Google이 직접 생산한다. |
-| 레이더 | 중단거리 코너용 레이더이며, 자료는 그 수를 6개로 추정한다. |
-| 컴퓨팅 모듈 | 자료는 Intel 제품을 쓴다고 적는다. |
-| 지도 | Google의 HD 맵을 쓴다. |
-
-*표 18. Waymo 자율주행차의 구성*
-
-![그림 40. Waymo 차량의 센서 배치와 센서 좌표 구성](../../images/Week03_Appendix_p04.png)
-
-*그림 40. Waymo 차량의 센서 배치와 센서 좌표 구성*
-
-그림 40의 위쪽은 Waymo 차량의 지붕 위 라이다와 차체 곳곳의 카메라, 레이더를 표시한다. 아래쪽은 위에서 본 차량의 라이다 배치(위쪽 TOP, 앞쪽 FRONT, 옆쪽 SIDE_LEFT와 SIDE_RIGHT, 뒤쪽 REAR)와 카메라의 시야(FRONT, FRONT_LEFT, FRONT_RIGHT, SIDE_LEFT, SIDE_RIGHT), 차량 좌표축(x축은 앞, y축은 왼쪽, z축은 위)을 보여 준다. 여러 센서의 데이터를 하나로 합치려면 모든 센서의 위치와 방향을 차량 좌표계로 정확히 표현해야 한다.
-
-### 4.3 Tesla
-
-Tesla는 라이다를 쓰지 않으며, 2020년 무렵까지 카메라 8대와 전방 레이더 1대, 초음파 센서로 주변을 인식했다. 자료는 Tesla가 카메라 8대만으로 자율주행을 구현하려다가 레이더를 다시 채용했다고 적는다.
-
-| 구성 요소 | 내용 |
-|:-----|:-----|
-| 카메라 | 전방 3개(triple front camera), 전측방 2개(forward looking side camera), 후측방 2개(rearward looking side camera), 후방 1개(rear view camera)로 총 8개이다. ON Semiconductor와 협력하여 자체 개발했다. 2016년 Autopilot 작동 중 일어난 첫 사망 사고 뒤 Mobileye와 결별했다. |
-| 레이더 | Continental의 장단거리 혼합 레이더를 써 왔다. |
-| 컴퓨팅 모듈 | 2016\~2019년의 HW2와 HW2.5에는 NVIDIA DRIVE PX 2 기반 컴퓨터를 썼고, 2019년의 HW3부터는 Tesla가 자체 설계한 FSD 칩을 쓴다 [10]. 자율주행 소프트웨어는 자체 개발한다. |
-| 지도 | 내비게이션 지도를 Wi-Fi로 내려받아 쓰며, HD 맵을 쓰지 않는다. |
-
-*표 19. Tesla 자율주행차의 구성*
-
-![그림 41. Tesla Model 3의 센서와 컴퓨팅 장치](../../images/Week03_Appendix_p05.png)
-
-*그림 41. Tesla Model 3의 센서와 컴퓨팅 장치*
-
-그림 41은 Tesla Model 3를 분해 분석한 결과로, 앞유리 위의 3개짜리 전방 카메라, 앞 펜더의 전측방 카메라, B필러 부근의 후측방(리피터) 카메라, 트렁크 손잡이의 후방 카메라, 운전 보조 제어기(Autopilot 3.0), Continental의 장단거리 레이더, Valeo의 초음파 센서 위치를 표시한다.
-
-![그림 42. Tesla Model 3 센서의 감지 범위](../../images/Week03_Appendix_p06.png)
-
-*그림 42. Tesla Model 3 센서의 감지 범위*
+*그림 40. Tesla Model 3 센서의 감지 범위*
 
 | 센서 | 최대 감지 거리 |
 |:-----|:-----|
@@ -988,43 +940,33 @@ Tesla는 라이다를 쓰지 않으며, 2020년 무렵까지 카메라 8대와 �
 | 후방 카메라(rear view camera) | 50 m |
 | 초음파 센서(ultrasonics) | 8 m |
 
-*표 20. Tesla Model 3 센서의 최대 감지 거리*
+*표 18. Tesla Model 3 센서의 최대 감지 거리*
 
-그림 42와 표 20에서 전방은 시야각이 다른 세 카메라와 레이더가 겹쳐 덮고, 측면과 후방은 카메라가, 차량 바로 주변은 초음파 센서가 덮는다. 시야각이 좁은 카메라일수록 멀리 보고, 넓은 카메라일수록 가까운 곳을 넓게 본다.
+그림 40과 표 18은 레이더와 초음파 센서를 쓰던 2020년 무렵의 구성이다. 전방은 시야각이 다른 세 카메라와 레이더가 겹쳐 덮고, 측면과 후방은 카메라가, 차량 바로 주변은 초음파 센서가 덮는다. 시야각이 좁은 카메라일수록 멀리 보고, 넓은 카메라일수록 가까운 곳을 넓게 본다.
 
-### 4.4 GM Cruise
+### 4.3 GM Cruise
 
-GM의 자율주행 회사 Cruise의 차량은 카메라 16개를 포함한 42개의 센서를 탑재하며, GM은 자본력을 바탕으로 주요 센서 기업을 인수했다.
+GM의 자율주행 자회사 Cruise의 차량은 2020년 무렵 라이다 5개, 카메라 16개, 레이더 21개로 모두 42개의 센서를 탑재했다. GM은 2024년 12월 Cruise의 로보택시 개발에 더 이상 자금을 대지 않기로 하고, Cruise와 GM의 기술 조직을 하나로 합쳐 개인 소유 차량의 운전자 보조와 자율주행 개발에 집중하기로 했다 [13].
 
-| 구성 요소 | 내용 |
-|:-----|:-----|
-| 센서 | 라이다 5개, 카메라 16개, 레이더 21개이다. 2017년 라이다 스타트업 Strobe를, 2020년 레이더 제조사 Astyx를 인수했다. |
-| 컴퓨팅 모듈 | 자료는 Intel과 NVIDIA의 솔루션을 쓴다고 적는다. |
-| 지도 | GM의 운전 보조 시스템 Super Cruise는 디트로이트의 Ushr가 만든 HD 맵을 쓴다. Ushr는 2019년 2월 일본의 DMP(Dynamic Map Platform)가 인수했다. |
+![그림 41. Cruise 자율주행차의 센서 구성](../../images/Week03_Appendix_p08.png)
 
-*표 21. GM Cruise 자율주행차의 구성*
+*그림 41. Cruise 자율주행차의 센서 구성*
 
-![그림 43. Cruise 자율주행차의 센서 구성](../../images/Week03_Appendix_p08.png)
+그림 41에서 라이다는 고정되거나 움직이는 물체를 정밀하게 감지하고, 카메라는 보행자와 자전거를 감지하고 추적하며 신호등, 빈 공간 같은 특징을 인식한다. 장거리 레이더는 움직이는 차량을 감지하고 속도를 측정하며, 회전형(articulating) 레이더는 넓은 시야에서 먼 거리의 움직이는 차량을 감지하고, 단거리 레이더는 차량 주변의 물체를 감지한다.
 
-*그림 43. Cruise 자율주행차의 센서 구성*
-
-그림 43에서 라이다는 고정되거나 움직이는 물체를 정밀하게 감지하고, 카메라는 보행자와 자전거를 감지하고 추적하며 신호등, 빈 공간 같은 특징을 인식한다. 장거리 레이더는 움직이는 차량을 감지하고 속도를 측정하며, 회전형(articulating) 레이더는 넓은 시야에서 먼 거리의 움직이는 차량을 감지하고, 단거리 레이더는 차량 주변의 물체를 감지한다.
-
-### 4.5 세 회사의 센서 구성 비교
+### 4.4 세 회사의 센서 구성 비교
 
 | 항목 | Waymo | Tesla | GM Cruise |
 |:-----|:-----|:-----|:-----|
 | 센서 수 | 약 40개 | 카메라 8개 중심 | 42개 |
 | 카메라 | 29개 | 8개 | 16개 |
-| 라이다 | 5개 (자체 생산) | 쓰지 않음 | 5개 (Strobe 인수) |
-| 레이더 | 6개 (자료의 추정) | Continental 레이더 | 21개 (Astyx 인수) |
-| 지도 | Google HD 맵 | 내비게이션 지도 (HD 맵 없음) | Ushr HD 맵 (Super Cruise) |
+| 라이다 | 5개 (자체 생산) | 쓰지 않음 | 5개 |
+| 레이더 | 중단거리 레이더 | 전방 레이더 1개 (2021년부터 제거) | 21개 |
+| 지도 | Google HD 맵 | 내비게이션 지도 (HD 맵 없음) | HD 맵 |
 
-*표 22. Waymo, Tesla, GM Cruise의 센서 구성 비교*
+*표 19. 2020년 무렵 Waymo, Tesla, GM Cruise의 센서 구성 비교*
 
 Waymo와 Cruise는 라이다, 레이더, 카메라를 모두 많이 달고 HD 맵을 함께 쓰는 접근을 택했다. 서로 다른 원리의 센서가 서로의 약점을 보완하므로 안정성이 높지만 비용이 크다. Tesla는 카메라 중심으로 센서 수와 비용을 줄이고, 대량의 주행 데이터로 학습한 소프트웨어로 인식 성능을 높이는 접근을 택했다. 센서가 많아질수록 차량 내부에서 오가는 데이터의 양도 커지므로, 자율주행차에는 CAN보다 훨씬 빠른 차량용 이더넷 같은 고속 네트워크가 필요하다.
-
-> **참고:** 표 18\~21의 구성은 2020년 무렵의 보도와 분석 자료를 기준으로 한 것이다. 각 회사의 센서 구성은 하드웨어 세대가 바뀔 때마다 달라진다.
 
 ---
 
@@ -1040,7 +982,7 @@ Waymo와 Cruise는 라이다, 레이더, 카메라를 모두 많이 달고 HD �
 | 차량에 새 계기판 ECU를 추가하여 기존 차속 메시지를 표시하려 한다. | CAN은 방송형 통신이므로 송신 ECU를 바꿀 필요 없이 새 ECU의 수용 필터만 차속 식별자로 설정한다(1.7절). |
 | 파워 윈도와 시트 열선을 값싸게 네트워크로 묶으려 한다. | 빠른 응답이 필요 없는 바디 전장품이므로 단일 전선 저속 네트워크인 LIN이 알맞다(2.2절). |
 
-*표 23. 개념 적용 사례*
+*표 20. 개념 적용 사례*
 
 **T/F 점검:**
 
@@ -1179,7 +1121,7 @@ Waymo와 Cruise는 라이다, 레이더, 카메라를 모두 많이 달고 HD �
     <details>
     <summary>정답</summary>
 
-    Waymo는 카메라 29개, 라이다 5개, 레이더 6개와 HD 맵을 함께 쓰는 다중 센서 전략으로, 원리가 다른 센서가 서로 보완하여 안정성이 높지만 비용이 크다. Tesla는 라이다와 HD 맵 없이 카메라 8개를 중심으로 하고 레이더를 보조로 쓰는 전략으로, 비용을 줄이고 소프트웨어로 인식 성능을 높인다. 카메라와 라이다는 초당 수십\~수백 Mbps 이상의 데이터를 만들므로, 최대 1 Mbps인 CAN으로는 감당할 수 없고 차량용 이더넷 같은 고속 네트워크가 필요하다.
+    Waymo는 카메라 29개, 라이다 5개, 레이더와 HD 맵을 함께 쓰는 다중 센서 전략으로, 원리가 다른 센서가 서로 보완하여 안정성이 높지만 비용이 크다. Tesla는 라이다와 HD 맵 없이 카메라 8개를 중심으로 하는 전략으로(2021년부터는 레이더도 빼고 카메라만 쓴다), 비용을 줄이고 소프트웨어로 인식 성능을 높인다. 카메라와 라이다는 초당 수십\~수백 Mbps 이상의 데이터를 만들므로, 최대 1 Mbps인 CAN으로는 감당할 수 없고 차량용 이더넷 같은 고속 네트워크가 필요하다.
 
     </details>
 
@@ -1198,4 +1140,7 @@ Waymo와 Cruise는 라이다, 레이더, 카메라를 모두 많이 달고 HD �
 7. N. Navet, Y. Song, F. Simonot-Lion, and C. Wilwert, "Trends in automotive communication systems," *Proceedings of the IEEE*, vol. 93, no. 6, pp. 1204-1223, 2005.
 8. CSS Electronics, "OBD2 Explained - A Simple Intro," *CSS Electronics*. https://www.csselectronics.com/pages/obd2-explained-simple-intro
 9. SAE International, *ITS Data Bus - IDB-C Physical Layer*, SAE J2366/1, Nov. 2001.
-10. Tesla, Inc., "Tesla Autonomy Day," investor presentation, Palo Alto, CA, USA, Apr. 22, 2019.
+10. S. Jeyachandran, "Meet the 6th-generation Waymo Driver," *Waymo Blog*, Aug. 19, 2024. https://waymo.com/blog/2024/08/meet-the-6th-generation-waymo-driver/
+11. K. Korosec, "Tesla is now building Model 3 and Model Y vehicles without ultrasonic sensors," *TechCrunch*, Oct. 4, 2022. https://techcrunch.com/2022/10/04/tesla-is-now-building-model-3-and-model-y-vehicles-without-ultrasonic-sensors
+12. Tesla, Inc., "Tesla Autonomy Day," investor presentation, Palo Alto, CA, USA, Apr. 22, 2019.
+13. General Motors, "GM to refocus autonomous driving development on personal vehicles," news release, Dec. 10, 2024, reproduced in *Automotive World*. https://www.automotiveworld.com/news/gm-to-refocus-autonomous-driving-development-on-personal-vehicles/

@@ -2,7 +2,7 @@
 
 [레포지토리 안내](README.ko.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **최종 수정일:** 2026-12-08
+> **최종 수정일:** 2026-12-20
 
 ## 목차
 
@@ -101,3 +101,4 @@
 |:-----|:-----|
 | 강의자료 | 교수자가 제공한 주차별 PPT 강의자료(주교재)와 동영상 강의, 연구기관과 자율주행차의 물리적 구성을 소개하는 부록 자료 |
 | 강의자료의 주요 출처 | 한국자동차연구원 자료, Networking for Control & Automation, Frost & Sullivan의 Global Connected Car Market Outlook과 Global Autonomous Driving Industry Outlook, C2C-CC 보고서, SAE J2735, SAE J3216, 3GPP TR 36.885, ITU-R M.2083, ISO TC204 WG14 자료, JARI AAI Summit 발표자료, SIP-adus R&D Plan, 미국 교통부(U.S. DOT) 자료, Bosch, IT위키, 모두의 네트워크 |
+| 보충 단원 참고 자료 | 차량 내부 네트워크만 다루는 대학 과목을 찾지 못해, 15장, 16장과 9주차의 보충 상자는 공개 명세와 원 논문을 따랐습니다. 15장은 AUTOSAR R23-11 공개 명세(SOME/IP, SOME/IP-SD, DCM, CanTp, DoIP), Linux 커널의 ISO-TP 문서와 소스, IANA 포트 등록부를, 16장은 AUTOSAR SecOC 명세(R23-11), NIST SP 800-38B, 차량 공격 연구(Koscher 등 2010, Checkoway 등 2011, Miller와 Valasek 2015, Cho와 Shin 2016), UN R155, IEEE 802.1 작업 그룹의 MACsec(802.1AE) 자료, RFC 9846, 자동차 보안 위험 분석 방법을 비교한 논문을, 9주차의 보충 상자는 IEEE P802.3cg 작업 그룹, UNH-IOL, CiA의 자료를 따랐습니다. 단원마다 쓴 자료는 그 단원의 참고 문헌에 적었습니다. |

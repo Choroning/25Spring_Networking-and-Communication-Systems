@@ -23,6 +23,8 @@ This repository archives lecture notes and coursework for the Networking and Com
 ## 📝 About This Repository
 
 - `Lecture-Notes/` holds lecture notes by week (`Week##`), and the several lecture decks and appendices covered in one week are organized together in that week's single lecture note.
+- `Ch15` is a supplementary unit on SOME/IP and vehicle diagnostic communication (UDS, DoIP), which were not taught in class, so it does not correspond to any week of the [progress table](Course-Information.md#5-weekly-plan-and-progress).
+- `Ch16` is a supplementary unit on vehicle network security (SecOC, intrusion detection, MACsec, UN R155), which was not taught in class, so it does not correspond to any week of the progress table.
 - `Coursework/` holds the three assignment handouts and the assignment explanations.
 - Every lecture note and assignment explanation comes as an English (`.md`) and Korean (`.ko.md`) pair.
 

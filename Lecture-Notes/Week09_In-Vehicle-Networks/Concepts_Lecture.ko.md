@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-12-16
+> **최종 수정일:** 2026-12-20
 
 > **학습 목표:**
 > 1. 도메인별 차량용 네트워크(LIN, CAN, FlexRay, MOST, TTEthernet)를 속도, 비용, 통신 방식으로 비교하고, 사건 기반과 시간 기반 통신의 차이를 설명할 수 있다
@@ -711,6 +711,8 @@ BroadR-Reach PHY는 표준 PHY와 같은 MII(또는 RGMII) 인터페이스로 MA
 
 > **용어 정의:** **TSN(time-sensitive networking)** 은 그 범위를 차량과 산업의 제어 데이터까지 넓힌 것이다.
 
+> **보충:** **10BASE-T1S와 구역 아키텍처.** IEEE Std 802.3cg-2019(2019년 11월 7일 승인)는 꼬임쌍선 한 쌍 위에서 10 Mb/s로 동작하는 이더넷을 정했다 [8]. 그 가운데 10BASE-T1S는 여러 노드가 한 선을 함께 쓰는 멀티드롭 버스로, 한 선에 노드를 8개까지 잇고, PHY 계층의 충돌 회피(PLCA, PHY-level collision avoidance)로 노드 0이 보낸 비컨에 맞추어 각 노드가 자기 차례에만 송신하게 한다 [9]. 그래서 지금까지 CAN, LIN, FlexRay가 실어 나르던 저속 센서의 데이터까지 이더넷으로 옮겨 차량 전체를 이더넷으로 잇는 흐름이 생겼고, 기능(도메인)이 아니라 차량 안의 위치(구역, zone)에 따라 제어기와 배선을 묶는 구역 아키텍처에 알맞은 기술로 꼽힌다 [9].
+
 ---
 
 <br>
@@ -760,7 +762,7 @@ CAN(Controller Area Network)은 1983년 Bosch의 내부 프로젝트로 개발�
 
 CAN의 역사는 3.2절의 세 연도에 더해, 1991년 Bosch의 CAN 2.0 규격 출판, 1992년 Mercedes-Benz의 첫 CAN 적용 차량 출시, 2012년 Bosch의 CAN FD(CAN with Flexible Data Rate) 공개, 2015년 CAN FD의 ISO 11898-1 표준화로 이어진다.
 
-CAN 2.0 규격은 표준 프레임(CAN 2.0A)과 확장 프레임(CAN 2.0B)을 함께 정의한다 [8]. ISO 11898의 각 부는 3주차의 표 2와 같다.
+CAN 2.0 규격은 표준 프레임(CAN 2.0A)과 확장 프레임(CAN 2.0B)을 함께 정의한다 [10]. ISO 11898의 각 부는 3주차의 표 2와 같다.
 
 ### 3.4 CAN의 특성과 노드 구성
 
@@ -883,9 +885,9 @@ standard frame (CAN 2.0A), field numbers 1-12:
 
 *표 18. CAN 표준 데이터 프레임의 필드*
 
-> **참고:** RTR의 값을 원격 프레임은 우성(0), 데이터 프레임은 열성(1)으로 반대로 적은 자료가 있으나, 규격에서 데이터 프레임의 RTR은 우성이다 [8]. 그래서 같은 식별자의 데이터 프레임과 원격 프레임이 동시에 중재하면 데이터 프레임이 이긴다(3.13절). 또 CRC를 "16비트"로 설명하는 경우는 15비트 CRC 시퀀스와 1비트 CRC 구분자를 합친 CRC 필드 전체를 가리킨다.
+> **참고:** RTR의 값을 원격 프레임은 우성(0), 데이터 프레임은 열성(1)으로 반대로 적은 자료가 있으나, 규격에서 데이터 프레임의 RTR은 우성이다 [10]. 그래서 같은 식별자의 데이터 프레임과 원격 프레임이 동시에 중재하면 데이터 프레임이 이긴다(3.13절). 또 CRC를 "16비트"로 설명하는 경우는 15비트 CRC 시퀀스와 1비트 CRC 구분자를 합친 CRC 필드 전체를 가리킨다.
 
-DLC의 4비트는 데이터 바이트 수 0\~8을 2진수로 나타낸다(예: 1000은 8바이트). DLC가 9\~15(1001\~1111)이면 기존 CAN에서는 8바이트로 처리한다 [8]. CAN FD는 이 값들에 더 큰 길이를 배정한다(3.22절).
+DLC의 4비트는 데이터 바이트 수 0\~8을 2진수로 나타낸다(예: 1000은 8바이트). DLC가 9\~15(1001\~1111)이면 기존 CAN에서는 8바이트로 처리한다 [10]. CAN FD는 이 값들에 더 큰 길이를 배정한다(3.22절).
 
 ### 3.11 인터미션과 버스 유휴 상태
 
@@ -901,7 +903,7 @@ EOF 뒤에는 다음 메시지가 오기 전에 필요한 3비트의 **인터미
 
 *그림 24. ACK 구분자부터 버스 유휴까지의 열성 비트*
 
-ACK 구분자 1비트, EOF 7비트, ITM 3비트를 합하면 $1 + 7 + 3 = 11$비트의 열성이 이어진다. ACK 구분자부터 11개의 열성 비트가 이어져 인터미션이 끝나면 노드는 버스가 **유휴(idle)** 상태라고 판단한다. 프레임 안에서는 비트 스터핑 때문에 같은 값이 5개를 넘어 이어질 수 없으므로, 11개의 연속 열성은 프레임이 끝났다는 확실한 표시이다. 그래서 새로 켜진 노드도 11개의 연속 열성 비트를 확인한 뒤에야 버스 통신에 참여한다 [8].
+ACK 구분자 1비트, EOF 7비트, ITM 3비트를 합하면 $1 + 7 + 3 = 11$비트의 열성이 이어진다. ACK 구분자부터 11개의 열성 비트가 이어져 인터미션이 끝나면 노드는 버스가 **유휴(idle)** 상태라고 판단한다. 프레임 안에서는 비트 스터핑 때문에 같은 값이 5개를 넘어 이어질 수 없으므로, 11개의 연속 열성은 프레임이 끝났다는 확실한 표시이다. 그래서 새로 켜진 노드도 11개의 연속 열성 비트를 확인한 뒤에야 버스 통신에 참여한다 [10].
 
 ### 3.12 방송형 통신과 통신 절차
 
@@ -945,7 +947,7 @@ CAN 프로토콜은 서로 다른 노드들이 동시에 버스에 접근하는 
 
 **CSMA/CD 부분.** 각 노드는 전송하면서 버스 선을 계속 듣고(listen), 자기가 보낸 데이터와 버스 위의 데이터를 비교(compare)한다. 둘이 다르면 즉시 전송을 멈춘다. 이미 다른 노드의 전송이 이긴 상태에서 전송을 계속하는 것은 의미가 없으므로 시간 낭비를 없애는 것이다.
 
-> **참고:** CSMA/CD를 설명하며 "임의의 시간 동안 기다린 뒤 다시 시도한다"고 하는 것은 이더넷의 동작이다(7주차 2.8절). CAN에서 중재에 진 노드는 임의의 시간을 기다리지 않고, 이긴 노드의 프레임이 끝나 버스가 다시 유휴 상태가 되면 곧바로 다시 중재에 참여한다 [8]. 이더넷과 달리 CAN의 충돌은 이긴 프레임을 망가뜨리지 않으므로 무작위로 물러날 필요가 없다.
+> **참고:** CSMA/CD를 설명하며 "임의의 시간 동안 기다린 뒤 다시 시도한다"고 하는 것은 이더넷의 동작이다(7주차 2.8절). CAN에서 중재에 진 노드는 임의의 시간을 기다리지 않고, 이긴 노드의 프레임이 끝나 버스가 다시 유휴 상태가 되면 곧바로 다시 중재에 참여한다 [10]. 이더넷과 달리 CAN의 충돌은 이긴 프레임을 망가뜨리지 않으므로 무작위로 물러날 필요가 없다.
 
 **AMP 부분.** 식별자에 따라 우선순위가 정해지고, 중재 단계에서는 우성 비트가 이긴다. 우성(0)은 트랜시버가 능동적으로 만드는 상태이고 열성(1)은 아무도 구동하지 않는 상태이므로, 한 노드라도 우성을 보내면 버스는 우성이 된다(와이어드 AND). 컨트롤러의 논리 신호로 보면 열성 버스 상태는 신호가 높은(high) 경우, 우성 버스 상태는 신호가 낮은(low) 경우이다.
 
@@ -978,7 +980,7 @@ Bus       D   R   R   D   D   R   D   R   R   D   D   R   D
 
 *표 19. CAN 메시지 프레임의 종류*
 
-과부하 프레임은 오류 프레임과 같은 모양으로, 우성 비트 6개의 과부하 플래그와 열성 비트 8개의 과부하 구분자로 이루어진다. 인터미션에서 우성 비트를 감지했을 때도 보내며, 다음 프레임을 늦추기 위해 연속으로 최대 두 개까지 보낼 수 있다 [8].
+과부하 프레임은 오류 프레임과 같은 모양으로, 우성 비트 6개의 과부하 플래그와 열성 비트 8개의 과부하 구분자로 이루어진다. 인터미션에서 우성 비트를 감지했을 때도 보내며, 다음 프레임을 늦추기 위해 연속으로 최대 두 개까지 보낼 수 있다 [10].
 
 ### 3.16 오류 프레임
 
@@ -1025,7 +1027,7 @@ Bus       D   R   R   D   D   R   D   R   R   D   D   R   D
 
 *표 21. CAN 오류의 종류와 검출 주체*
 
-**결함 국한(fault confinement).** 오류를 계속 일으키는 노드가 버스 전체를 마비시키지 않도록, 각 노드는 송신 오류 카운터(TEC)와 수신 오류 카운터(REC)를 두고 그 값에 따라 오류 활성, 오류 수동, 버스 오프 상태를 오간다(3주차의 그림 14와 표 9). 카운터의 주요 증감 규칙은 다음과 같다 [8].
+**결함 국한(fault confinement).** 오류를 계속 일으키는 노드가 버스 전체를 마비시키지 않도록, 각 노드는 송신 오류 카운터(TEC)와 수신 오류 카운터(REC)를 두고 그 값에 따라 오류 활성, 오류 수동, 버스 오프 상태를 오간다(3주차의 그림 14와 표 9). 카운터의 주요 증감 규칙은 다음과 같다 [10].
 
 | 사건 | 카운터 변화 |
 |:-----|:-----|
@@ -1039,7 +1041,7 @@ Bus       D   R   R   D   D   R   D   R   R   D   D   R   D
 
 ### 3.18 비트 타이밍
 
-CAN 컨트롤러는 메시지의 비트 하나를 시간 구간에 따라 네 부분으로 나누어 분석한다 [9].
+CAN 컨트롤러는 메시지의 비트 하나를 시간 구간에 따라 네 부분으로 나누어 분석한다 [11].
 
 - 메시지의 동기(sync)와 지연(delay)을 보정하는 구간: Sync_Seg와 Prop_Seg
 - 비트의 값을 어느 시점에 읽을지 정하는 구간: 표본점(sample point)
@@ -1095,18 +1097,18 @@ Prop_Seg = 6 tq = 750 ns는 왕복 지연을 덮어야 한다. 40 m 버스에서
 
 *그림 29. 웨이크업 패턴의 검출*
 
-그림 29는 차동 전압 $`V_{Diff} = V_{CAN\_H} - V_{CAN\_L}`$의 파형과 트랜시버의 RxD 출력이다. 필터 시간 $t_{Filter}$보다 짧은 펄스($`t < t_{Filter}`$)는 모두 무시된다. **우성 구간이 $t_{Filter}$보다 길고, 이어서 열성 구간이 $t_{Filter}$보다 길고, 다시 우성 구간이 $t_{Filter}$보다 긴 패턴**이 웨이크업 시간 제한 $t_{Wake}$ 안에 완성되면 유효한 WUP이다. 마지막 우성 구간이 $t_{Filter}$를 넘는 순간 웨이크업이 검출되고, RxD가 낮은(low) 레벨로 바뀌어 마이크로컨트롤러에 알린다 [10]. ISO 11898-2:2016은 필터 시간을 긴 것(0.5\~5.0 µs)과 짧은 것(0.15\~1.8 µs) 가운데 하나로, 웨이크업 시간 제한을 0.8\~10 ms로 정한다 [11]. 필터 시간이 짧으면 잡음 때문에 원치 않는 웨이크업이 일어날 위험이 커지고, 길면 높은 비트 속도에서 웨이크업에 쓸 수 있는 메시지가 제한되므로, 이 범위는 두 요구의 절충이다.
+그림 29는 차동 전압 $`V_{Diff} = V_{CAN\_H} - V_{CAN\_L}`$의 파형과 트랜시버의 RxD 출력이다. 필터 시간 $t_{Filter}$보다 짧은 펄스($`t < t_{Filter}`$)는 모두 무시된다. **우성 구간이 $t_{Filter}$보다 길고, 이어서 열성 구간이 $t_{Filter}$보다 길고, 다시 우성 구간이 $t_{Filter}$보다 긴 패턴**이 웨이크업 시간 제한 $t_{Wake}$ 안에 완성되면 유효한 WUP이다. 마지막 우성 구간이 $t_{Filter}$를 넘는 순간 웨이크업이 검출되고, RxD가 낮은(low) 레벨로 바뀌어 마이크로컨트롤러에 알린다 [12]. ISO 11898-2:2016은 필터 시간을 긴 것(0.5\~5.0 µs)과 짧은 것(0.15\~1.8 µs) 가운데 하나로, 웨이크업 시간 제한을 0.8\~10 ms로 정한다 [13]. 필터 시간이 짧으면 잡음 때문에 원치 않는 웨이크업이 일어날 위험이 커지고, 길면 높은 비트 속도에서 웨이크업에 쓸 수 있는 메시지가 제한되므로, 이 범위는 두 요구의 절충이다.
 
 **계산 예.** 500 kbps에서 한 비트는 2 µs이다(1 Mbps면 1 µs). 필터 시간이 가장 긴 경우(5.0 µs)에도 웨이크업 필터를 안전하게 통과하려면, 메시지 안에서 같은 레벨의 비트가 적어도 3개 연속으로 이어져야 한다($`3 \times 2 = 6\ \mu\text{s} > 5.0\ \mu`$s). 2개($`4\ \mu`$s)로는 부족할 수 있다.
 
 ### 3.20 CAN FD의 등장
 
-> **용어 정의:** **CAN FD(CAN with Flexible Data rate)** 는 기존 CAN의 중재 방식을 그대로 두고, 데이터 구간에서만 전송 속도를 높이고 데이터 필드를 최대 64바이트로 늘린 프로토콜이다 [12].
+> **용어 정의:** **CAN FD(CAN with Flexible Data rate)** 는 기존 CAN의 중재 방식을 그대로 두고, 데이터 구간에서만 전송 속도를 높이고 데이터 필드를 최대 64바이트로 늘린 프로토콜이다 [14].
 
 ADAS와 소프트웨어 갱신 등으로 차량의 데이터량이 늘면서 1 Mbps, 8바이트인 CAN의 한계가 드러났고, 이를 해결하기 위해 Bosch가 2012년에 CAN FD를 공개했다(3.3절).
 
 - **유연한 데이터 속도 전환:** 한 메시지를 보내는 도중에 비트 속도를 바꿀 수 있어 네트워크 효율이 높아진다. 여러 노드가 경쟁하는 중재 구간은 기존 속도로, 한 노드만 보내는 데이터 구간은 높은 속도로 보낸다.
-- **표준:** 프로토콜은 ISO 11898-1, 고속 물리 계층은 ISO 11898-2가 정한다 [13], [11].
+- **표준:** 프로토콜은 ISO 11898-1, 고속 물리 계층은 ISO 11898-2가 정한다 [15], [13].
 
 두 프로토콜의 호환성은 다음과 같다.
 
@@ -1149,7 +1151,7 @@ ADAS와 소프트웨어 갱신 등으로 차량의 데이터량이 늘면서 1 M
 
 *표 25. CAN FD 데이터 프레임의 필드*
 
-CAN FD의 DLC는 다음과 같이 데이터 길이를 나타낸다. 0\~8은 기존 CAN과 같고, 9\~15는 더 긴 길이를 뜻한다 [13].
+CAN FD의 DLC는 다음과 같이 데이터 길이를 나타낸다. 0\~8은 기존 CAN과 같고, 9\~15는 더 긴 길이를 뜻한다 [15].
 
 | DLC | 0\~8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
 |:-----|:-----|:-----|:-----|:-----|:-----|:-----|:-----|:-----|
@@ -1157,7 +1159,7 @@ CAN FD의 DLC는 다음과 같이 데이터 길이를 나타낸다. 0\~8은 기�
 
 *표 26. CAN FD의 DLC와 데이터 길이*
 
-데이터가 길수록 오류를 놓칠 가능성이 커지므로 긴 데이터에는 더 긴 CRC를 쓴다. 또 기존 CAN에서는 스터핑 비트가 잘못되면 수신기가 비트 위치를 잘못 맞추어 CRC가 오류를 놓치는 경우가 있었는데, CAN FD는 스터핑 비트까지 CRC 계산에 넣고 그 수를 스터핑 카운트로 따로 보내 이 약점을 보완했다 [13].
+데이터가 길수록 오류를 놓칠 가능성이 커지므로 긴 데이터에는 더 긴 CRC를 쓴다. 또 기존 CAN에서는 스터핑 비트가 잘못되면 수신기가 비트 위치를 잘못 맞추어 CRC가 오류를 놓치는 경우가 있었는데, CAN FD는 스터핑 비트까지 CRC 계산에 넣고 그 수를 스터핑 카운트로 따로 보내 이 약점을 보완했다 [15].
 
 **계산 예.** 64바이트를 보내는 데 걸리는 시간을 비교한다. 중재 속도는 500 kbit/s, CAN FD의 데이터 속도는 2 Mbit/s로 하고, 스터핑 비트와 프레임 간 공간은 뺀 근사로 계산한다.
 
@@ -1167,6 +1169,8 @@ CAN FD의 DLC는 다음과 같이 데이터 길이를 나타낸다. 0\~8은 기�
 4. CAN FD 프레임 하나의 전송 시간은 $`52 + 271.5 = 323.5\ \mu`$s로, 기존 CAN의 약 1/5이다.
 
 같은 데이터를 약 5배 빠르게 보내면서, 프레임 하나에 담기므로 64바이트가 한꺼번에 일관되게 전달된다는 장점도 있다.
+
+> **보충:** **CAN XL.** CAN XL은 CAN 데이터 링크 계층의 3세대로, ISO 11898-1:2024에 표준화되었다 [16]. 데이터 필드를 1\~2048바이트 사이에서 1바이트 단위로 정할 수 있고, CAN SIC XL 트랜시버의 PWM 부호화를 쓰면 데이터 구간에서 20 Mbit/s 이상의 비트 속도를 낼 수 있다. 기존 CAN(CAN CC), CAN FD, CAN XL의 세 프레임 형식을 모두 지원하며, CAN FD처럼 비트 타이밍 설정을 두 가지 쓰지만 식별자를 11비트 우선순위 ID와 32비트 수용 필드(acceptance field)로 나눈 점이 다르다. 차량의 백본과 서브 백본 네트워크, TCP/IP 시스템과의 통합을 겨냥한다 [16].
 
 ---
 
@@ -1336,9 +1340,12 @@ CAN FD의 DLC는 다음과 같이 데이터 길이를 나타낸다. 0\~8은 기�
 5. IEEE Std 802.3bw-2015, *IEEE Standard for Ethernet Amendment 1: Physical Layer Specifications and Management Parameters for 100 Mb/s Operation over a Single Balanced Twisted Pair Cable (100BASE-T1)*, IEEE, 2016. https://standards.ieee.org/ieee/802.3bw/5969/
 6. OPEN Alliance, "OPEN Alliance: One-Pair Ether-Net." https://www.opensig.org/
 7. IEEE Std 802.3bp-2016, *IEEE Standard for Ethernet Amendment 4: Physical Layer Specifications and Management Parameters for 1 Gb/s Operation over a Single Twisted-Pair Copper Cable*, IEEE, 2016.
-8. Robert Bosch GmbH, *CAN Specification, Version 2.0*, Stuttgart, Germany, 1991.
-9. F. Hartwich and A. Bassemir, "The Configuration of the CAN Bit Timing," in *Proc. 6th International CAN Conference (iCC)*, Turin, Italy, 1999.
-10. Infineon Technologies AG, *TLE9251V High Speed CAN Transceiver, Data Sheet*, Munich, Germany.
-11. ISO 11898-2:2016, *Road vehicles - Controller area network (CAN) - Part 2: High-speed medium access unit*, International Organization for Standardization, 2016.
-12. Robert Bosch GmbH, *CAN with Flexible Data-Rate Specification, Version 1.0*, Gerlingen, Germany, 2012.
-13. ISO 11898-1:2015, *Road vehicles - Controller area network (CAN) - Part 1: Data link layer and physical signalling*, International Organization for Standardization, 2015.
+8. IEEE 802.3 Working Group, "IEEE P802.3cg 10 Mb/s Single Pair Ethernet Task Force." https://www.ieee802.org/3/cg/
+9. UNH InterOperability Laboratory, "10BASE-T1S/L Connects sensors in cars and buildings." https://www.iol.unh.edu/news/2024/06/27/10base-t1s-l-connects-sensors-cars-and-buildings
+10. Robert Bosch GmbH, *CAN Specification, Version 2.0*, Stuttgart, Germany, 1991.
+11. F. Hartwich and A. Bassemir, "The Configuration of the CAN Bit Timing," in *Proc. 6th International CAN Conference (iCC)*, Turin, Italy, 1999.
+12. Infineon Technologies AG, *TLE9251V High Speed CAN Transceiver, Data Sheet*, Munich, Germany.
+13. ISO 11898-2:2016, *Road vehicles - Controller area network (CAN) - Part 2: High-speed medium access unit*, International Organization for Standardization, 2016.
+14. Robert Bosch GmbH, *CAN with Flexible Data-Rate Specification, Version 1.0*, Gerlingen, Germany, 2012.
+15. ISO 11898-1:2015, *Road vehicles - Controller area network (CAN) - Part 1: Data link layer and physical signalling*, International Organization for Standardization, 2015.
+16. CAN in Automation (CiA), "CAN XL." https://www.can-cia.org/can-knowledge/can-xl

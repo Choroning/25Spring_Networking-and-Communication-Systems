@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-12-16
+> **Last Updated:** 2026-12-20
 
 > **Learning Objectives:**
 > 1. Explain why the IEEE 802 reference model divides the OSI data link layer into LLC and MAC, and describe the functions of each sublayer
@@ -49,8 +49,7 @@
 - [4. Appendix: The IEEE 802 Standards Committee](#4-appendix-the-ieee-802-standards-committee)
   - [4.1 Role and Principles of the Committee](#41-role-and-principles-of-the-committee)
   - [4.2 Reference Model and Implementation Model](#42-reference-model-and-implementation-model)
-  - [4.3 Organization of the Working Groups](#43-organization-of-the-working-groups)
-  - [4.4 FDDI and the Overall LAN/MAN Standards](#44-fddi-and-the-overall-lanman-standards)
+  - [4.3 Current State of the Working Groups](#43-current-state-of-the-working-groups)
 - [Concept Applications](#concept-applications)
 - [Summary](#summary)
 - [Self-Check Questions](#self-check-questions)
@@ -112,12 +111,7 @@ LLC differs from a traditional link layer in two respects.
 
 ### 1.4 LLC Services: Connectionless and Connection-Oriented
 
-The services that LLC offers to the higher layer fall into two kinds according to whether a connection is used.
-
-- **Connectionless service:** Each frame is sent independently without setting up a connection. There is no overhead for setting up and releasing connections, so it suits environments with heavy traffic in which the higher layers take care of reliability.
-- **Connection-oriented service:** A logical connection is set up before data is sent, and sequence numbers and acknowledgments guarantee reliable delivery.
-
-IEEE 802.2, the LLC standard, makes these concrete as three services [1], [2].
+The services that LLC offers to the higher layer fall into two kinds according to whether a connection is used. **Connectionless service** sends each frame independently without setting up a connection, so there is no overhead for setting up and releasing connections, and **connection-oriented service** sets up a logical connection before data is sent and guarantees reliable delivery with sequence numbers and acknowledgments. IEEE 802.2, the LLC standard, makes these concrete as three services [1], [2].
 
 | Service | Connection setup | Acknowledgment | Suitable when |
 |:-----|:-----|:-----|:-----|
@@ -127,15 +121,7 @@ IEEE 802.2, the LLC standard, makes these concrete as three services [1], [2].
 
 *Table 2. The three services of IEEE 802.2 LLC*
 
-> **Definition:** **Multiplexing** carries logical connections between several end points simultaneously over one physical link. In LLC, multiplexing means that the several LSAPs of a station share the same LAN connection.
-
-**An example of connection-oriented service.** An address is written as a pair of a station and an LSAP. For example, (A, 1) is LSAP 1 of station A.
-
-1. Application X in station A attaches to LSAP 1 of A.
-2. The LLC of A sends a connection request frame containing the source address (A, 1), the destination address (C, 1), and control bits that indicate a connection request.
-3. If the application attached to (C, 1) can accept the connection, the LLC of C returns a frame confirming that the connection is established.
-4. From then on, all data of application X is sent in frames whose source is (A, 1) and whose destination is (C, 1). Among the frames from (A, 1), C accepts only those addressed to (C, 1) and returns ACKs, and it rejects the others. On this connection, LSAP 1 of C therefore receives only frames from (A, 1).
-5. At the same time, another application of A can set up another connection or use another service through a different LSAP. For example, a connection from (A, 2) to (B, 1) can be maintained simultaneously, and this is multiplexing.
+In connection-oriented service, an address is written as a pair of a station and an LSAP. For example, once (A, 1), LSAP 1 of station A, sends a connection request frame to (C, 1) and C returns a confirming frame to establish the connection, LSAP 1 of C accepts and acknowledges only frames from (A, 1) on this connection. At the same time, another application of A can maintain a separate connection from (A, 2) to (B, 1). Carrying logical connections between several end points over one physical link in this way is called **multiplexing**.
 
 ![Figure 2. Three end systems to which data is delivered by LLC and MAC addresses](../../images/Week07_p11.png)
 
@@ -262,7 +248,7 @@ LANs mainly use contention or round robin methods.
 The entries in Table 6 are as follows. Topologies themselves were covered in Week 6.
 
 - **Token bus:** The stations on a bus establish a logical order and pass a token along it.
-- **Token ring:** A token circulates around the ring, and only the station holding the token transmits (Week 3). FDDI is a 100 Mbps token ring on a dual optical fiber ring (Section 4.4).
+- **Token ring:** A token circulates around the ring, and only the station holding the token transmits (Week 3). FDDI is a 100 Mbps token ring on a dual optical fiber ring; it was developed by ANSI rather than IEEE, but it follows the structure of the IEEE 802 reference model and was used with IEEE 802.2 LLC [1].
 - **DQDB (distributed queue dual bus):** A MAN technology that reserves slots with two unidirectional buses and a distributed queue (Week 3).
 - **Demand priority:** A hub receives transmission requests from the stations and grants them according to priority and order.
 - **CSMA/CD:** The method of Ethernet, covered in detail in Section 2.
@@ -536,19 +522,7 @@ L_{min} = 10^7\ \text{bps} \times 5 \times 10^{-6}\ \text{s} = 50\ \text{bits}
 
 ### 2.7 Collision Detection Time on a Broadband Bus
 
-A broadband bus has a **headend** at one end of a single cable. Stations transmit toward the headend in one frequency band (the inbound channel), and the headend converts the received signal to another frequency band (the outbound channel) and sends it out again to all stations. A signal must therefore travel to the headend and back before other stations can hear it.
-
-![Figure 10. Collision detection time on a broadband bus](../../images/Week07_p43.png)
-
-*Figure 10. Collision detection time on a broadband bus*
-
-In Figure 10 the curved side of the cable faces the headend, and the neighboring stations A and B are at the end farthest from the headend. Let $\tau$ be the propagation delay between a station and the headend. Because A and B are at the end farthest from the headend, $\tau$ equals the end-to-end propagation delay of the cable.
-
-1. $t_0$: A starts transmitting.
-2. $t_1$: A's signal must go to the headend and come back before B can hear it, so B may judge the medium idle until nearly $2\tau$ after A started. B starts transmitting just before the leading edge of A's signal arrives at its receiver, then senses A's signal almost immediately and stops.
-3. $t_2$: The signal sent by B also takes another $2\tau$ to reach A through the headend. A detects the collision at this point.
-
-In the worst case, collision detection therefore takes **four times the end-to-end delay ($`4\tau`$)**, twice as long as the $2\tau$ of a baseband bus.
+A broadband bus has a **headend** at one end of the cable. Stations transmit toward the headend on the inbound channel, and the headend converts the received signal to the outbound channel and sends it out again to all stations (Week 6), so a signal must travel to the headend and back before other stations can hear it. Let neighboring stations A and B be at the end farthest from the headend, and let $\tau$ be the propagation delay between a station and the headend. A's signal takes nearly $2\tau$ to be heard at B, so B may start transmitting just before then, and B's signal takes another $2\tau$ to reach A through the headend. In the worst case, collision detection therefore takes **four times the end-to-end delay ($`4\tau`$)**, twice as long as the $2\tau$ of a baseband bus.
 
 ### 2.8 Efficiency and Binary Exponential Backoff
 
@@ -599,11 +573,11 @@ Repeated collisions mean that many stations are competing, so widening the range
 - The hub then generates a collision presence (CP) signal and propagates it to all outputs.
 - Any hub that receives a CP signal on even one of its input lines also propagates CP to all of its outputs.
 
-![Figure 11. How hubs signal a collision in twisted-pair star wiring](../../images/Week07_p49.png)
+![Figure 10. How hubs signal a collision in twisted-pair star wiring](../../images/Week07_p49.png)
 
-*Figure 11. How hubs signal a collision in twisted-pair star wiring*
+*Figure 10. How hubs signal a collision in twisted-pair star wiring*
 
-Figure 11 shows a hierarchical star with two intermediate hubs (IHUBs) below a header hub (HHUB) at the top, and stations A-E attached.
+Figure 10 shows a hierarchical star with two intermediate hubs (IHUBs) below a header hub (HHUB) at the top, and stations A-E attached.
 
 - **When only A transmits:** A's frame $F_a$ goes up through the IHUB to the HHUB, which sends it down all of its lower lines, so every station receives $F_a$.
 - **When A and B transmit together:** The IHUB to which A and B are attached detects active signals on two inputs at once and sends CP both upward and downward. Because CP has arrived on its input, the HHUB sends CP down all of its lower lines, and eventually every station learns of the collision.
@@ -644,11 +618,11 @@ The functions of a bridge are as follows.
 2. **Intelligent routing and address handling:** When several LANs are connected by bridges, a bridge must know which station addresses are on each network to decide in which direction to send a frame.
 3. **MAC-level relay:** Because a bridge relays MAC frames, the LLC and higher layers of the LANs on both sides must be identical. An intermediate network joining the two LANs (such as a point-to-point link) may use a different MAC.
 
-![Figure 12. Two LANs connected by a bridge](../../images/Week07_p53.png)
+![Figure 11. Two LANs connected by a bridge](../../images/Week07_p53.png)
 
-*Figure 12. Two LANs connected by a bridge*
+*Figure 11. Two LANs connected by a bridge*
 
-In Figure 12, LAN A has stations 1-10 and LAN B has stations 11-20. The bridge accepts frames on LAN A addressed to 11-20 and repeats them on LAN B, and accepts frames on LAN B addressed to 1-10 and repeats them on LAN A. Frames exchanged between stations on the same LAN are not passed to the other LAN, so the traffic on each LAN decreases.
+In Figure 11, LAN A has stations 1-10 and LAN B has stations 11-20. The bridge accepts frames on LAN A addressed to 11-20 and repeats them on LAN B, and accepts frames on LAN B addressed to 1-10 and repeats them on LAN A. Frames exchanged between stations on the same LAN are not passed to the other LAN, so the traffic on each LAN decreases.
 
 > **Note:** A real bridge builds its own table of which station lies in which direction by looking at the **source address** of the frames arriving on each port. Such a bridge is called a learning bridge, and when a destination is not in the table it sends the frame out of every port except the one on which it arrived. This behavior is standardized in IEEE 802.1D [9].
 
@@ -669,11 +643,11 @@ Whereas a bridge can join only LANs of the same kind, a router must connect netw
 
 A router operates at layer 3. All systems connected through routers use an identical layer structure (such as IP) at layer 3 and above, and a router implements only up to layer 3. Layers 2 and 1 below may differ for each network connected.
 
-![Figure 13. Protocol architecture of end systems connected through two routers](../../images/Week07_p55.png)
+![Figure 12. Protocol architecture of end systems connected through two routers](../../images/Week07_p55.png)
 
-*Figure 13. Protocol architecture of end systems connected through two routers*
+*Figure 12. Protocol architecture of end systems connected through two routers*
 
-At both ends of Figure 13 are end systems that have all the TCP, IP, LLC, MAC, and physical layers. The two routers in the middle share only the IP layer, and below it each has lower layers suited to each of the two networks it connects. The left half of the left router consists of the LLC, MAC, and physical layers of the LAN, and the right half (gray) consists of the layers suited to the intermediate network between the two routers. TCP communicates directly only between end systems, so the routers have no TCP layer.
+At both ends of Figure 12 are end systems that have all the TCP, IP, LLC, MAC, and physical layers. The two routers in the middle share only the IP layer, and below it each has lower layers suited to each of the two networks it connects. The left half of the left router consists of the LLC, MAC, and physical layers of the LAN, and the right half (gray) consists of the layers suited to the intermediate network between the two routers. TCP communicates directly only between end systems, so the routers have no TCP layer.
 
 Depending on the literature, routers are also called by the following names.
 
@@ -684,11 +658,11 @@ Depending on the literature, routers are also called by the following names.
 
 ### 3.3 Data Transfer Through Routers
 
-![Figure 14. Data traveling from end system A to B through two bridges or routers](../../images/Week07_p58.png)
+![Figure 13. Data traveling from end system A to B through two bridges or routers](../../images/Week07_p58.png)
 
-*Figure 14. Data traveling from end system A to B through two bridges or routers*
+*Figure 13. Data traveling from end system A to B through two bridges or routers*
 
-In Figure 14, end system A is on LAN 1 and B is on LAN 2; the two LANs are attached to routers X and Y respectively, and X and Y are connected by a LAN, a WAN, or a point-to-point link. Data is sent from A to B as follows.
+In Figure 13, end system A is on LAN 1 and B is on LAN 2; the two LANs are attached to routers X and Y respectively, and X and Y are connected by a LAN, a WAN, or a point-to-point link. Data is sent from A to B as follows.
 
 1. The IP of A recognizes that B is on another network. It can tell this from B's global network address (IP address).
 2. A puts the data in an IP datagram, carries it in a MAC frame of LAN 1, and sends it to router X. The IP datagram carries the global address of the final destination B as additional address information, while the destination address of the MAC frame is the MAC address of router X.
@@ -729,11 +703,11 @@ LAN switches and traditional bridges are both layer 2 devices, but they differ i
 
 > **Definition:** **Cut-through** reads only the leading part of the frame, that is, the destination address, and starts sending it out immediately. Cut-through has a shorter delay but can forward frames that contain errors.
 
-![Figure 15. An example arrangement of networking devices](../../images/Week07_p63.png)
+![Figure 14. An example arrangement of networking devices](../../images/Week07_p63.png)
 
-*Figure 15. An example arrangement of networking devices*
+*Figure 14. An example arrangement of networking devices*
 
-In Figure 15, the LAN switch and the hub gather several stations at one point, and the router connects the LAN to the Internet. The gateway connects the LAN to a WAN that uses another protocol, and the bridge joins two bus-shaped LAN segments. The repeater regenerates the signal on one segment to extend the bus.
+In Figure 14, the LAN switch and the hub gather several stations at one point, and the router connects the LAN to the Internet. The gateway connects the LAN to a WAN that uses another protocol, and the bridge joins two bus-shaped LAN segments. The repeater regenerates the signal on one segment to extend the bus.
 
 ### 3.5 Principle of CRC
 
@@ -805,9 +779,9 @@ The same computation written as a division of bit strings is as follows. At each
                        0 1 0 0 1    remainder p(x) = x^3 + 1 -> 1001
 ```
 
-*Figure 16. Modulo-2 division of the bit string 1100110000 by 11001*
+*Figure 15. Modulo-2 division of the bit string 1100110000 by 11001*
 
-After the first XOR in Figure 16, 1100110000 XOR 1100100000 = 0000010000 remains. For the four leading zeros the quotient digits are 0 and nothing is XORed; at the next 1, 11001 is aligned to give 10000 XOR 11001 = 01001. The last four bits, 1001, are the remainder $p(x) = x^3 + 1$.
+After the first XOR in Figure 15, 1100110000 XOR 1100100000 = 0000010000 remains. For the four leading zeros the quotient digits are 0 and nothing is XORed; at the next 1, 11001 is aligned to give 10000 XOR 11001 = 01001. The last four bits, 1001, are the remainder $p(x) = x^3 + 1$.
 
 **Step 3: build the frame to be transmitted.**
 
@@ -889,11 +863,7 @@ As Table 16 shows, the longer the frame and the higher the BER, the greater the 
 
 The **IEEE 802 committee** (IEEE 802 LAN/MAN Standards Committee) is responsible for standards for LANs (local area networks), PANs (personal area networks), and MANs (metropolitan area networks) [11]. The committee began standardizing LANs because LAN development needed low-cost interfaces.
 
-- **Low-cost interfaces:** For LANs to spread, the interface that attaches each device to the network must be cheap, which requires low-cost chips and VLSI (very large scale integration).
-- **Cost reduction through mass production:** Prices fall only when chips are produced in large volumes.
-- **Standardization:** For many manufacturers to mass-produce the same chips, there must be a standard.
-
-The committee reached two conclusions.
+For LANs to spread, the interface that attaches each device to the network must be cheap, and that requires a standard that lets many manufacturers mass-produce the same chips. The committee reached two conclusions.
 
 1. **"Divide the work into small pieces."** The large problem of a LAN standard is divided into manageable pieces such as LLC, MAC, and the physical layer, and each is standardized separately.
 2. **"There is no need to meet diverse requirements with a single standard."** Requirements for topology, MAC, and transmission medium differ by application, so instead of forcing one standard, several MAC and medium options are standardized. The LLC above them, however, is common.
@@ -907,11 +877,11 @@ When a LAN is actually deployed, it must be possible to choose the transmission 
 - **Physical layer functions independent of the type of medium:** functions such as encoding and decoding that stay the same when the medium changes.
 - **Physical layer functions dependent on the type of medium:** functions that produce electrical or optical signals suited to a cable or an optical fiber.
 
-![Figure 17. The IEEE 802 reference model and implementation model](../../images/Week07_p71.png)
+![Figure 16. The IEEE 802 reference model and implementation model](../../images/Week07_p71.png)
 
-*Figure 17. The IEEE 802 reference model and implementation model*
+*Figure 16. The IEEE 802 reference model and implementation model*
 
-In the reference model on the left of Figure 17 there is a single physical layer. The implementation model on the right divides the physical layer as follows.
+In the reference model on the left of Figure 16 there is a single physical layer. The implementation model on the right divides the physical layer as follows.
 
 | Part of the implementation model | Role |
 |:-----|:-----|
@@ -923,57 +893,11 @@ In the reference model on the left of Figure 17 there is a single physical layer
 
 With this division, a chip implementing the MAC can stay unchanged while only the medium dependent part is replaced, so it can be used with many media. The MII (media independent interface) of Ethernet is an example that implements this idea, and the automotive Ethernet of Week 9 likewise attaches an automotive physical layer to the same MAC.
 
-### 4.3 Organization of the Working Groups
+### 4.3 Current State of the Working Groups
 
-The IEEE 802 committee has a **working group (WG)** or a **technical advisory group (TAG)** for each subject, numbered from 802.1 to 802.24. As with 802.11 (wireless LAN), the number in the name of a standard is the number of its working group.
+The IEEE 802 committee has a **working group (WG)** or a **technical advisory group (TAG)** for each subject, numbered from 802.1. As with 802.11 (wireless LAN), the number in the name of a standard is the number of its working group. A working group is active while work remains to complete and maintain its standards and is disbanded when its technology falls out of use.
 
-| Number | Subject | Number | Subject |
-|:-----|:-----|:-----|:-----|
-| 802.1 | Higher layer LAN protocols | 802.12 | Demand priority |
-| 802.2 | Logical link control (LLC) | 802.14 | Cable modem |
-| 802.3 | Ethernet | 802.15 | Wireless personal area networks (WPAN) |
-| 802.4 | Token bus | 802.16 | Broadband wireless access |
-| 802.5 | Token ring | 802.17 | Resilient packet ring |
-| 802.6 | Metropolitan area network (MAN) | 802.18 | Radio regulatory TAG |
-| 802.7 | Broadband TAG | 802.19 | Wireless coexistence |
-| 802.8 | Fiber optic TAG | 802.21 | Media independent handover services |
-| 802.9 | Isochronous LAN | 802.22 | Wireless regional area networks |
-| 802.10 | Security | 802.23 | Emergency services |
-| 802.11 | Wireless LAN | 802.24 | Vertical applications TAG |
-
-*Table 18. Working groups and technical advisory groups of IEEE 802*
-
-A working group is active while work remains to complete and maintain its standards, becomes inactive when it has nothing to do for the time being, and is disbanded when its technology falls out of use.
-
-| Status | Working groups |
-|:-----|:-----|
-| Active | 802.1 higher layer LAN protocols, 802.3 Ethernet, 802.11 wireless LAN, 802.15 WPAN, 802.16 broadband wireless access, 802.18 radio regulatory TAG, 802.19 coexistence TAG, 802.21 media independent handover, 802.22 wireless regional area networks, 802.24 vertical applications TAG |
-| Inactive | 802.17 resilient packet ring, 802.20 mobile broadband wireless access (MBWA) |
-| Disbanded | 802.2 LLC, 802.4 token bus, 802.5 token ring, 802.6 MAN, 802.7 broadband TAG, 802.8 fiber optic TAG, and others |
-
-*Table 19. An example classification of the status of IEEE 802 working groups*
-
-> **Note:** The status of the working groups changes over time. Table 19 is a classification at one point in time, and the organization since then can be checked on the website of the IEEE 802 committee [11].
-
-### 4.4 FDDI and the Overall LAN/MAN Standards
-
-> **Definition:** **FDDI (fiber distributed data interface)** is a LAN standard that transmits at 100 Mbps with a token ring method on a dual ring of optical fiber. It was developed by ANSI rather than IEEE, but it follows the structure of the IEEE 802 reference model and is therefore used with IEEE 802.2 LLC [1].
-
-The LAN/MAN standards as a whole can be arranged by the layers of the IEEE 802 reference model as follows. Above every standard is the common IEEE 802.2 LLC, which provides three services: unacknowledged connectionless, connection-mode, and acknowledged connectionless (Section 1.4).
-
-| Standard | MAC | Topology | Physical layer (medium: rate) |
-|:-----|:-----|:-----|:-----|
-| IEEE 802.3 | CSMA/CD | Bus, tree, star | Baseband coaxial: 10 Mbps, UTP: 10, 100 Mbps, STP: 100 Mbps, broadband coaxial: 10 Mbps, optical fiber: 10 Mbps |
-| IEEE 802.4 | Token bus | Bus, tree, star | Broadband coaxial: 1, 5, 10 Mbps, carrier band coaxial: 1, 5, 10 Mbps, optical fiber: 5, 10, 20 Mbps |
-| IEEE 802.12 | Round robin, priority | Bus, tree, star | UTP: 100 Mbps |
-| IEEE 802.5 | Token ring | Ring | STP: 4, 16 Mbps, UTP: 4 Mbps |
-| FDDI | Token ring | Ring | Optical fiber: 100 Mbps, UTP: 100 Mbps |
-| IEEE 802.6 | DQDB | Dual bus | Optical fiber: 100 Mbps |
-| IEEE 802.11 | CSMA, polling | Wireless | Infrared: 1, 2 Mbps, spread spectrum: 1, 2 Mbps |
-
-*Table 20. MAC and physical layers of the LAN/MAN standards*
-
-UTP (unshielded twisted pair) is twisted pair without shielding, and STP (shielded twisted pair) is twisted pair with shielding. Carrier band is a simple broadband scheme that uses only one channel. The rates in Table 20 are those defined when each standard was first issued; 802.3 and 802.11 have been revised continually since then and support far higher rates today.
+As of 2026, the active groups are 802.1 Higher Layer LAN Protocols, 802.3 Ethernet, 802.11 Wireless LAN, 802.15 Wireless Specialty Network (WSN, formerly wireless personal area network), 802.18 Radio Regulatory TAG, 802.19 Wireless Coexistence, and 802.24 Vertical Applications TAG [11]. Besides 802.2 LLC, 802.4 token bus, 802.5 token ring, and 802.6 MAN, which this course covers, 802.12 demand priority, 802.16 broadband wireless access, 802.17 resilient packet ring, 802.21 media independent handover, and 802.22 wireless regional area networks have been disbanded [12]. The standards still being revised are Ethernet (802.3), the higher layer protocols including bridging (802.1), and wireless LAN (802.11), and the automotive Ethernet of Week 9 is also made as an amendment to 802.3 [7].
 
 ---
 
@@ -990,7 +914,7 @@ UTP (unshielded twisted pair) is twisted pair without shielding, and STP (shield
 | The remainder of a received frame divided by the generator polynomial is not 0. | **CRC error detection.** MAC discards the frame, and retransmission by LLC or a higher layer recovers it. |
 | An Ethernet station has collided three times in a row with the same frame. | **Binary exponential backoff.** It chooses one of 0-7 and waits that many slot times before trying again. |
 
-*Table 21. Concepts to apply in each situation*
+*Table 18. Concepts to apply in each situation*
 
 **True/False Check:**
 
@@ -1147,3 +1071,4 @@ UTP (unshielded twisted pair) is twisted pair without shielding, and STP (shield
 9. IEEE Std 802.1D-2004, *IEEE Standard for Local and Metropolitan Area Networks: Media Access Control (MAC) Bridges*, IEEE, 2004.
 10. Robert Bosch GmbH, *CAN Specification, Version 2.0*, Stuttgart, Germany, 1991.
 11. IEEE 802 LAN/MAN Standards Committee, "IEEE 802 LAN/MAN Standards Committee." https://www.ieee802.org/
+12. IEEE 802 LAN/MAN Standards Committee, "IEEE 802 Hibernating and Disbanded Working Group & Executive Committee Study Group Home Pages." https://www.ieee802.org/NADots.shtml

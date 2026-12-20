@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-12-16
+> **Last Updated:** 2026-12-20
 
 > **Learning Objectives:**
 > 1. Compare the protocol stacks of IEEE 802.11, DSRC, WAVE, the ETSI and ISO ITS stations, and 3GPP V2X against the OSI reference model
@@ -206,7 +206,7 @@ For example, with $h_1 = 10$ m, $h_2 = 1.5$ m, and $G_T = G_R = 1$, at $d = 2{,}
 
 *Figure 7. The waveform, two-bit-to-phase mapping, and constellation of QPSK*
 
-**QPSK (Quadrature Phase Shift Keying).** The four two-bit groups (dibits) are mapped to carriers whose phases differ by 90° (π/2). In the table of Figure 7, 00 is 0°, 01 is 90°, 10 is 180°, and 11 is 270°, and the bit sequence 01, 10, 10, 11, 00 is sent as waveforms with those phases. Two bits are sent per symbol, so at the same symbol rate data goes twice as fast as with BPSK.
+**QPSK (Quadrature Phase Shift Keying).** The four two-bit groups (dibits) are mapped to carriers whose phases differ by 90° (π/2). In the table of Figure 7, 0 is 0°, 01 is 90°, 10 is 180°, and 11 is 270°, and the bit sequence 01, 10, 10, 11, 00 is sent as waveforms with those phases. Two bits are sent per symbol, so at the same symbol rate data goes twice as fast as with BPSK.
 
 ![Figure 8. The waveform and constellation of 8-QAM](../../images/Week13_13-1_p20.png)
 
@@ -622,48 +622,9 @@ Figure 24 shows the communication procedure between the RFCU, the roadside devic
 
 The procedure has three parts. The ETCS applications on both sides register themselves with their own I-KE; the OBU finds the FCMS broadcast by the RFCU and requests a link connection; and once connected, the initialization request and response, and then application data such as toll collection, are exchanged in MDS slots, with the receiving side acknowledging each with an ACK.
 
-![Figure 25. Field structure of the RF-DSRC FCMS](../../images/Week13_13-2_p09.png)
+The FCMS carries a preamble and sync word for bit and frame synchronization, the identifier of the roadside unit (FID), frame structure information, and control information for each of the following MDS and ACTS slots. An MDS slot consists of the MDC (message data channel), which carries data, and the ACKC (ACK channel), which carries the acknowledgment, with time gaps between and after them for switching between transmission and reception so that the whole fits one slot of 100 octets.
 
-*Figure 25. Field structure of the RF-DSRC FCMS*
-
-The FCMS in Figure 25 carries the preamble (PR) and the frame synchronization word (FSW), which provide bit and frame synchronization, the identifier of the roadside unit (FID), the frame structure information (FSI), and the control information (SCI) for each of the MDS and ACTS slots that follow. The numbers written in the figure add up to far more than 100 octets, so they are not read as an octet layout.
-
-An MDS slot consists of an MDC (message data channel), which carries data, and an ACKC (ACK channel), which carries the acknowledgment (the numbers are octets).
-
-```text
-|<--------------------- MDS slot: 100 octets ---------------------->|
-+----+-----+-----+--------+-----+------+----+-----+----+-----+------+
-| PR | CSW | MAC |  MSDU  | CRC |  t3  | PR | CSW | AI | CRC |  t4  |
-| 2  |  2  |  2  |   65   |  2  |  11  | 2  |  2  | 1  |  2  |  9   |
-+----+-----+-----+--------+-----+------+----+-----+----+-----+------+
-|<------------ MDC ------------>|      |<------ ACKC ------->|
-
-MAC control field (bits): FRG 1 | C/L 1 | reserved 1 | C/R 1 | SEQ 4 | LI 7 | reserved 1
-```
-
-*Figure 26. Structure of the RF-DSRC MDS slot*
-
-The MDC is 73 octets: PR (2), CSW (2), MAC control field (2), MSDU (65), and CRC (2); the ACKC is 7 octets: PR (2), CSW (2), AI (1), and CRC (2). The t3 (11) and t4 (9) between and after them are time gaps for switching between transmission and reception, and everything adds up to $73 + 11 + 7 + 9 = 100$ octets. The CSW is a synchronization word that comes right after the PR, like the FSW of the FCMS. The 16-bit MAC control field carries the fragmentation information of the LPDU, the data unit of LLC, the sequence number of the MSDU, and the length of the valid data in the MSDU. The MSDU (MAC service data unit) is the data that the higher layer hands to the MAC, and the **AI (acknowledgement identifier)** of the ACKC is the acknowledgment information.
-
-An ACTS slot consists of six 13-octet activation channels (ACTCs).
-
-```text
-|<------------------------------ ACTS slot: 100 octets ------------------------------>|
-+---------+---+---------+---+---------+---+---------+---+---------+---+---------+-----+
-| ACTC(1) | t5| ACTC(2) | t5| ACTC(3) | t5| ACTC(4) | t5| ACTC(5) | t5| ACTC(6) |  t6 |
-|    13   | 2 |    13   | 2 |    13   | 2 |    13   | 2 |    13   | 2 |    13   |  12 |
-+---------+---+---------+---+---------+---+---------+---+---------+---+---------+-----+
-
-ACTC (13 octets):
-+----+-----+-----+-----+-----+-----+-----+
-| PR | CSW | FID | LID | LRI | LRC | CRC |
-| 2  |  2  |  1  |  4  |  1  |  1  |  2  |
-+----+-----+-----+-----+-----+-----+-----+
-```
-
-*Figure 27. Structure of the RF-DSRC ACTS slot and ACTC*
-
-Six ACTCs (78 octets), the five gaps t5 between them (10 octets), and t6 at the end (12 octets) add up to 100 octets. The fields of an ACTC are the roadside unit identifier **FID (fixed equipment ID)**, the link address field **LID (link address ID)**, the **LRI (link request information)** used for a link connection attempt, and the retry count field **LRC (link retry counter)**. An OBU without a link learns the position of the ACTS from the FCMS and then requests a connection by choosing one of the six ACTCs at random [9]. If two OBUs choose the same ACTC, they collide, so an OBU that fails tries again in the next frame and writes the number of attempts in the LRC. This is the same principle as slotted ALOHA in Week 7.
+An ACTS slot consists of six short activation channels (ACTC). An OBU that has no link yet finds the position of the ACTS from the FCMS and then picks one of the six ACTCs at random to request a connection [9]. If two OBUs pick the same ACTC they collide, so a failed OBU retries in the next frame and records the number of retries in the **LRC (link retry counter)** field. This is the same principle as Slotted ALOHA in Week 7.
 
 ### 2.6 ETCS and Hi-Pass
 
@@ -671,15 +632,15 @@ Six ACTCs (78 octets), the five gaps t5 between them (10 octets), and t6 at the 
 
 ETCS, the representative application of DSRC, has different names in different countries: Hi-Pass in Korea, ETC in Japan, E-ZPass in the United States, Telepass in Italy, and Via Verde in Portugal.
 
-![Figure 28. An ETCS consisting of the RSE at the toll plaza and the OBE in the vehicle](../../images/Week13_13-2_p15.png)
+![Figure 25. An ETCS consisting of the RSE at the toll plaza and the OBE in the vehicle](../../images/Week13_13-2_p15.png)
 
-*Figure 28. An ETCS consisting of the RSE at the toll plaza and the OBE in the vehicle*
+*Figure 25. An ETCS consisting of the RSE at the toll plaza and the OBE in the vehicle*
 
-![Figure 29. Structure of the Hi-Pass service system](../../images/Week13_13-2_p16.png)
+![Figure 26. Structure of the Hi-Pass service system](../../images/Week13_13-2_p16.png)
 
-*Figure 29. Structure of the Hi-Pass service system*
+*Figure 26. Structure of the Hi-Pass service system*
 
-A Hi-Pass lane in Figure 29 has antenna 1 and antenna 2 (RF or infrared) mounted on poles in front of the toll plaza canopy, a vehicle classification unit (combined with the TCS), a vehicle camera, a vehicle detector, an integrated lane controller, and a driver display. Vehicle terminals come in infrared and radio frequency (RF) types. Collection proceeds in the following order.
+A Hi-Pass lane in Figure 26 has antenna 1 and antenna 2 (RF or infrared) mounted on poles in front of the toll plaza canopy, a vehicle classification unit (combined with the TCS), a vehicle camera, a vehicle detector, an integrated lane controller, and a driver display. Vehicle terminals come in infrared and radio frequency (RF) types. Collection proceeds in the following order.
 
 1. A vehicle equipped with a vehicle terminal holding an electronic card enters the toll plaza.
 2. The antenna and the vehicle terminal exchange information over DSRC.
@@ -708,9 +669,9 @@ sequenceDiagram
     RSE->>OBE: EVENT-REPORT-RELEASE.Request
 ```
 
-*Figure 30. The Hi-Pass billing information transfer procedure*
+*Figure 27. The Hi-Pass billing information transfer procedure*
 
-The procedure in Figure 30 has three parts. First, the RSE announces the services it offers with a **BST (beacon service table)**, and the OBE replies with a **VST (vehicle service table)** listing the applications it supports, initializing communication. Second, the RSE reads the card information and sends the amount to debit, and the OBE debits it from the card. During this, both sides generate and check authentication and signature values, so a forged RSE or OBE cannot interfere in the transaction. Third, the RSE sends an electronic receipt for the OBE to store and releases the communication. The MAC the RSE generates here is not medium access control but a message authentication code, a cryptographic check value that confirms a message has not been altered. Because the whole exchange must finish in the short time a vehicle passes through the coverage area, DSRC was designed with simple layers and fast connection setup.
+The procedure in Figure 27 has three parts. First, the RSE announces the services it offers with a **BST (beacon service table)**, and the OBE replies with a **VST (vehicle service table)** listing the applications it supports, initializing communication. Second, the RSE reads the card information and sends the amount to debit, and the OBE debits it from the card. During this, both sides generate and check authentication and signature values, so a forged RSE or OBE cannot interfere in the transaction. Third, the RSE sends an electronic receipt for the OBE to store and releases the communication. The MAC the RSE generates here is not medium access control but a message authentication code, a cryptographic check value that confirms a message has not been altered. Because the whole exchange must finish in the short time a vehicle passes through the coverage area, DSRC was designed with simple layers and fast connection setup.
 
 ### 2.7 IEEE 802.11 Task Groups and Wireless LAN Standards
 
@@ -737,26 +698,26 @@ IEEE 802.11p, produced by task group TGp, is the physical and MAC layer of WAVE 
 
 ### 2.8 Components and Architecture of Wireless LANs
 
-![Figure 31. Components of an IEEE 802.11 wireless LAN](../../images/Week13_13-2_p20.png)
+![Figure 28. Components of an IEEE 802.11 wireless LAN](../../images/Week13_13-2_p20.png)
 
-*Figure 31. Components of an IEEE 802.11 wireless LAN*
+*Figure 28. Components of an IEEE 802.11 wireless LAN*
 
 | Component | Description |
 |:-----|:-----|
 | STA (station) | A wireless device with an 802.11 MAC and physical layer. |
 | AP (access point) | A station that connects wireless terminals to the distribution system. |
-| BSS (basic service set) | The basic unit of stations communicating with each other, for example one wireless LAN. BSS 1 in Figure 31 has STA 1 and STA 2 acting as the AP. |
+| BSS (basic service set) | The basic unit of stations communicating with each other, for example one wireless LAN. BSS 1 in Figure 28 has STA 1 and STA 2 acting as the AP. |
 | DS (distribution system) | The system that interconnects the APs of several BSSs. |
 | ESS (extended service set) | A set of BSSs connected by a DS so that they look like one large network, for example a wireless LAN combined with a wired LAN. |
 | Portal | The gateway that connects an 802.11 network to another LAN such as 802.3 (802.x LAN). |
 
 *Table 11. Components of a wireless LAN*
 
-![Figure 32. Layered architecture and management entities of an IEEE 802.11 wireless LAN](../../images/Week13_13-2_p21.png)
+![Figure 29. Layered architecture and management entities of an IEEE 802.11 wireless LAN](../../images/Week13_13-2_p21.png)
 
-*Figure 32. Layered architecture and management entities of an IEEE 802.11 wireless LAN*
+*Figure 29. Layered architecture and management entities of an IEEE 802.11 wireless LAN*
 
-In Figure 32, the data link layer contains the MAC sublayer, and the physical layer contains the PLCP and PMD sublayers. Next to each sublayer is a management entity that manages its configuration and state.
+In Figure 29, the data link layer contains the MAC sublayer, and the physical layer contains the PLCP and PMD sublayers. Next to each sublayer is a management entity that manages its configuration and state.
 
 > **Definition:** An **SAP (service access point)** is the point at which a layer provides its service to the layer above.
 
@@ -770,11 +731,11 @@ In Figure 32, the data link layer contains the MAC sublayer, and the physical la
 
 > **Definition:** The **SME (station management entity)** manages the whole station.
 
-![Figure 33. Architecture of the IEEE 802.11 MAC](../../images/Week13_13-2_p22.png)
+![Figure 30. Architecture of the IEEE 802.11 MAC](../../images/Week13_13-2_p22.png)
 
-*Figure 33. Architecture of the IEEE 802.11 MAC*
+*Figure 30. Architecture of the IEEE 802.11 MAC*
 
-In the MAC architecture of Figure 33, the **DCF (distributed coordination function)** at the bottom is used for contention-based services and is the basis of all other access methods. Above it are the following functions.
+In the MAC architecture of Figure 30, the **DCF (distributed coordination function)** at the bottom is used for contention-based services and is the basis of all other access methods. Above it are the following functions.
 
 - **PCF (point coordination function):** Provides contention-free services to stations without QoS support and is optional.
 - **HCF (hybrid coordination function):** Provides prioritized QoS services with the contention-based **EDCA (enhanced distributed channel access)** and parameterized QoS services with the controlled **HCCA (HCF controlled channel access)**.
@@ -783,17 +744,17 @@ In the MAC architecture of Figure 33, the **DCF (distributed coordination functi
 
 ### 2.9 DCF and CSMA/CA
 
-![Figure 34. Timing of data frames, ACKs, and the NAV in DCF](../../images/Week13_13-2_p23.png)
+![Figure 31. Timing of data frames, ACKs, and the NAV in DCF](../../images/Week13_13-2_p23.png)
 
-*Figure 34. Timing of data frames, ACKs, and the NAV in DCF*
+*Figure 31. Timing of data frames, ACKs, and the NAV in DCF*
 
-DCF is the basic access method of wireless LANs and implements the CSMA/CA of Section 1.10. In Figure 34, station A confirms that the channel has been idle for a **DIFS (DCF interframe space)** and then sends a data frame to B. B receives the frame and sends an ACK after an **SIFS (short interframe space)**. Meanwhile, C sets its NAV from the Duration value of the data frame and defers transmission. As the X marks in the figure show, C would have caused a collision had it sent during this period. C sends only after waiting another DIFS once the ACK has ended. Since SIFS is shorter than DIFS, an ACK always seizes the channel before other stations that want to send new data.
+DCF is the basic access method of wireless LANs and implements the CSMA/CA of Section 1.10. In Figure 31, station A confirms that the channel has been idle for a **DIFS (DCF interframe space)** and then sends a data frame to B. B receives the frame and sends an ACK after an **SIFS (short interframe space)**. Meanwhile, C sets its NAV from the Duration value of the data frame and defers transmission. As the X marks in the figure show, C would have caused a collision had it sent during this period. C sends only after waiting another DIFS once the ACK has ended. Since SIFS is shorter than DIFS, an ACK always seizes the channel before other stations that want to send new data.
 
-![Figure 35. The basic access method of DCF and the interframe spaces](../../images/Week13_13-2_p24.png)
+![Figure 32. The basic access method of DCF and the interframe spaces](../../images/Week13_13-2_p24.png)
 
-*Figure 35. The basic access method of DCF and the interframe spaces*
+*Figure 32. The basic access method of DCF and the interframe spaces*
 
-The basic access method in Figure 35 is as follows.
+The basic access method in Figure 32 is as follows.
 
 1. If the medium has been idle for a DIFS or longer, send immediately.
 2. If the medium is busy, defer access.
@@ -807,9 +768,9 @@ PIFS = SIFS + aSlotTime, \qquad DIFS = SIFS + 2 \times aSlotTime
 
 In the 20 MHz OFDM physical layer, $aSlotTime = 9$ µs and SIFS = 16 µs, so PIFS = 25 µs and DIFS = 34 µs [10]. The **PIFS (PCF interframe space)** is used by the PCF controller to seize the channel before DCF stations.
 
-![Figure 36. Exponential growth of the contention window with retransmissions and the backoff time calculation](../../images/Week13_13-2_p25.png)
+![Figure 33. Exponential growth of the contention window with retransmissions and the backoff time calculation](../../images/Week13_13-2_p25.png)
 
-*Figure 36. Exponential growth of the contention window with retransmissions and the backoff time calculation*
+*Figure 33. Exponential growth of the contention window with retransmissions and the backoff time calculation*
 
 **Random backoff time.** The backoff time is chosen as follows.
 
@@ -817,13 +778,13 @@ In the 20 MHz OFDM physical layer, $aSlotTime = 9$ µs and SIFS = 16 µs, so PIF
 \text{Backoff Time} = \text{Random}() \times aSlotTime
 ```
 
-$\text{Random}()$ is a pseudo-random integer drawn from the interval $[0, CW]$, and the contention window $CW$ satisfies $aCWmin \le CW \le aCWmax$. The slot time is the minimum time needed to sense the channel once. On the first attempt $CW = aCWmin$; after each failed transmission it grows as $CW \leftarrow 2(CW + 1) - 1$, and once it reaches $aCWmax$ it grows no further. In the example of Figure 36 ($aCWmin = 7$, $`aCWmax = 255`$), CW grows as 7, 15, 31, 63, 127, 255, 255. After a successful transmission, CW returns to $aCWmin$. For example, with $CW = 15$ and $aSlotTime = 9$ µs, the backoff time is one of the values in 0-135 µs in steps of 9 µs. The more frequent the collisions, the larger CW grows, making it more likely that stations choose different backoff values, and collisions decrease.
+$\text{Random}()$ is a pseudo-random integer drawn from the interval $[0, CW]$, and the contention window $CW$ satisfies $aCWmin \le CW \le aCWmax$. The slot time is the minimum time needed to sense the channel once. On the first attempt $CW = aCWmin$; after each failed transmission it grows as $CW \leftarrow 2(CW + 1) - 1$, and once it reaches $aCWmax$ it grows no further. In the example of Figure 33 ($aCWmin = 7$, $`aCWmax = 255`$), CW grows as 7, 15, 31, 63, 127, 255, 255. After a successful transmission, CW returns to $aCWmin$. For example, with $CW = 15$ and $aSlotTime = 9$ µs, the backoff time is one of the values in 0-135 µs in steps of 9 µs. The more frequent the collisions, the larger CW grows, making it more likely that stations choose different backoff values, and collisions decrease.
 
-![Figure 37. The DCF backoff procedure of several stations](../../images/Week13_13-2_p26.png)
+![Figure 34. The DCF backoff procedure of several stations](../../images/Week13_13-2_p26.png)
 
-*Figure 37. The DCF backoff procedure of several stations*
+*Figure 34. The DCF backoff procedure of several stations*
 
-In Figure 37, while station A sends a frame, B, C, and D get data to send but defer (Defer). After A's transmission ends and a DIFS passes, B, C, and D each choose a backoff value and count it down. C, whose backoff reaches 0 first, sends its frame, and B and D wait with their remaining backoff frozen. When C's transmission ends, B and D do not choose new values but resume counting down from the remaining values. So the longer a station has waited, the smaller its remaining backoff and the sooner it gets a chance to send. Next D sends, then E, which arrived later, and finally B.
+In Figure 34, while station A sends a frame, B, C, and D get data to send but defer (Defer). After A's transmission ends and a DIFS passes, B, C, and D each choose a backoff value and count it down. C, whose backoff reaches 0 first, sends its frame, and B and D wait with their remaining backoff frozen. When C's transmission ends, B and D do not choose new values but resume counting down from the remaining values. So the longer a station has waited, the smaller its remaining backoff and the sooner it gets a chance to send. Next D sends, then E, which arrived later, and finally B.
 
 ### 2.10 QoS Support: EDCA
 
@@ -844,17 +805,17 @@ IEEE 802.11e introduced EDCA to support QoS.
 
 *Table 12. Access categories of EDCA*
 
-![Figure 38. The single backoff of a legacy 802.11 station and the per-category queues of EDCA](../../images/Week13_13-2_p28.png)
+![Figure 35. The single backoff of a legacy 802.11 station and the per-category queues of EDCA](../../images/Week13_13-2_p28.png)
 
-*Figure 38. The single backoff of a legacy 802.11 station and the per-category queues of EDCA*
+*Figure 35. The single backoff of a legacy 802.11 station and the per-category queues of EDCA*
 
-The left side of Figure 38 is a legacy 802.11 station with only one queue and one backoff entity using DIFS. The EDCA station on the right distributes MSDUs from the upper layer into the transmit queues of the four access categories according to priority (mapping to access category), and each queue backs off separately with its own AIFS, CW, and TXOP. If two queues within one station finish their backoff at the same time, internal collision resolution lets the higher-priority queue send.
+The left side of Figure 35 is a legacy 802.11 station with only one queue and one backoff entity using DIFS. The EDCA station on the right distributes MSDUs from the upper layer into the transmit queues of the four access categories according to priority (mapping to access category), and each queue backs off separately with its own AIFS, CW, and TXOP. If two queues within one station finish their backoff at the same time, internal collision resolution lets the higher-priority queue send.
 
-![Figure 39. Timing of AIFS and contention windows by EDCA access category](../../images/Week13_13-2_p29.png)
+![Figure 36. Timing of AIFS and contention windows by EDCA access category](../../images/Week13_13-2_p29.png)
 
-*Figure 39. Timing of AIFS and contention windows by EDCA access category*
+*Figure 36. Timing of AIFS and contention windows by EDCA access category*
 
-In Figure 39, the AIFS of each access category is defined as follows.
+In Figure 36, the AIFS of each access category is defined as follows.
 
 ```math
 AIFS[AC] = AIFSN[AC] \times aSlotTime + SIFS
@@ -885,9 +846,9 @@ sequenceDiagram
     AP->>STA: ACK
 ```
 
-*Figure 40. The basic communication procedure between a wireless LAN station and an AP*
+*Figure 37. The basic communication procedure between a wireless LAN station and an AP*
 
-As in Figure 40, a station goes through four stages before exchanging data with the AP of a BSS.
+As in Figure 37, a station goes through four stages before exchanging data with the AP of a BSS.
 
 1. **Discovery:** The station listens to the beacons the AP broadcasts periodically (passive scanning), or sends a Probe Request and receives the AP's Probe Response (active scanning).
 2. **Authentication:** It is checked whether the station is entitled to join the network.
@@ -918,17 +879,17 @@ Destination:      CTS              ACK0              ACK1
              (every gap between frames = SIFS)
 ```
 
-*Figure 41. Fragmentation of an MSDU and transmission of the fragments*
+*Figure 38. Fragmentation of an MSDU and transmission of the fragments*
 
-In Figure 41, each fragment is an independent frame with its own MAC header and CRC (FCS). After seizing the channel with RTS/CTS, the sender exchanges fragments and ACKs at SIFS intervals. Since every gap is an SIFS, other stations cannot cut in (they must wait at least a DIFS). The fragment number is written in the Sequence Control field, and whether more fragments follow is written in the More Frag bit of the Frame Control field. On an error-prone wireless channel, only the small fragment with an error needs to be resent instead of one large frame, which improves efficiency.
+In Figure 38, each fragment is an independent frame with its own MAC header and CRC (FCS). After seizing the channel with RTS/CTS, the sender exchanges fragments and ACKs at SIFS intervals. Since every gap is an SIFS, other stations cannot cut in (they must wait at least a DIFS). The fragment number is written in the Sequence Control field, and whether more fragments follow is written in the More Frag bit of the Frame Control field. On an error-prone wireless channel, only the small fragment with an error needs to be resent instead of one large frame, which improves efficiency.
 
 ### 2.13 The OFDM Physical Layer
 
-![Figure 42. The OFDM physical layer frame format and the primitives between MAC, PLCP, and PMD](../../images/Week13_13-2_p35.png)
+![Figure 39. The OFDM physical layer frame format and the primitives between MAC, PLCP, and PMD](../../images/Week13_13-2_p35.png)
 
-*Figure 42. The OFDM physical layer frame format and the primitives between MAC, PLCP, and PMD*
+*Figure 39. The OFDM physical layer frame format and the primitives between MAC, PLCP, and PMD*
 
-In Figure 42, when the MAC requests the start of transmission with PHY_TXSTART.req and hands over the MPDU one octet at a time with PHY_DATA.req, the PLCP sublayer receives the MPDU as a **PSDU (PLCP service data unit)** and builds a physical layer frame in the following format.
+In Figure 39, when the MAC requests the start of transmission with PHY_TXSTART.req and hands over the MPDU one octet at a time with PHY_DATA.req, the PLCP sublayer receives the MPDU as a **PSDU (PLCP service data unit)** and builds a physical layer frame in the following format.
 
 - **PLCP preamble (12 symbols):** Training symbols with which the receiver detects the signal and sets its receive gain and frequency and time synchronization.
 - **SIGNAL (one OFDM symbol):** Always sent with the most robust BPSK at code rate 1/2. It consists of RATE (4 bits, the modulation and code rate of the following data), Reserved (1 bit), LENGTH (12 bits, the number of octets in the PSDU), Parity (1 bit), and Tail (6 bits).
@@ -949,17 +910,17 @@ flowchart LR
     A7 -- "Radio channel" --> B1
 ```
 
-*Figure 43. Block diagram of the transmitter and receiver of the OFDM physical layer*
+*Figure 40. Block diagram of the transmitter and receiver of the OFDM physical layer*
 
-In the transmitter of Figure 43, the **FEC coder** adds redundancy with the convolutional code of Section 1.7, **interleaving** scatters neighboring bits onto subcarriers far apart so that errors do not cluster when a particular frequency fades, and **mapping** converts bit groups into constellation points from BPSK to 64-QAM. The **IFFT (inverse fast Fourier transform)** converts the subcarrier values all at once into a time-domain OFDM symbol, and **GI (guard interval) addition** attaches the cyclic prefix. The signal is then raised to the radio frequency, amplified by the high power amplifier (HPA), and sent to the antenna. The receiver reverses this process. It adjusts the level of the signal received through the low noise amplifier (LNA) with automatic gain control (AGC) and its frequency with automatic frequency control (AFC), removes the GI, extracts the subcarrier values with the **FFT**, and restores the original bits by demapping, deinterleaving, and FEC decoding.
+In the transmitter of Figure 40, the **FEC coder** adds redundancy with the convolutional code of Section 1.7, **interleaving** scatters neighboring bits onto subcarriers far apart so that errors do not cluster when a particular frequency fades, and **mapping** converts bit groups into constellation points from BPSK to 64-QAM. The **IFFT (inverse fast Fourier transform)** converts the subcarrier values all at once into a time-domain OFDM symbol, and **GI (guard interval) addition** attaches the cyclic prefix. The signal is then raised to the radio frequency, amplified by the high power amplifier (HPA), and sent to the antenna. The receiver reverses this process. It adjusts the level of the signal received through the low noise amplifier (LNA) with automatic gain control (AGC) and its frequency with automatic frequency control (AFC), removes the GI, extracts the subcarrier values with the **FFT**, and restores the original bits by demapping, deinterleaving, and FEC decoding.
 
-![Figure 44. Arrangement of OFDM subcarriers and symbol synchronization using the cyclic prefix](../../images/Week13_13-2_p37.png)
+![Figure 41. Arrangement of OFDM subcarriers and symbol synchronization using the cyclic prefix](../../images/Week13_13-2_p37.png)
 
-*Figure 44. Arrangement of OFDM subcarriers and symbol synchronization using the cyclic prefix*
+*Figure 41. Arrangement of OFDM subcarriers and symbol synchronization using the cyclic prefix*
 
-**Subcarriers.** As in the upper part of Figure 44, the subcarriers of an OFDM channel have different roles. There are **data subcarriers**, which carry data; **pilot subcarriers**, which carry known values so the receiver can track phase and frequency errors; and **null subcarriers**, which are left empty. Null subcarriers are placed at the guard bands at both edges of the channel and at the center (DC), where leakage from the transceiver's local oscillator (LO leakage) appears. 802.11a/g/p use 52 of the 64 FFT positions: 48 for data and 4 for pilots.
+**Subcarriers.** As in the upper part of Figure 41, the subcarriers of an OFDM channel have different roles. There are **data subcarriers**, which carry data; **pilot subcarriers**, which carry known values so the receiver can track phase and frequency errors; and **null subcarriers**, which are left empty. Null subcarriers are placed at the guard bands at both edges of the channel and at the center (DC), where leakage from the transceiver's local oscillator (LO leakage) appears. 802.11a/g/p use 52 of the 64 FFT positions: 48 for data and 4 for pilots.
 
-**Cyclic prefix and symbol synchronization.** At the front of each OFDM symbol is a **cyclic prefix (CP)**, a copy of the last $T_G$ of that symbol. The tail of the previous symbol that arrives late over multipath falls only within the CP, so when the receiver discards the CP, intersymbol interference disappears. In the lower part of Figure 44, the CP (interval B) is identical to the end of the same symbol (interval $`B'`$), so the receiver finds the start of the symbol at the position where the correlation between two intervals separated by the useful symbol length $T_{sub}$ is at its maximum. In a 20 MHz channel, $T_{sub} = 3.2$ µs and $T_G = 0.8$ µs, so one symbol is 4 µs.
+**Cyclic prefix and symbol synchronization.** At the front of each OFDM symbol is a **cyclic prefix (CP)**, a copy of the last $T_G$ of that symbol. The tail of the previous symbol that arrives late over multipath falls only within the CP, so when the receiver discards the CP, intersymbol interference disappears. In the lower part of Figure 41, the CP (interval B) is identical to the end of the same symbol (interval $`B'`$), so the receiver finds the start of the symbol at the position where the correlation between two intervals separated by the useful symbol length $T_{sub}$ is at its maximum. In a 20 MHz channel, $T_{sub} = 3.2$ µs and $T_G = 0.8$ µs, so one symbol is 4 µs.
 
 | Modulation | Code rate | Coded bits per subcarrier | Coded bits per OFDM symbol | Data bits per OFDM symbol | Rate (20 MHz, Mb/s) | Rate (10 MHz, Mb/s) | Rate (5 MHz, Mb/s) |
 |:-----|:-----|:-----|:-----|:-----|:-----|:-----|:-----|
@@ -1004,12 +965,6 @@ In a 10 MHz channel, the subcarrier spacing is halved, so the symbol duration do
 
 > **Definition:** **WAVE (Wireless Access in Vehicular Environments)** is a wireless access technology for vehicular environments that provides a high-speed V2V and V2I communication network environment for safety and mobility services. It provides services that give access to the resources of a remote peer according to service requirements.
 
-![Figure 45. An example configuration of a WAVE system](../../images/Week13_13-3_p02.png)
-
-*Figure 45. An example configuration of a WAVE system*
-
-In Figure 45, the vehicle's WAVE device is connected to the GPS receiver and to the in-vehicle network (IVN) and its sensors. Outside the vehicle, it communicates V2I with roadside units (RSUs), V2V with other vehicles, and V2N with nomadic devices such as smartphones, at data rates on the level of 802.11a/g. The pictures on the right are examples of WAVE services used at intersections, on roads, and on in-vehicle displays.
-
 The WAVE protocols have the following characteristics.
 
 - **Architecture:** The physical and MAC layers are IEEE 802.11p, and the layers above are the IEEE 1609.x family.
@@ -1020,11 +975,11 @@ The WAVE protocols have the following characteristics.
 
 ### 3.2 WAVE Architecture and Standards
 
-![Figure 46. The WAVE architecture and its internal interfaces](../../images/Week13_13-3_p06.png)
+![Figure 42. The WAVE architecture and its internal interfaces](../../images/Week13_13-3_p06.png)
 
-*Figure 46. The WAVE architecture and its internal interfaces*
+*Figure 42. The WAVE architecture and its internal interfaces*
 
-The WAVE architecture in Figure 46 is divided into the **data plane**, which carries data, and the **management plane**, which configures and manages it.
+The WAVE architecture in Figure 42 is divided into the **data plane**, which carries data, and the **management plane**, which configures and manages it.
 
 - **Data plane:** From the bottom there are the physical layer (PHY), the WAVE MAC including channel coordination, and the LLC sublayer, above which there are two branches of the network layer. One is IPv6 with transport protocols such as UDP/TCP; the other is the networking and transport protocols of WSMP. At the top come the higher layer standards, for example the SAE J2735 messages of Week 11.
 - **Management plane:** It contains the physical layer management entity (PLME), the MAC management entity (MLME), the MLME extension for multichannel operation, the WAVE management entity (WME), and the WAVE security services. They connect to each layer through service access points (SAPs). For example, the MLMEX SAP is the SAP of the MLME extension, the WME SAP that of the WME, and the SEC SAP that of the security services.
@@ -1044,11 +999,11 @@ The brackets on the right of the figure show the scope of each standard. IEEE 80
 
 ### 3.3 Communication Outside the Context of a BSS
 
-![Figure 47. Comparison of 802.11p communicating outside a BSS and 802.11 communicating within a BSS](../../images/Week13_13-3_p07.png)
+![Figure 43. Comparison of 802.11p communicating outside a BSS and 802.11 communicating within a BSS](../../images/Week13_13-3_p07.png)
 
-*Figure 47. Comparison of 802.11p communicating outside a BSS and 802.11 communicating within a BSS*
+*Figure 43. Comparison of 802.11p communicating outside a BSS and 802.11 communicating within a BSS*
 
-The key change in 802.11p is that when the MIB variable **dot11OCBActivated** is true, stations can communicate **outside the context of a BSS (OCB)**. As on the right of Figure 47, in ordinary 802.11 (dot11OCBActivated false) a station must join a BSS before communicating, so it must go through the discovery, authentication, and association of Section 2.11. In 802.11p on the left (dot11OCBActivated true), vehicles and roadside units exchange frames immediately without joining a BSS. A passing vehicle can therefore receive at once V2V messages warning of possible collisions at an intersection, Internet access through a roadside unit (V2R), and information from gas stations or local shops. The BSSID field of OCB frames carries the wildcard BSSID with all bits set to 1 so that any station receives them [10].
+The key change in 802.11p is that when the MIB variable **dot11OCBActivated** is true, stations can communicate **outside the context of a BSS (OCB)**. As on the right of Figure 43, in ordinary 802.11 (dot11OCBActivated false) a station must join a BSS before communicating, so it must go through the discovery, authentication, and association of Section 2.11. In 802.11p on the left (dot11OCBActivated true), vehicles and roadside units exchange frames immediately without joining a BSS. A passing vehicle can therefore receive at once V2V messages warning of possible collisions at an intersection, Internet access through a roadside unit (V2R), and information from gas stations or local shops. The BSSID field of OCB frames carries the wildcard BSSID with all bits set to 1 so that any station receives them [10].
 
 ### 3.4 The WAVE Physical Layer and the U.S. Channel Plan
 
@@ -1066,37 +1021,13 @@ The key change in 802.11p is that when the MIB variable **dot11OCBActivated** is
 
 The WAVE physical layer uses the 802.11a OFDM of Section 2.13 scaled down to 10 MHz channels. The 10 MHz column of Table 13 gives the data rates of WAVE. Since the symbol and CP are twice as long, it is robust to the long multipath delays between fast-moving vehicles.
 
-![Figure 48. The U.S. WAVE channel plan and the transmit power limit of each channel](../../images/Week13_13-3_p09.png)
+Before 2020, the rules of the U.S. Federal Communications Commission (FCC) divided 5.850-5.925 GHz into a 5 MHz guard band and seven 10 MHz channels (172-184), with the center frequency of channel number $n$ at $5000 + 5n$ MHz [17]. Channel 178, where all devices gather to hear WSAs and safety messages, was set as the control channel (CCH) with the highest transmit power allowed, channel 172 was dedicated to vehicle-to-vehicle safety communication and channel 184 to high-power public safety communication at intersections, and the remaining four channels were shared as service channels (SCH).
 
-*Figure 48. The U.S. WAVE channel plan and the transmit power limit of each channel*
-
-Figure 48 is the channel plan of the 5.9 GHz band set by the U.S. Federal Communications Commission (FCC) [17]. The center frequency of channel number $n$ is $5000 + 5n$ MHz, so for example channel 172 is centered at $5000 + 5 \times 172 = 5860$ MHz. The lowest 5 MHz (5.850-5.855 GHz) is left as a guard band.
-
-| Channel | Center frequency (GHz) | Use | Transmit power limit |
-|:-----|:-----|:-----|:-----|
-| 172 | 5.860 | Dedicated public safety, vehicle-to-vehicle (V2V) safety | 33 dBm |
-| 174 | 5.870 | Shared public safety and private, medium-range service | 33 dBm |
-| 176 | 5.880 | Shared public safety and private, medium-range service | 33 dBm |
-| 178 | 5.890 | Control channel (CCH) | 44.8 dBm |
-| 180 | 5.900 | Shared public safety and private, short-range service | 23 dBm |
-| 182 | 5.910 | Shared public safety and private, short-range service | 23 dBm |
-| 184 | 5.920 | Dedicated public safety, intersections | 40 dBm |
-
-*Table 17. Uses and transmit power limits of the U.S. WAVE channels*
-
-> **Definition:** **dBm** expresses power in decibels relative to 1 mW: $`P[\text{dBm}] = 10 \log_{10}(P / 1\ \text{mW})`$. 33 dBm is $10^{3.3} \approx 2{,}000$ mW, about 2 W; 23 dBm is about 0.2 W, 40 dBm is 10 W, and 44.8 dBm is about 30 W.
-
-Control channel 178 is where all devices gather to hear WSAs and safety messages, so it allows the highest power; channel 172 is dedicated to vehicle-to-vehicle safety communication, which needs low latency and high availability, and channel 184 to high-power public safety communication at intersections. The remaining service channels are shared and split by range into medium range (33 dBm) and short range (23 dBm).
-
-> **Note:** **From DSRC to C-V2X.** Table 17 shows the U.S. rules before 2020. In November 2020 the FCC opened the lower 45 MHz of the 5.9 GHz band (5.850-5.895 GHz) to unlicensed use, kept only the upper 30 MHz (5.895-5.925 GHz) for ITS, and decided to change its technology from DSRC (WAVE) to C-V2X [18]. The reason given was that DSRC had barely been deployed in more than 20 years. The follow-up rules adopted in November 2024 set the technical requirements for C-V2X [19], took effect on February 11, 2025, and set December 14, 2026 as the end date for existing DSRC licenses [20]. Korea chose LTE-V2X as the single communication method for C-ITS in December 2023 [21]. The European Union's 2020 spectrum decision does not designate a technology and names ITS-G5 (based on 802.11p) and LTE-V2X as two competing technologies [22]. Week 14 covers the course of events in each region in Section 3.7 and C-V2X technology in Section 1.
+> **Note:** **From DSRC to C-V2X.** The channel plan above is the U.S. rule before 2020. In November 2020 the FCC opened the lower 45 MHz of the 5.9 GHz band (5.850-5.895 GHz) to unlicensed use, kept only the upper 30 MHz (5.895-5.925 GHz) for ITS, and decided to change its technology from DSRC (WAVE) to C-V2X [18]. The reason given was that DSRC had barely been deployed in more than 20 years. The follow-up rules adopted in November 2024 set the technical requirements for C-V2X [19], took effect on February 11, 2025, and set December 14, 2026 as the end date for existing DSRC licenses [20]. Korea chose LTE-V2X as the single communication method for C-ITS in December 2023 [21]. The European Union's 2020 spectrum decision does not designate a technology and names ITS-G5 (based on 802.11p) and LTE-V2X as two competing technologies [22]. Week 14 covers the course of events in each region in Section 3.7 and C-V2X technology in Section 1.
 
 ### 3.5 The IEEE 802.11p MAC and EDCA Parameters
 
-![Figure 49. Internal architecture of the transmit side of an 802.11p MAC with multichannel operation](../../images/Week13_13-3_p11.png)
-
-*Figure 49. Internal architecture of the transmit side of an 802.11p MAC with multichannel operation*
-
-Figure 49 is the conceptual internal architecture of the transmit side of the MAC. Data coming down from above is split by channel routing into the MAC for the CCH and the MAC for the SCH. Only WSM data may be sent on the CCH, while WSM and IP data may be sent on the SCH. The MAC for each channel has queues and EDCA functions for the four access categories (ACs), like EDCA in Section 2.10, and management frames enter as well. Within a channel, internal contention lets the higher-priority queue go first, and finally the channel selector picks the side that matches the channel interval in effect and enters it into medium contention.
+An 802.11p MAC with multi-channel operation splits the data coming down from above into a MAC for the CCH and a MAC for the SCH. Only WSMs can be sent on the CCH, while WSMs and IP data can be sent on the SCH, and the MAC of each channel sorts priorities with queues for four access categories (AC), like the EDCA of Section 2.10. The default EDCA parameters for OCB communication are shown in Table 17.
 
 | ACI | AC | CWmin | CWmax | AIFSN | TXOP limit (OFDM) |
 |:-----|:-----|:-----|:-----|:-----|:-----|
@@ -1105,11 +1036,11 @@ Figure 49 is the conceptual internal architecture of the transmit side of the MA
 | 2 | AC_VI | (aCWmin+1)/2 - 1 | aCWmin | 3 | 0 |
 | 3 | AC_VO | (aCWmin+1)/4 - 1 | (aCWmin+1)/2 - 1 | 2 | 0 |
 
-*Table 18. Default EDCA parameters of a station when dot11OCBActivated is true (802.11p)*
+*Table 17. Default EDCA parameters of a station when dot11OCBActivated is true (802.11p)*
 
-The **ACI (access category index)** is a 2-bit number that identifies an access category. Table 18 lists the defaults for OCB communication. In OCB, the TXOP limit of every access category is 0, so only one MPDU can be sent each time the channel is obtained. This is because vehicular messages are mostly short broadcast messages, and if one station held the channel for long, other vehicles' safety messages would be delayed.
+The **ACI (access category index)** is a 2-bit number that identifies an access category. Table 17 lists the defaults for OCB communication. In OCB, the TXOP limit of every access category is 0, so only one MPDU can be sent each time the channel is obtained. This is because vehicular messages are mostly short broadcast messages, and if one station held the channel for long, other vehicles' safety messages would be delayed.
 
-In the OFDM physical layer $aCWmin = 15$ and $aCWmax = 1023$, and in a 10 MHz channel $aSlotTime = 13$ µs and SIFS = 32 µs [10]. Substituting these values into Table 18 gives the following.
+In the OFDM physical layer $aCWmin = 15$ and $aCWmax = 1023$, and in a 10 MHz channel $aSlotTime = 13$ µs and SIFS = 32 µs [10]. Substituting these values into Table 17 gives the following.
 
 | AC | Contention window range | AIFSN | AIFS (10 MHz channel) |
 |:-----|:-----|:-----|:-----|
@@ -1118,153 +1049,63 @@ In the OFDM physical layer $aCWmin = 15$ and $aCWmax = 1023$, and in a 10 MHz ch
 | AC_VI | 7-15 | 3 | $3 \times 13 + 32 = 71$ µs |
 | AC_VO | 3-7 | 2 | $2 \times 13 + 32 = 58$ µs |
 
-*Table 19. Actual values of the default OCB EDCA parameters in a 10 MHz channel*
+*Table 18. Actual values of the default OCB EDCA parameters in a 10 MHz channel*
 
 The CWmin of AC_VI is $(15 + 1)/2 - 1 = 7$, and the CWmin of AC_VO is $(15 + 1)/4 - 1 = 3$ with a CWmax of $(15 + 1)/2 - 1 = 7$. AC_VO waits the shortest time (58 µs) and draws its backoff from the smallest range (0-3 slots at first, at most 0-7 slots after retries), so when competing at the same moment it almost always seizes the channel before AC_BK. Because the AIFSN values of OCB are spread further apart than those of ordinary 802.11, the high priority that carries safety messages stays ahead more reliably.
 
 ### 3.6 IEEE 1609.4 Multichannel Operation
 
-![Figure 50. The sync interval, guard intervals, and time slots 0 and 1](../../images/Week13_13-3_p14.png)
-
-*Figure 50. The sync interval, guard intervals, and time slots 0 and 1*
-
 If a device has only one radio transceiver, it can use only one channel at a time. IEEE 1609.4 divides time so that one transceiver can alternate between the control channel and the service channels [14].
 
 - **Sync interval:** Time is divided into equal sync intervals aligned with the start of each second of Coordinated Universal Time (UTC). The default is 100 ms, so there are 10 sync intervals per second.
 - **Time slots:** A sync interval is divided into the CCH interval (time slot 0) and the SCH interval (time slot 1), each 50 ms by default.
-- **Guard interval:** At the start of each channel interval there is a guard interval (4 ms by default). As in the lower part of Figure 50, the guard interval consists of SyncTolerance/2, which allows for time errors between devices, MaxChSwitchTime, the maximum time to switch channels, and another SyncTolerance/2. During the SyncTolerance/2 parts at either end the device only receives, and while switching channels it neither transmits nor receives.
+- **Guard interval:** Each channel interval begins with a guard interval (4 ms by default). The guard interval absorbs the clock error between devices (SyncTolerance) and the maximum time needed to switch channels (MaxChSwitchTime), and no transmission takes place during it.
 
 > **Key Point:** Because all devices gather on the CCH at the same moment, even a device exchanging data on a service channel can hear safety messages and WSAs on the CCH every 100 ms. For this to work, the clocks of all devices must agree precisely, so the time synchronization of Section 3.7 is needed.
 
-![Figure 51. Examples of continuous, alternating, and immediate channel access](../../images/Week13_13-3_p15.png)
-
-*Figure 51. Examples of continuous, alternating, and immediate channel access*
-
-The three channel access modes in Figure 51 are as follows.
-
-1. **Continuous access:** The device stays on the CCH or one SCH regardless of the time slot. This suits devices with two transceivers or devices that handle only safety messages.
-2. **Alternating access:** The device uses the CCH in time slot 0 and an SCH in time slot 1.
-3. **Immediate access:** Even in the middle of the CCH interval, the device moves to the SCH at once without waiting for time slot 1 and stays on the SCH through time slot 1. It is used when large data must be exchanged quickly.
-
-![Figure 52. The channel switching procedure for alternating access](../../images/Week13_13-3_p17.png)
-
-*Figure 52. The channel switching procedure for alternating access*
-
-In the alternating access of Figure 52, the WME of IEEE 1609.3 asks the MLME extension of 1609.4 for channel access in the CCH interval and the SCH interval, giving the channel, time slot, and EDCA parameters. During the guard interval at the start of each time slot, the MLME extension asks the 802.11 PLME to change the frequency to the CCH or the SCH, and this repeats every sync interval. In immediate access, the frequency is changed to the SCH at once without waiting for time slot 1.
+There are three channel access modes. **Continuous access** stays on the CCH or one SCH regardless of the time slot and suits devices with two transceivers or devices that handle only safety messages. **Alternating access** uses the CCH in time slot 0 and an SCH in time slot 1, and **immediate access** moves to the SCH right away without waiting for time slot 1 when a large amount of data must be exchanged quickly.
 
 ### 3.7 Time Synchronization
-
-![Figure 53. Time synchronization in 802.11 and 802.11p](../../images/Week13_13-3_p16.png)
-
-*Figure 53. Time synchronization in 802.11 and 802.11p*
 
 - **Time synchronization in 802.11:** All devices connected to an AP set their local timestamp to the timestamp the AP sends in its beacons. The reference is the AP's clock.
 - **Time synchronization in 802.11p:** Since there is no BSS or AP, the device that provides time (provider) sends a **time value** and a **time error** together with the timestamp. The time value is the offset from UTC obtained from satellites (GPS), and the time error is the standard deviation of the error of that offset. A device that receives them (user) sets its own clock to UTC.
 
-A device with a GPS receiver obtains UTC directly from GPS, but a device where there is no GPS signal, such as in a tunnel, sets its clock from the timing advertisements its neighbors send.
-
-![Figure 54. The transmission procedure of timing advertisement (TA) frames and the Time Advertisement element](../../images/Week13_13-3_p33.png)
-
-*Figure 54. The transmission procedure of timing advertisement (TA) frames and the Time Advertisement element*
-
-In the timing advertisement (TA) procedure of Figure 54, the WME of the time provider decides the repeat rate, the channel, and the content to advertise and makes a request to the MLME extension, and the MLME broadcasts a TA frame carrying a Time Advertisement element at every repeat interval. The element contains the time value, which is the offset from UTC, and the time error, which is the standard deviation of the error of that offset. The MLME of the time user passes the timestamp and the advertised content obtained from the TA frame up to the WME.
+A device with a GPS receiver obtains UTC directly from GPS, but a device in a place without GPS signals, such as inside a tunnel, sets its clock with **timing advertisement (TA)** frames that neighbors broadcast repeatedly. The Time Advertisement element of a TA frame carries the time value, the offset from UTC, and the time error, the standard deviation of that offset.
 
 ### 3.8 WAVE Networking Services: WSA and WSM
-
-![Figure 55. Providers broadcasting WSAs to announce services to users](../../images/Week13_13-3_p19.png)
-
-*Figure 55. Providers broadcasting WSAs to announce services to users*
 
 **WSA (WAVE service advertisement).**
 
 - It enables fast initial link setup without authentication and association.
-- The **provider** is the side that advertises a WAVE service, announcing the availability of services to users by broadcasting WSAs. Not only roadside units but also a vehicle warning of danger, as on the right of Figure 55, can be a provider.
+- The **provider** is the side that advertises a WAVE service, broadcasting WSAs to tell users that the service is available. Not only roadside units but also vehicles warning of a hazard can be providers.
 - The **user** is the side that receives a WSA and acts on it.
 - A WSA is a data structure carrying information that announces the availability of a service, and it is sent as an unsecured WSA or a signed (secured) WSA.
 
 When the provider sends a WSA, the user registers the service it is interested in (service registration), moves to the service channel the WSA announced, and exchanges data with WSMs or IP datagrams.
 
-![Figure 56. WSAs in the CCH interval and WSM exchange in the SCH interval](../../images/Week13_13-3_p20.png)
+**WSM (WAVE short message).** A short message sent with WSMP. It can be used for point-to-point communication, and the data rate, transmit power, and channel number can be set separately for each message. Since IP packets cannot set such physical layer values per message, WSMs suit short, important messages. For example, a roadside unit broadcasts WSAs in the CCH interval, and a vehicle moves to that service channel in the SCH interval and exchanges WSMs.
 
-*Figure 56. WSAs in the CCH interval and WSM exchange in the SCH interval*
-
-**WSM (WAVE short message).** A short message sent with WSMP. It can be used for point-to-point communication, and the data rate, transmit power, and channel number can be set individually for each message. IP packets cannot set such physical layer values per message, so WSMs suit short, important messages. In Figure 56, the RSE broadcasts a WSA in the CCH interval, and the OBE moves to that service channel in the SCH interval to exchange WSMs. Both devices have stacks consisting of WME, WSMP and IPv6, LLC, WAVE MAC, and WAVE PHY.
-
-![Figure 57. Periodic and event-driven broadcasting for safety applications](../../images/Week13_13-3_p21.png)
-
-*Figure 57. Periodic and event-driven broadcasting for safety applications*
-
-Safety applications broadcast WSMs in two ways. **Periodic broadcasting** has every vehicle send its position, speed, and heading at a fixed period so that nearby vehicles are aware of each other (the BSM of Week 11), and **event-driven broadcasting** sends immediately when a hazard such as hard braking or an accident occurs. While the vehicle in the middle of Figure 57 detects a hazard and sends an event message, the other vehicles keep sending periodic messages.
+Safety applications broadcast WSMs in two ways. In **periodic broadcasting**, every vehicle sends its own position, speed, and heading at a fixed period so that nearby vehicles become aware of each other (the BSM of Week 11), and in **event-driven broadcasting**, a message is sent immediately when a hazard such as hard braking or a crash occurs.
 
 ### 3.9 WSM and WSMP Formats
 
-![Figure 58. Comparison of the WSM formats of IEEE 1609.3-2010, IEEE 1609.3-2016, and ISO 16460](../../images/Week13_13-3_p24.png)
+The WSMP header of IEEE 1609.3-2010 was a single block of version, PSID, extension fields, WAVE element ID, and length. IEEE 1609.3-2016 split it into the **WSMP-N-Header** of the network layer and the **WSMP-T-Header** of the transport layer, and ISO 16460 of the same year aligned ISO's FNTP and IEEE's WSMP into one localized message (LM) format.
 
-*Figure 58. Comparison of the WSM formats of IEEE 1609.3-2010, IEEE 1609.3-2016, and ISO 16460*
+**WSMP-N-Header.** It consists of the Subtype (4 bits), the option indicator (1 bit), the WSMP version (3 bits), and the **TPID (transport protocol identifier, 1 octet)**. If the option indicator is 1, a WAVE information element extension field carrying the transmit power, channel number, data rate, and channel load is included. Subtype 0 is null-networking, delivering over a single wireless hop without routing, which is the default behavior of WAVE.
 
-Figure 58 shows how the WSM format changed. The WSMP header of IEEE 1609.3-2010 consists of the version (1 octet), PSID (up to 4 octets), extension fields (variable), WSMP WAVE element ID (1 octet), and length (2 octets), followed by the WSM data. IEEE 1609.3-2016 split the header into the network layer **WSMP-N-Header** and the transport layer **WSMP-T-Header**. ISO 16460 of the same year aligned ISO's FNTP and IEEE's WSMP into one localized message (LM) format so that the messages of both standards share the same structure.
-
-```text
-|<-------------------- WSMP-N-Header --------------------->|<----- WSMP-T-Header ------>|<- Body ->|
-+---------+-----------+---------+-------------------+------+---------+---------+--------+----------+
-| Subtype |   Option  |   WSMP  |  WAVE Information | TPID | Address | WAVE IE |  WSM   | WSM Data |
-|         | Indicator | Version | Element Extension |      |   Info  |   Ext.  | Length |          |
-+---------+-----------+---------+-------------------+------+---------+---------+--------+----------+
-   4 bits     1 bit      3 bits        variable      1 oct   variable  variable variable  variable
-```
-
-*Figure 59. The WSM format of IEEE 1609.3-2016*
-
-**WSMP-N-Header.** It consists of a 4-bit Subtype, a 1-bit WSMP-N-Header option indicator, a 3-bit WSMP version, and a 1-octet **TPID (transport protocol identifier)**. If the option indicator is 1, an optional WAVE Information Element Extension field is included, which can carry the transmit power used (Transmit Power Used), the channel number, the data rate, and the channel load (Channel Load).
-
-Subtype 0 is null-networking, which means delivery over a single wireless hop only, without routing, and it is the basic operation of WAVE. The other Subtype values are covered in Section 2.10 of Week 14.
-
-**WSMP-T-Header.** The content of the Address Info field of the T-Header and the presence of the optional WAVE Information Element Extension field are determined by the TPID value in the N-Header. The WSM Length field is mandatory and indicates the length of the WSM data to be passed up to higher layers. The WAVE information elements that may be included in the T-Header are not specified in IEEE 1609.3.
-
-TPID values come in pairs: the first value of each pair is the format without the information element extension and the second the format with it. So the T-Header of the most common TPID 0 carries only the PSID and WSM length, and TPID 1 carries the PSID, the information element extension, and the WSM length. PSIDs are covered in Section 3.12.
+**WSMP-T-Header.** Its content is determined by the TPID value of the N-Header. The T-Header of the most common TPID 0 carries only the PSID and the WSM length. The PSID is covered in Section 3.12.
 
 ### 3.10 Encapsulation of WSAs and WSMs
 
-![Figure 60. WSA encapsulation and building in IEEE 1609.3-2010](../../images/Week13_13-3_p29.png)
+How a WSA is sent differs by edition. In the 2010 edition, the security services wrap the WSA made by the WME with 1609.2, and the MLME extension and the MLME attach the organization identifier (OUI), content descriptor, and category to send it to the MAC as a **vendor specific action frame**, that is, a management frame. In the 2016 edition, the WSA is sent as a WSM rather than a management frame. Once the security services wrap the WSA as 1609.2 data (Ieee1609Dot2Data), WSMP attaches a WSMP header whose T-Header PSID is 0x87, meaning WSA, and the LLC sublayer attaches the Type field 0x88DC and passes it down as the MAC data field (MSDU).
 
-*Figure 60. WSA encapsulation and building in IEEE 1609.3-2010*
-
-Figure 60 shows how a WSA was built and passed down to the MAC in the 2010 edition.
-
-1. The WME, on receiving a service request from the higher layer, builds the WSA from the WSA header, the Service Info Segment, the Channel Info Segment, and the WAVE Routing Advertisement.
-2. The security services wrap it as an unsecured WSA (protocol version, Type = unsecured, WSA) or as a 1609.2 signed message (protocol version, Type = signed_wsa, security header, WSA, security trailer) to make a 1609Dot2Message.
-3. The MLME extension attaches an organizationally unique identifier (OUI) and a Content Descriptor to make the Vendor Specific Content, and the MLME attaches a Category and the OUI and sends it to the MAC as a **vendor specific action frame**, that is, a management frame.
-
-![Figure 61. WSA encapsulation and building in IEEE 1609.3-2016](../../images/Week13_13-3_p30.png)
-
-*Figure 61. WSA encapsulation and building in IEEE 1609.3-2016*
-
-In the 2016 edition in Figure 61, the WSA is sent as a WSM rather than a management frame. The security services wrap the WSA built by the WME in an unsecured format (protocol version, unsecured selection, WSA) or as 1609.2 signed data (protocol version, signedData selection, other 1609.2 fields, WSA, other 1609.2 fields) to make an Ieee1609Dot2Data. WSMP attaches a WSMP header whose T-Header PSID is 0x87, meaning WSA, and the LLC sublayer attaches the Type field 0x88DC and passes the result to the MAC as the MAC data field (MSDU).
-
-![Figure 62. Building a WSM in IEEE 1609.3-2016 and the primitives between layers](../../images/Week13_13-3_p31.png)
-
-*Figure 62. Building a WSM in IEEE 1609.3-2016 and the primitives between layers*
-
-Ordinary WSMs go down the same way (Figure 62). When the higher layer hands over data with WSM-WaveShortMessage.req, WSMP builds the WSM by attaching the N-Header (Subtype 0, option indicator, version, optional information element extension, TPID 0) and the T-Header (PSID, WSM length) and passes it to LLC with DL-UNITDATAX.req. LLC attaches Type = 0x88DC and passes it to the MAC with MA-UNITDATAX.req.
+An ordinary WSM goes down in the same way. When the upper layer hands over data with WSM-WaveShortMessage.req, WSMP attaches the N-Header (Subtype 0, TPID 0) and the T-Header (PSID, WSM length) and passes it to the LLC with DL-UNITDATAX.req, and the LLC attaches Type = 0x88DC and passes it to the MAC with MA-UNITDATAX.req.
 
 > **Definition:** The **EtherType** is a 2-octet value that tells which network layer protocol the data carried in a frame belongs to. The LLC of WAVE attaches 0x88DC to WSMP data and 0x86DD to IPv6 data, so the receiving LLC uses this value to pass the data up to WSMP or IPv6 [13].
 
 ### 3.11 WAVE Communication Procedures
 
-![Figure 63. The procedure of WSA broadcasting and service use](../../images/Week13_13-3_p32.png)
-
-*Figure 63. The procedure of WSA broadcasting and service use*
-
-Figure 63 is the procedure by which a service provider and a user connect a service through a WSA.
-
-- **Provider side:** When a higher layer requests a service (WME-ProviderService.req), the WME records the service information in the management information base (WME-MIB), starts channel access, and hands the WSA to WSMP. The WSM carrying the WSA is broadcast through WSMP, LLC, and MAC/PHY.
-- **User side:** A higher layer registers the services it is interested in beforehand (WME-UserService.req). When the WSM carrying the WSA comes up to the WME, the WME checks whether it matches a registered service, records the available service information, accesses that service channel, and notifies the higher layer. The service is then provided.
-
-![Figure 64. WSA generation at the service provider and the structure of the Service Info Segment](../../images/Week13_13-3_p36.png)
-
-*Figure 64. WSA generation at the service provider and the structure of the Service Info Segment*
-
-In Figure 64, the WME of the provider records the service information and the service status in the WME-MIB, decides which channel access to assign, and builds the WSA. The Service Info Segment of the WSA carries, for each service, the PSID and the position of the channel information of the channel that provides it (Channel Index). The service information repeats once per service, so a single WSA can advertise several services at once.
+When the upper layer of the service provider requests a service (WME-ProviderService.req), the WME records the service information in the management information base (WME-MIB), starts channel access, and then builds and broadcasts the WSA. The service info segment of a WSA carries, for each service, the PSID and the position of the channel information that provides the service (Channel Index), and since it repeats as many times as there are services, one WSA can advertise several services at once. On the user side, the upper layer registers the services it is interested in beforehand (WME-UserService.req), and when a WSA comes up, the WME checks whether it matches a registered service, accesses that service channel, and notifies the upper layer.
 
 ### 3.12 PSID
 
@@ -1280,7 +1121,7 @@ IEEE 1609.12 is the standard for the allocation of WAVE identifiers (active sinc
 | 1 1 1 0 | 4 octets | E0-00-00-00 to EF-FF-FF-FF | $2^{28} = 268{,}435{,}456$ |
 | 1 1 1 1 | 5 octets or more | Reserved | |
 
-*Table 20. The p-encoding format of PSIDs*
+*Table 19. The p-encoding format of PSIDs*
 
 An x is a bit that may be either 0 or 1. The number of values is computed from the bits left after the length indication. For example, the 2-octet format uses the first 2 of its 16 bits (10) for the length indication, leaving 14 bits that represent $2^{14}$ values.
 
@@ -1300,7 +1141,7 @@ The octets are transmitted starting from the first octet. Short PSIDs are assign
 | 0x87 | 0x80-07 | WAVE service advertisement (WSA) | IEEE 1609.3 |
 | 0x10-20-40-7E | 0xEF-FF-FF-FE | IPv6 routing | IEEE 1609.3 |
 
-*Table 21. Major PSID allocations in IEEE 1609.12*
+*Table 20. Major PSID allocations in IEEE 1609.12*
 
 For PSIDs of 2 octets or more, the PSID value and the p-encoded value differ. Since the first value of the 2-octet format, 0x80-00, corresponds to PSID 0x80, the PSID value is the p-encoded value minus 0x8000 plus 0x80. For example, the WSA PSID 0x87 is p-encoded as 0x80-07, which is the value WSMP puts in the T-Header in Section 3.10.
 
@@ -1308,50 +1149,9 @@ For PSIDs of 2 octets or more, the PSID value and the p-encoded value differ. Si
 
 So that electronic toll collection such as DSRC's Hi-Pass can also be done over WAVE, IEEE 1609.11 defines the **WAVE EPS (electronic payment service)** [15].
 
-![Figure 65. The WAVE EPS architecture of the RSU and OBU](../../images/Week13_13-3_p39.png)
+The RSU side that collects the fee is the **payee**, and the OBU side that pays it is the **payer**. The application on each side is divided into the application core and the **WIAL (WAVE interface application layer)**; between the application core and the WIAL it follows ISO 14906, the application interface standard for DSRC fee collection [23], and between the WIALs of the payee and the payer it follows ISO 15628, the DSRC application layer standard [8]. In other words, WAVE EPS keeps the fee collection application of the DSRC era as it is and replaces only the communication below it with WAVE.
 
-*Figure 65. The WAVE EPS architecture of the RSU and OBU*
-
-In Figure 65, the RSU side, which receives the toll, is the **payee**, and the OBU side, which pays it, is the **payer**. Both consist of an application, a payment service, and a WAVE stack, and the application is divided into an application core and the **WIAL (WAVE interface application layer)**. The interface between the application core and the WIAL follows ISO 14906, the application interface standard for DSRC toll collection [23], and the interface between the WIALs of the payee and payer follows ISO 15628, the DSRC application layer standard [8]. In other words, WAVE EPS keeps the toll collection application of the DSRC era as it is and replaces only the communication beneath it with WAVE.
-
-![Figure 66. The initialization procedure in which the RSU sends the BST in a WSA](../../images/Week13_13-3_p40.png)
-
-*Figure 66. The initialization procedure in which the RSU sends the BST in a WSA*
-
-![Figure 67. The initialization procedure in which the OBU replies with the VST in a WSM](../../images/Week13_13-3_p41.png)
-
-*Figure 67. The initialization procedure in which the OBU replies with the VST in a WSM*
-
-**Initialization: exchange of BST and VST.** Like Hi-Pass in Section 2.6, WAVE EPS starts communication by exchanging a BST and a VST.
-
-In Figure 66, when the payee application of the RSU registers itself with an application identifier (AID), the I-KE of the WIAL creates the **BST (beacon service table)**, and the T-KE registers it by placing it in the ProviderServiceContext of the WSA. The WAVE stack repeatedly broadcasts the WSA carrying the BST. In Figure 67, when the T-KE of the OBU that received the WSA passes the BST to the I-KE, the I-KE notifies the payer application and creates the **VST (vehicle service table)**, and the T-KE sends the VST to the RSU in a WSM. The BST contains the list of applications the RSU supports, and the VST contains the list of applications the OBU supports and the OBE configuration.
-
-```mermaid
-sequenceDiagram
-    participant RP as RSE payment service
-    participant RA as RSE ETC application
-    participant OA as OBE ETC application
-    participant OP as OBE payment service
-    Note over RA,OA: Initialization phase
-    RA->>OA: WSA(BST)
-    OA->>RA: WSM(VST)
-    Note over RA,OA: Toll collection phase
-    RA->>OA: WSM(billing information request)
-    OA->>OP: PAYERPS-GetPaymentData.req
-    OP->>OA: PAYERPS-GetPaymentData.cfm
-    OA->>RA: WSM(billing information response)
-    RA->>RP: PAYEE-MakePayment.req
-    RP->>RA: PAYEE-MakePayment.cfm
-    RA->>OA: WSM(billing information update request)
-    OA->>OP: PAYERPS-SaveReceipts.req
-    OP->>OA: PAYERPS-SaveReceipts.cfm
-    Note over RA,OA: Follow-up phase
-    RA->>OA: WSM(Event-Report-Release)
-```
-
-*Figure 68. The payment procedure of WAVE EPS*
-
-The payment procedure of Figure 68 has three phases, initialization, toll collection, and follow-up, and its flow is the same as Hi-Pass in Section 2.6 (BST/VST exchange, reading card information, debiting, storing the receipt, release). Only the means of carrying the messages has changed, from DSRC slots to WAVE WSAs and WSMs.
+The payment procedure has three phases: initialization, fee collection, and follow-up. In initialization, BST and VST are exchanged as in the Hi-pass of Section 2.6: the **BST (beacon service table)**, which lists the applications the RSU supports, is carried in a WSA, and the **VST (vehicle service table)**, which lists the applications the OBU supports and the OBE configuration, is carried in a WSM. The subsequent flow of requesting and returning charging information, deduction, saving the receipt, and releasing the connection is also the same as in Hi-pass; only the means of carrying the messages changed from DSRC slots to WAVE WSAs and WSMs.
 
 ---
 
@@ -1363,34 +1163,11 @@ Before autonomous vehicles and V2X communication devices go onto real roads, the
 
 ### 4.1 Overview of UTAC
 
-![Figure 69. The founding background and key figures of UTAC](../../images/Week13_Appendix_p02.png)
-
-*Figure 69. The founding background and key figures of UTAC*
-
-UTAC is an automotive testing and certification organization founded in 1945 on the proving ground at Linas-Montlhéry near Paris, France. According to the original material, it had proving grounds at Linas-Montlhéry south of Paris and Mortefontaine to the north, and its work covered type approval of complete vehicles (a system in which an accredited body tests and approves, before sale, that regulatory requirements are met), testing of components and complete vehicles, certification, official vehicle technical inspection in France, standardization, and taking part in regulatory development. Its test facilities were divided into the powertrain, safety, comfort and quality, reliability and durability, and connected mobility areas, with corrosion, sealing, climatic, and dust laboratories and special surfaces such as fords and a cobbled track. Abroad it had proving grounds at Millbrook in the United Kingdom (a 5G testbed for connected and automated vehicles), in Finland for tests on snow and ice, and at Oued Zem in Morocco for tests in a hot climate. In 2019 it established the autonomous vehicle research center TEQMO at Linas-Montlhéry.
+UTAC is an automotive testing and certification body founded in 1945 on the basis of the Linas-Montlhéry proving ground near Paris, France. It handles type approval of vehicles (a system in which an accredited body tests and approves that a vehicle meets regulatory requirements before sale), testing and certification of parts and vehicles, France's official vehicle technical inspection, and participation in standardization and regulation development. In February 2021 UTAC completed its acquisition of the British proving ground Millbrook (announced in December 2020) [24], widening the countries where it offers testing and certification services.
 
 ### 4.2 Proving Grounds and TEQMO
 
-![Figure 70. Zones and partners of the TEQMO proving ground](../../images/Week13_Appendix_p10.png)
-
-*Figure 70. Zones and partners of the TEQMO proving ground*
-
-**TEQMO** is the Technology Center for Automated and Connected Vehicles operated by UTAC CERAM. It has 4G, 5G, ITS-G5, and Wi-Fi communication infrastructure on 12 km of tracks and can carry out official tests. Since ITS-G5 is a European standard based on IEEE 802.11p, like WAVE in Section 3 (Week 1), both WAVE-family communication and the C-V2X of Week 14 can be tested at TEQMO.
-
-| Zone | Description |
-|:-----|:-----|
-| 1. Highway circuit | 2.2 km long, 3 lanes, multilingual signage, tunnel and toll booth |
-| 2. Road circuit | 6.5 km long, road signage, hilly course, road edges |
-| 3. City area | Mock buildings and crosswalks, traffic lights and signage, roundabouts and a level crossing, automated parking area |
-| 4. Parking zones | Angled, parallel, and perpendicular parking, lot striping and barriers, blocks, flank guard zone, moving obstacles |
-| 5. ADAS dynamic area | 38,800 m² dynamic platform, LED and sodium lighting, Euro NCAP 2020 crossing scenarios, Euro NCAP test targets |
-| 6. Braking area | Euro NCAP autonomous emergency braking (AEB) area, 2 circular plates, friction coefficient 0.2-0.9, watering system |
-
-*Table 22. Zones of the TEQMO proving ground*
-
-The partners are the road construction company COLAS, the telecom operators Orange and Bouygues, the telecom equipment maker Ericsson, and the map company HERE.
-
-UTAC completed its acquisition of Millbrook in the United Kingdom in February 2021 (announced in December 2020) [24], widening its base for providing testing and certification services in more countries.
+**TEQMO** is the Technology Center for Automated and Connected Vehicles that UTAC set up at Linas-Montlhéry in 2019 and that UTAC CERAM operates. Its 12 km of tracks, made up of a highway circuit (with a tunnel and toll gate), a road circuit, an urban area (traffic lights, roundabout, railroad crossing), a parking area, an ADAS dynamic area, and a braking area, are equipped with 4G, 5G, ITS-G5, and Wi-Fi communication infrastructure for accredited testing, and it works with telecom operators, telecom equipment makers, and map companies. Since ITS-G5 is a European standard based on IEEE 802.11p like the WAVE of Section 3 (Week 1), both WAVE-family communication and the C-V2X of Week 14 can be tested at TEQMO.
 
 ---
 
@@ -1409,7 +1186,7 @@ UTAC completed its acquisition of Millbrook in the United Kingdom in February 20
 | Inside a tunnel, the GPS signal is lost and the OBU's clock begins to drift. | It realigns to UTC with the time value and time error in TA frames sent by neighboring devices (Section 3.7). |
 | A vehicle traveling at 100 km/h passes through the coverage of a roadside unit in little more than a second. | It starts the service immediately with OCB communication and WSAs, without authentication and association (Sections 3.3 and 3.8). |
 
-*Table 23. Concepts to apply by situation*
+*Table 21. Concepts to apply by situation*
 
 **True/False Check:**
 
@@ -1525,12 +1302,12 @@ UTAC completed its acquisition of Millbrook in the United Kingdom in February 20
 
    </details>
 
-8. **DSRC slots:** Confirm from the field sizes that the RF-DSRC MDS slot is 100 octets, and explain what happens when two OBUs choose the same ACTC in an ACTS slot.
+8. **DSRC slots:** Find the range of the number of slots one RF-DSRC MAC frame can have, and explain what happens when two OBUs pick the same ACTC in an ACTS slot.
 
    <details>
    <summary>Answer</summary>
 
-   The MDC is 73 octets (PR 2, CSW 2, MAC 2, MSDU 65, CRC 2), the ACKC is 7 octets (PR 2, CSW 2, AI 1, CRC 2), and the gaps t3 and t4 are 11 and 9 octets, so $73 + 11 + 7 + 9 = 100$ octets. In an ACTS, an OBU without a link requests a connection by choosing one of the six ACTCs at random; if two OBUs choose the same ACTC, the two requests collide and the roadside unit receives neither. The two OBUs try again in the next frame by choosing a random ACTC again and write the number of retries in the LRC.
+   There is one FCMS and the MDS and ACTS slots together number at least 1 and at most 8, so a frame consists of $1 + 1 = 2$ to $1 + 8 = 9$ slots. One slot is 100 octets, about 0.78 ms. In an ACTS, an OBU that has no link yet picks one of the six ACTCs at random to request a connection, and if two OBUs pick the same ACTC, the two requests collide and the roadside unit receives neither. The two OBUs each pick a random ACTC again in the next frame and record the number of retries in the LRC.
 
    </details>
 

@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-26
+> **Last Updated:** 2026-12-20
 
 > **Learning Objectives:**
 > 1. Define the SAE levels of driving automation with the concepts of DDT, OEDR, ODD, and fallback, and distinguish Levels 2, 3, and 4 by the degree of driver involvement
@@ -48,13 +48,8 @@
   - [3.8 IVN Application Case: Volvo S80](#38-ivn-application-case-volvo-s80)
   - [3.9 IVN Classification by Real-Time Capability and Data Rate](#39-ivn-classification-by-real-time-capability-and-data-rate)
 - [4. Appendix: Korea Automotive Technology Institute (KATECH)](#4-appendix-korea-automotive-technology-institute-katech)
-  - [4.1 Purpose and History](#41-purpose-and-history)
-  - [4.2 Headquarters and Regional Organizations](#42-headquarters-and-regional-organizations)
-  - [4.3 Main Roles and Organization](#43-main-roles-and-organization)
-  - [4.4 Research Status and Research Fields](#44-research-status-and-research-fields)
-  - [4.5 Equipment](#45-equipment)
-  - [4.6 Autonomous Driving Technology Research Institute](#46-autonomous-driving-technology-research-institute)
-  - [4.7 Major Autonomous Driving Projects](#47-major-autonomous-driving-projects)
+  - [4.1 Role of the Institute](#41-role-of-the-institute)
+  - [4.2 Government Autonomous Driving Projects](#42-government-autonomous-driving-projects)
 - [Concept Applications](#concept-applications)
 - [Summary](#summary)
 - [Self-Check Questions](#self-check-questions)
@@ -150,34 +145,11 @@ Reading Table 2 column by column makes the differences between levels clear. Goi
 
 ### 1.4 Sensor Configuration Outlook by Level
 
-As the level rises, the system takes on more work, so the number and variety of required sensors also grow. Frost & Sullivan's 2018 outlook is shown in Table 3 [5].
-
-| Sensor | Level 1 (2012) | Level 2 (2016) | Level 3 (2018) | Level 4 (2020) | Level 5 (2025) |
-|:-----|:-----|:-----|:-----|:-----|:-----|
-| Ultrasonic sensors | 4 | 8 | 8 | 8 | 8-10 |
-| Long-range radar (LRR) | 1 | 1 | 2 | 2 | 2 |
-| Short-range radar (SRR) | 2 | 2-4 | 4 | 4 | 4 |
-| Camera or short-range LiDAR | 1 | 2-4 (camera) | | | |
-| Long-range camera | | | 2 | 2/3 (stereo or trifocal) | 2/3 |
-| Surround camera | | | 4 | 4 | 4 |
-| Stereo camera | | | 1 | 1 | 2 |
-| μbolo (thermal, infrared sensor) | | | 1 | 1 | 1/2 |
-| LiDAR | | | 1 | 2/4 | 4 |
-| Dead reckoning unit | | | 1 | 1 | 1 |
-| Total | About 6.8 | About 17 | About 24-26 | About 25-28 | About 28-32 |
-| Main function | Lateral or longitudinal assistance | Observation of the environment | Awareness for takeover | No driver interaction | No driver |
-
-*Table 3. Outlook of the average number of sensors by level of automation*
-
-A value written with a slash, such as "2/3" in the table, means two or three.
-
-> **Definition:** **μbolo** is short for microbolometer, a device that detects the infrared (heat) radiation objects emit to form an image; here it refers to the thermal cameras and infrared sensors used for night vision.
+The higher the level, the more work the system takes on, so the number and variety of sensors it needs also grow. A 2018 forecast by Frost & Sullivan expected the average number of sensors per vehicle to grow more than fourfold, from about 7 at Level 1 (ultrasonic sensors, radar, and a camera) to about 30 at Level 5, with lidar, surround cameras, thermal sensors, and a dead reckoning unit added from Level 3 [5]. This is because from Level 3 the system takes over OEDR and must monitor its entire surroundings by itself. As the number of sensors grows, the bandwidth demand on the in-vehicle network that collects the sensor data grows with it.
 
 > **Definition:** **Radar** is a sensor that emits radio waves to measure the distance and relative speed of objects.
 
 > **Definition:** **Dead reckoning** is a method of estimating the current position by accumulating the distance and direction traveled from wheel speeds and inertial sensors.
-
-Level 1 uses about 7 sensors, but Level 5 uses about 30, more than four times as many. In particular, LiDAR, surround cameras, and dead reckoning are added from Level 3, because from Level 3 the system takes on OEDR and must monitor all of its surroundings by itself. As sensors increase, the bandwidth demanded of the in-vehicle network that gathers sensor data also grows.
 
 ### 1.5 Platform Classification of Autonomous Vehicles
 
@@ -192,7 +164,7 @@ Frost & Sullivan divided autonomous vehicles into six platforms and summarized t
 | E/E | Individual ECUs per application, multiple protocols (CAN, LIN, FlexRay, Ethernet) | Consolidation of ECUs (ADAS ECU, infotainment ECU) and protocols (CAN FD, Ethernet) | E/E architecture combining centralization and decentralization (domain controllers, smart sensors) |
 | Chassis | Modifying existing platforms to add redundancy | Dedicated mounting points for mechanical and electrical redundancy for Levels 3 and 4 | A flexible, scalable platform supporting all Levels 1-5 |
 
-*Table 4. Evolution roadmap of autonomous vehicle platforms*
+*Table 3. Evolution roadmap of autonomous vehicle platforms*
 
 > **Definition:** The **E/E (electrical/electronic) architecture** is the overall structure that determines how a vehicle's ECUs, sensors, actuators, wiring, communication networks, and power supply are placed and connected.
 
@@ -200,7 +172,7 @@ Frost & Sullivan divided autonomous vehicles into six platforms and summarized t
 
 > **Definition:** **Redundancy** is a design that provides two or more parts or paths with the same role so that the function continues even if one fails.
 
-The E/E row of Table 4 relates directly to vehicle communication. A structure that used separate ECUs and protocols for each function changes, through the consolidation of ECUs and protocols (CAN FD, Ethernet), into a structure centered on domain controllers. This change is revisited in Section 1.9.
+The E/E row of Table 3 relates directly to vehicle communication. A structure that used separate ECUs and protocols for each function changes, through the consolidation of ECUs and protocols (CAN FD, Ethernet), into a structure centered on domain controllers. This change is revisited in Section 1.9.
 
 > **Definition:** **CAN FD (CAN with Flexible Data-Rate)** is the extension of CAN that raises the bit rate of the data phase and allows up to 64 bytes of data in one frame (Week 9).
 
@@ -218,11 +190,11 @@ The business areas of the autonomous vehicle ecosystem can be divided into four 
 | (3) Cloud | HD maps | High-definition maps |
 | (4) Fleet management services | Fleet management | Car sharing, ride hailing, operations management |
 
-*Table 5. The four business sectors of the autonomous vehicle ecosystem*
+*Table 4. The four business sectors of the autonomous vehicle ecosystem*
 
 > **Definition:** **Middleware** is software that sits between the operating system and applications and provides common functions such as communication and data management.
 
-Automakers partner with different companies in each sector. For example, BMW was linked with hardware from HELLA, Innoviz, Continental, and Aptiv, AI and cloud from IBM Watson, HD maps from HERE, and mobility services such as Car2Go and ParkNow, and Google was linked with Velodyne's LiDAR, the software and HD maps of its subsidiary Waymo, and Uber's ride-hailing service. Ford was linked with hardware from Velodyne, Princeton Lightwave, Aptiv, and Continental, V2X from Autotalks, AI from Argo, HD maps from Civil Maps and DeepMap, and mobility services from Chariot and TransLoc. GM was linked with hardware from Veoneer, LG, and Strobe, software and HD maps from Cruise, outside-vehicle communication from OnStar, cloud from IBM Watson, and ride hailing and sharing from Lyft and Maven, and Volvo was linked with hardware from HELLA, Autoliv, Aptiv, and Veoneer, software from Zenuity, cloud from Cisco, HD maps from TomTom, and ride hailing from Uber and its automated driving pilot program DriveMe. Software, cloud, and fleet management services (sectors 2-4) lie outside the traditional domain of automakers and parts suppliers, and it is in these areas that new companies enter the ecosystem.
+Automakers partner with different companies in each sector. Around 2018, for example, BMW was linked with hardware from suppliers such as HELLA, Continental, and Aptiv, with IBM Watson's AI and cloud, and with HERE's HD maps. Software, cloud, and fleet services (Sectors 2-4) lie outside the traditional domain of automakers and suppliers, and it is in these areas that new companies enter the ecosystem.
 
 ### 1.7 Big Tech Entering the Automotive Industry
 
@@ -231,54 +203,13 @@ U.S. big tech companies have begun moving to restructure the automotive ecosyste
 - **Intel, NVIDIA, Qualcomm, Microsoft, Amazon:** With enormous capital and software talent, they take control of high value-added semiconductors, AI, cloud, and services.
 - **Incumbent automakers and parts suppliers:** Big tech pushes to restructure the ecosystem so that these companies remain in low value-added hardware.
 
-| Company | Vehicles | Radar | Cameras | LiDAR | Chips | AV Machine Learning | AV Mapping |
-|:-----|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|
-| GM | O | | | O | | O | |
-| Ford | O | | | | | O | |
-| Tesla | O | | | | O | O | |
-| Luminar | | | | O | | | |
-| Intel | | | O | | O | | |
-| Nvidia | | | | | O | | |
-| Waymo | | | | O | | O | O |
-| Uber ATG | | | | | | O | |
-| Carmera | | | | | | | O |
-
-*Table 6. Areas in which U.S. companies participate in autonomous vehicle development (illustrative, not exhaustive)*
-
-In Table 6, some companies such as Tesla and Waymo span several areas, while Intel and Nvidia concentrate on core components such as chips and cameras.
-
-**The case of Intel.** Intel approached the automotive market in the following steps.
-
-1. In March 2017 it acquired Mobileye, a camera company for autonomous driving, for USD 15.3 billion (about 17 trillion won at the time). Through Mobileye it pursues camera sensors and high-performance automotive processors (AP), and Mobileye's revenue in 2020 was USD 967 million [7]. The staff of the mega chip design center being built to develop semiconductors for autonomous vehicles numbers about 6,000.
-2. It announced an investment of 110 trillion won to build two new semiconductor fabs in Europe that would mainly produce automotive chips. In September 2021, Intel CEO Pat Gelsinger forecast that semiconductors would grow from 4% of the bill of materials of a premium vehicle in 2019 to 12% in 2025 and 20% in 2030 [8]. Intel promotes an automated driving platform that spans the data center, 5G, HMI, and in-vehicle computing.
-3. In February 2022 it formed a group dedicated to automotive within Intel Foundry Services (IFS). The group is responsible for the Open Central Compute Architecture, a computing platform on which automakers can build next-generation solutions; the Automotive-Grade Foundry Platform, manufacturing technology that satisfies automotive applications and customer requirements; and Transition to Advanced Technologies, providing design services and IP to help automakers move to advanced process and packaging technologies.
+**The case of Intel.** In March 2017 Intel acquired Mobileye, a camera company for autonomous driving, for USD 15.3 billion and thereby entered the business of camera sensors and high-performance automotive processors (AP) [7]. In September 2021 Intel CEO Pat Gelsinger forecast that the share of semiconductors in the bill of materials of a premium vehicle would grow from 4% in 2019 to 12% in 2025 and 20% in 2030 [8]. The larger the share of semiconductors and software in the value of a vehicle, the stronger the incentive for big tech to enter the automotive industry.
 
 > **Definition:** An **AP (application processor)** is a high-performance processor that runs an operating system and complex applications.
 
-> **Definition:** A **foundry** is the business of manufacturing semiconductors designed by other companies on contract, or a company in that business.
-
-> **Definition:** The **HMI (human-machine interface)** is the display and controls through which the driver and the system exchange information.
-
 ### 1.8 Comparing the Scale of Big Tech and Automakers
 
-Big tech has huge market capitalization and enormous capacity to raise capital, and its profit margin relative to revenue is far higher than that of automakers. Comparing 2021 revenue and profit and market capitalization as of April 2022 gives Table 7 [9].
-
-| Company | Type | Market Cap | Revenue | Operating Income | Margin in Source | Operating Income / Revenue (computed) |
-|:-----|:-----|-----:|-----:|-----:|-----:|-----:|
-| GM | Automaker | 58 | 127 | 9.3 | 7.9% | 7.3% |
-| Toyota | Automaker | 274 | 245 | 22.8 | 10.0% | 9.3% |
-| Volkswagen | Automaker | 99 | 250 | 20.7 | 5.9% | 8.3% |
-| Hyundai Motor | Automaker | 42 | 96 | 5.4 | 5.6% | 5.6% |
-| NXP | Automotive semiconductors | 44.6 | 11 | 2.6 | 16.9% | 23.6% |
-| Tesla | Electric vehicles | 1,002 | 54 | 6.5 | 10.3% | 12.0% |
-| Intel | Big tech | 184 | 79 | 19.5 | 25.1% | 24.7% |
-| NVIDIA | Big tech | 533 | 17 | 4.5 | 36.2% | 26.5% |
-| Qualcomm | Big tech | 154 | 34 | 9.8 | 26.8% | 28.8% |
-| Microsoft | Big tech | 2,100 | 168 | 70 | 36.4% | 41.7% |
-
-*Table 7. Market capitalization, revenue, and operating income of big tech and automakers (USD billion)*
-
-> **Note:** For many companies, the "margin in source" in Table 7 does not equal operating income divided by revenue. For Microsoft, for example, $70 / 168 \approx 0.417$, but the source gives 36.4%. The source does not state how its margin is computed, and the last column is operating income divided by revenue. Either way, the conclusion that big tech's margins are higher than automakers' is the same.
+Big tech companies have enormous market capitalizations and vast capacity to raise capital, and their profit margins on revenue are far higher than those of automakers. Computed from 2021 revenue and operating income, the operating margins of GM, Toyota, Volkswagen, and Hyundai Motor were about 6-9%, whereas those of Intel, NVIDIA, Qualcomm, and Microsoft were about 25-42% [9].
 
 By contrast, Korean parts suppliers have low profitability. The revenue of 110 Korean automotive parts suppliers was 70.6296 trillion won in 2020, and their average operating margin fell from 3.8% in 2019 to 2.8% in 2020. Large companies fell from 4.08% to 2.99%, and small and medium-sized companies from 2.02% to 1.34% [10]. The automotive industry is a pyramid with automakers at the top and tier-1 and tier-2 suppliers below, and margins are lower further down.
 
@@ -355,9 +286,11 @@ The project develops automated driving components and systems for large buses an
 | Sub-project 3: operation and demonstration technology for real-road verification | Parts data server, traffic signal linkage, operating system, vehicle purchase, safety manual, public relations, operator training, data acquisition, vehicle operation, operation plan |
 | Overall coordination | Requirements definition, communication specifications and interfaces, scheduling and agenda coordination, demonstration support, management of parts, system, and demonstration deliverables, strengthening the human network, overall architecture, use cases and operation scenarios of automated large buses |
 
-*Table 8. Structure of the automated large-bus project*
+*Table 5. Structure of the automated large-bus project*
 
 > **Definition:** **SSVM (smart surround view monitoring)** is a system that combines images from several cameras around the vehicle into a top-down view.
+
+> **Definition:** The **HMI (human-machine interface)** is the display and controls through which the driver and the system exchange information.
 
 Whereas the SSVM and the HMI are devices that the driver sees, the following two devices record and process driving data inside the vehicle.
 
@@ -390,7 +323,7 @@ Starting from testing each part on its own, the verification checks the function
 | Vehicle platforms | Mass-produced vehicles of automakers, on-demand automated vehicles | Automated small trucks, minibuses, large trucks, large buses |
 | Services | Automated taxis, car sharing, mobility for the disabled and elderly | Automated delivery, mobile restaurants, shuttle buses, on-demand shops, truck platooning, route buses, multimodal public transport |
 
-*Table 9. Automated driving parts and applications for passenger cars and heavy vehicles*
+*Table 6. Automated driving parts and applications for passenger cars and heavy vehicles*
 
 > **Definition:** **Platooning** is a driving mode in which several trucks travel in a line at short gaps, coordinating acceleration and braking through V2V communication.
 
@@ -416,7 +349,7 @@ Starting from testing each part on its own, the verification checks the function
 | Corner LIDAR | 4 | 150 m, field of view 145° |
 | Wide HFOV LIDAR | 4 | Horizontal field of view 145°, vertical field of view 20° |
 
-*Table 10. Sensor configuration of the large bus*
+*Table 7. Sensor configuration of the large bus*
 
 In Figure 8 the bus is the small rectangle in the middle, and the colored sectors and circles are the detection areas of the sensors. The long-range radar sees farthest ahead (250 m), the corner LiDARs see widely from the four corners of the body, and the AVM (around view monitoring) cameras cover the blind spots right around the body. Because sensors based on different principles cover the same areas, other sensors compensate when one sensor fails or its performance drops in bad weather. The sensor layout (Figure 8) draws the wide field-of-view LiDARs as four horizontal-FOV (HFOV) units, while the network topology (Figure 9) draws them as three vertical-FOV (VFOV) units (front, left, right).
 
@@ -470,7 +403,7 @@ Figure 9 distinguishes the types of network by line color. Blue is CAN, green is
 | Video and USB | Six SSVM cameras (front left and right, rear left and right, front, rear) are connected to the SSVM with six-channel video, and the SSVM is connected to the ADR with six-channel AHD video (SSVM data). Displays 1 (HVI), 2 (SSVM), and 3 (navigation) are connected by USB to the HVI, the SSVM, and the map and positioning unit, respectively. |
 | Vehicle | The KATECH controller is connected to the vehicle's body and chassis CAN and controls the actual vehicle. |
 
-*Table 11. Components of the large-bus network topology*
+*Table 8. Components of the large-bus network topology*
 
 > **Definition:** An **HVI (human-vehicle interface)** is the display and controls through which the driver and the vehicle exchange information; the term is used in the same sense as HMI.
 
@@ -540,9 +473,9 @@ flowchart LR
 | Behavior executor | Behavior planner and ACC, lane keeping, lane change, turns, stops, etc. | Carries out the decided behavior as concrete driving actions. |
 | KATECH controller | Automated driving system management, ADM/MDM mode management, low-level control | Produces vehicle speed, braking, steering angle, and throttle commands and sends them to the actuators. |
 
-*Table 12. Components of the large-bus automated driving software*
+*Table 9. Components of the large-bus automated driving software*
 
-This structure follows the typical flow of automated driving software from perception through decision-making to control. Each component can run on a different ECU or process, so the data flows between components become the requirements of the network design (Section 2.7). The RTI in Table 12 is the request to intervene of Section 1.2, which is different from the RTI (road traffic information) in the Volvo case of Section 3.8.
+This structure follows the typical flow of automated driving software from perception through decision-making to control. Each component can run on a different ECU or process, so the data flows between components become the requirements of the network design (Section 2.7). The RTI in Table 9 is the request to intervene of Section 1.2, which is different from the RTI (road traffic information) in the Volvo case of Section 3.8.
 
 > **Definition:** **Euler angles** describe the attitude of an object by three rotation angles: roll, pitch, and yaw.
 
@@ -565,7 +498,7 @@ Figure 14 shows the electrical functions placed throughout the vehicle: suspensi
 | Safety functions | Infrared video camera for vision enhancement, lane detection video camera, remote keyless entry receiver, side vehicle detectors, communication antenna for intersection, crosswalk, and location-specific alerts and warnings, two-way digital radio, forward obstacle detector and adaptive cruise control, rear obstacle detector, safety event recorder, inertial sensors for crash severity, integrated cellular phone, throttle, steering, and brake actuators |
 | Infotainment functions | Passenger video display, multimedia processor, ITS gateway, rear-seat displays, multichannel antenna and receiver, speech recognition and synthesis, onboard media playback device (CD, DVD), DSRC toll tag, reconfigurable conventional and head-up display |
 
-*Table 13. Safety and infotainment functions of a vehicle*
+*Table 10. Safety and infotainment functions of a vehicle*
 
 Because these many functions must exchange information with each other, how to connect them becomes a central problem of vehicle design.
 
@@ -712,7 +645,7 @@ In the conventional steering system on the left of Figure 21, the rotation of th
 | SBW | Car steering | Column shaft between the steering wheel and the rack | Angle sensor → controller → steering motor → rack and wheels |
 | BBW | Car braking | Direct hydraulic link between pedal and brakes | Pedal sensor → controller → electronic brake unit → wheels |
 
-*Table 14. Comparison of FBW, SBW, and BBW*
+*Table 11. Comparison of FBW, SBW, and BBW*
 
 Because X-by-wire has no mechanical linkage, layout is free and it is easy for an automated driving system to control steering and braking directly. On the other hand, if the electrical signals or controllers fail, the operation itself becomes impossible, so power, communication, and controllers must be made redundant and a network that guarantees fault tolerance and temporal determinism is needed. FlexRay, seen in Week 1, is a network designed for X-by-wire.
 
@@ -744,9 +677,9 @@ The Volvo S80 uses two CAN buses with different speeds. In Figure 22, red is the
 | Low speed (125 kbit/s) | SWM | Steering Wheel Module | Steering wheel switches |
 | Low speed (125 kbit/s) | UEM | Upper Electronic Module | Upper electronics (interior lights, sunroof, etc.) |
 
-*Table 15. CAN module configuration of the Volvo S80*
+*Table 12. CAN module configuration of the Volvo S80*
 
-> **Note:** In Volvo's service documentation, TCM is the Transmission Control Module and ETM is the Electronic Throttle Module [16], [17]. Some materials expand the two abbreviations the other way around, but Table 15 follows Volvo's terminology. In addition, in 2005 Volvo raised the speed of the high-speed bus to 500 kbit/s [16].
+> **Note:** In Volvo's service documentation, TCM is the Transmission Control Module and ETM is the Electronic Throttle Module [16], [17]. Some materials expand the two abbreviations the other way around, but Table 12 follows Volvo's terminology. In addition, in 2005 Volvo raised the speed of the high-speed bus to 500 kbit/s [16].
 
 This configuration shows the principle of dividing buses according to the nature of the functions. Powertrain and chassis functions where real-time behavior matters, such as the engine, transmission, and brakes, are placed on the high-speed bus, and body and comfort functions that need no fast response, such as audio, climate control, and doors, are placed on the low-speed bus, while the CEM, as a gateway, forwards information between the two buses. For example, to display engine speed on the instrument cluster (DIM), the CEM must move the message that the ECM sent on the high-speed bus to the low-speed bus.
 
@@ -761,7 +694,7 @@ When vehicle networks were first introduced, SAE classified them into Class A, B
 | Class C | 125 kbit/s-1 Mbit/s | Information for which real-time processing is critical | Engine management, gearbox, ABS | High-speed CAN |
 | Class D | Above 1 Mbit/s | Multimedia data, information requiring predictability and fault tolerance | Multimedia, X-by-wire | MOST, FlexRay |
 
-*Table 16. SAE classification of vehicle networks*
+*Table 13. SAE classification of vehicle networks*
 
 The higher the class, the higher both the data rate and the real-time capability. In the Volvo S80 of Section 3.8, the 125 kbit/s low-speed bus belongs to Class B and the 250 kbit/s high-speed bus to Class C. It is worth noting that the same CAN is used for both Class B and Class C at different speeds. This classification is used again when vehicle protocols are compared in Week 3.
 
@@ -773,43 +706,9 @@ The higher the class, the higher both the data rate and the real-time capability
 
 This appendix introduces the Korea Automotive Technology Institute (KATECH), a Korean institution that conducts research on autonomous driving and automotive communication. It is also the institution that led the large-bus automated driving project of Section 2. Automotive research institutes of other countries are covered in the appendices of Week 4 (JARI, Japan), Week 6 (HORIBA MIRA, United Kingdom), and Week 13 (UTAC, France).
 
-### 4.1 Purpose and History
+### 4.1 Role of the Institute
 
-KATECH is a research institute established jointly by the government and industry to secure automotive technology and foster the industry, and it provides a variety of support including research and development, testing and certification, and education and information services.
-
-| Period | Stage | Main Events |
-|:-----|:-----|:-----|
-| 1990-1995 | Founding and building foundations | Laid the groundwork for Korean automotive technology research. Establishment approved by the Ministry of Commerce and Industry in 1990, institute completed in 1995 |
-| 1995-2000s | Improving reliability | Designation as an accredited testing body and equipment buildup. Fuel economy measurement from 1996, designation as a national accredited testing body such as KOLAS, establishment of the Reliability Assessment Center (RAC) |
-| 2001-2010s | Development and leap forward | Improving parts quality and reliability, building various test equipment, establishing the Daegu-Gyeongbuk division |
-| 2011- | Era of innovation | Developing core future vehicle technology, expanding regional divisions, renamed the Korea Automotive Technology Institute in November 2019 (becoming a driver of innovation in Korean automotive technology development) |
-
-*Table 17. History of KATECH*
-
-> **Definition:** **KOLAS (Korea Laboratory Accreditation Scheme)** is the Korean accreditation system in which the state evaluates and recognizes the competence of testing laboratories. Test reports from KOLAS-accredited laboratories are accepted internationally.
-
-### 4.2 Headquarters and Regional Organizations
-
-| Organization | Established | Main Functions |
-|:-----|:-----|:-----|
-| Cheonan headquarters | | Operates five research divisions and four support divisions, 1 km straight test track |
-| Seoul office | | |
-| Manufacturing Technology Research Center (Siheung) | January 2013 | Support for automotive production technology and root technologies, ODA support projects |
-| Daegyeong division | March 2010 | Intelligent and green cars, tuning support center, test tracks for EV parts and more |
-| Pangyo center | August 2019 | AI and big data research |
-| Gwangju division | May 2011 | Research on eco-friendly vehicles and materials convergence, future electrical components |
-| Jeonnam division | August 2019 | E-Mobility Research Center (Yeonggwang, January 2013), Premium Vehicle Research Center (Yeongam, January 2013) |
-| Dongnam division | December 2019 | Hydrogen fuel cell vehicle research |
-
-*Table 18. Headquarters and regional organizations of KATECH*
-
-> **Definition:** **Root technologies** are the process technologies, such as casting, molding, welding, and heat treatment, on which manufacturing is built.
-
-> **Definition:** **ODA (official development assistance)** is aid that the governments of developed countries provide for the economic development and welfare of developing countries.
-
-There are four regional divisions: Daegyeong, Gwangju, Jeonnam, and Dongnam. The Cheonan headquarters consists of 14 research buildings, 3 support and auxiliary buildings, and a test track 1 km long and 30 m wide, with a total area of about 250,000 m² (75,600 pyeong). The research buildings include an environmental research building, comprehensive research buildings, an autonomous driving test building, a complex vibration laboratory, a reliability laboratory, a collision avoidance system research building, a vibration test building, electromagnetic compatibility test buildings, and an exhaust gas and engine research building.
-
-### 4.3 Main Roles and Organization
+KATECH is a research institute founded through the joint efforts of the government and industry to secure automotive technology and foster the industry. It was authorized in 1990 and took its current name in November 2019, and it has its headquarters in Cheonan and four regional divisions in Daegyeong, Gwangju, Jeonnam, and Dongnam. Its main roles are shown in Table 14.
 
 | Role | Content |
 |:-----|:-----|
@@ -820,118 +719,28 @@ There are four regional divisions: Daegyeong, Gwangju, Jeonnam, and Dongnam. The
 | Technology commercialization | Supports commercialization through technology transfer and technical consulting. |
 | Education and information | Provides education and training and technical information. |
 
-*Table 19. Main roles of KATECH*
+*Table 14. Main roles of KATECH*
 
-Under the president, the organization has an ethics and audit office, an advanced mobility systems business division, and an autonomous shuttle technology research task force (TF), and it consists of five research institutes and three divisions.
-
-```mermaid
-flowchart TB
-    P["President"] --- AU["Ethics and audit office"]
-    P --- DEF["Advanced mobility systems business division"]
-    P --- TF["Autonomous shuttle technology research TF"]
-    P --- RI["Research institutes"]
-    P --- HQ["Divisions"]
-    RI --- R1["Industrial Policy Research Institute"]
-    RI --- R2["Autonomous Driving Technology Research Institute"]
-    RI --- R3["Eco-Friendly Technology Research Institute"]
-    RI --- R4["Chassis and Materials Technology Research Institute"]
-    RI --- R5["Reliability and Certification Technology Research Institute"]
-    HQ --- H1["Management support division"]
-    HQ --- H2["Business support division"]
-    HQ --- H3["Regional support division"]
-    H3 --- L1["Regional organization support office, Daegyeong, Gwangju,<br/>Jeonnam, Dongnam divisions, Manufacturing Technology Research Center"]
-```
-
-*Figure 23. Organization of KATECH*
-
-The organization comprises 9 divisions, 4 regional divisions, 28 centers, 19 offices, 1 group, 2 TFs, and 1 department. The total staff is 527, with 472 researchers (118 PhDs, 201 master's degree holders) accounting for 90% and 55 administrative staff accounting for 10%.
-
-### 4.4 Research Status and Research Fields
-
-The number of companies conducting joint research and development with the institute has grown steadily, to 298 in 2015, 333 in 2016, 348 in 2017, 370 in 2018, and 403 in 2019, and as of 2020 it collaborates with 403 companies. In 2019, revenue came 78% from government R&D, 12% from private contracts, 7% from testing and evaluation, and 3% from other sources, so government R&D accounts for the largest share.
-
-| Research Field | Detailed Research |
-|:-----|:-----|
-| Eco-friendly vehicle technology | Batteries for electric vehicles, parts for hydrogen fuel cell vehicles, electrical parts for xEVs |
-| Autonomous driving technology | Autonomous driving parts, autonomous driving system control, convergence of ICT, AI, and big data |
-| Convergence system technology | Driving safety control, smart chassis, high-efficiency energy control |
-| Reliability improvement technology | Improving reliability and safety, improving durability, electromagnetic compatibility |
-| Advanced materials technology | Ultra-lightweight materials, high-performance chemical materials, metal materials |
-
-*Table 20. Research fields of KATECH*
-
-### 4.5 Equipment
-
-The institute has more than 1,500 kinds of modern equipment for technology development and evaluation.
-
-| Field | Representative Equipment |
-|:-----|:-----|
-| Eco-friendly | EV battery charge and discharge performance tester (battery life measurement), xEV motor dynamometer (high-speed motor performance measurement, motor back-EMF measurement), exhaust gas analysis system (real-time exhaust gas analysis) |
-| Smart | Autonomous driving test vehicle (real-vehicle tests of autonomous driving parts such as sensors), four-wheel independent chassis dynamometer (driving tests of intelligent safety systems), ADAS environment test chamber (development of autonomous driving sensor technology) |
-| Lightweight and advanced materials | Complex environment wear tester (evaluation of friction characteristics), extruder (forming uniform polymer composites), thermal conductivity meter (measuring the thermal conductivity of materials) |
-| Reliability improvement | Highly accelerated life tester, reliability evaluation equipment for HEV parts considering environmental factors (vibration-related reliability evaluation), radiated immunity test system (radiated immunity evaluation of automotive parts) |
-
-*Table 21. Representative equipment of KATECH by field*
-
-> **Definition:** A **dynamometer** is test equipment that turns a motor or a vehicle and measures force (torque), rotational speed, and power.
-
-> **Definition:** **Radiated immunity** is the ability of an electronic device to keep working correctly when exposed to electromagnetic waves arriving through space from outside.
-
-### 4.6 Autonomous Driving Technology Research Institute
-
-The Autonomous Driving Technology Research Institute pursues research in three fields toward **infinite convenience** (human sensibility such as e-cockpits, personalized HMI, augmented reality, and content), **highest safety** (autonomous driving such as advanced driver assistance systems, unmanned driving, and platooning), and **perfect connection** (connectivity through smart car-talk services, the Internet of Things, and the cloud).
-
-| Field | Research Content |
-|:-----|:-----|
-| Connected | Connected parts and service technology, high-precision hybrid positioning and dynamic map (LDM) technology, embedded ECU design and software evaluation |
-| Autonomous driving | Autonomous driving parts and system technology, intelligent sensor fusion system technology, in-vehicle HMI and UI/UX evaluation |
-| Cooperative automation | NCAP system (AEB(S), etc.) technology, next-generation V2X parts and service technology, in-vehicle communication security platform and evaluation |
-
-*Table 22. Research fields of the Autonomous Driving Technology Research Institute*
+Autonomous driving is the responsibility of the Autonomous Driving Technology Research Institute. It conducts research in three areas: connected (connected components and services, high-precision positioning and dynamic maps), autonomous driving (autonomous driving components and systems, sensor fusion, and the HMI between driver and vehicle), and cooperative automation (next-generation V2X components and services, and in-vehicle communication security).
 
 > **Definition:** An **LDM (local dynamic map)** is a map that manages dynamic information such as nearby vehicles, signals, and construction zones in real time on top of a static map.
 
-> **Definition:** **UI/UX** refers together to the user interface, the screens and devices through which a user operates a system, and the user experience, what the user experiences while using it.
+### 4.2 Government Autonomous Driving Projects
 
-> **Definition:** **NCAP (New Car Assessment Program)** is a new car safety assessment program that tests the crash safety and safety functions of new cars and publishes their ratings.
+![Figure 23. Staged framework of government autonomous driving projects](../../images/Week02_p73.png)
 
-> **Definition:** **AEB(S)** is the autonomous emergency braking system, which brakes automatically, without the driver pressing the brake, when it detects a risk of collision with a vehicle or pedestrian ahead.
+*Figure 23. Staged framework of government autonomous driving projects*
 
-The NCAP systems (AEB(S) and others) in Table 22 are the safety functions tested in new car safety assessment.
+Figure 23 shows how government autonomous driving projects progress from Level 3 to Level 5.
 
-![Figure 24. Staged framework of government autonomous driving projects](../../images/Week02_p73.png)
-
-*Figure 24. Staged framework of government autonomous driving projects*
-
-Figure 24 shows how government autonomous driving projects progress from Level 3 to Level 5.
-
-1. **Autonomous vehicle core technology development program (Level 3, 2017-2021):** Develops nine core parts and two systems to foster the Korean automotive parts industry and builds a Level 3 automated driving system based on passenger cars.
-2. **Fast Track projects (source technologies):** These include developing and demonstrating an AI-based autonomous driving computing module and services, spreading the results of shuttle- and hydrogen bus-based autonomous driving and demonstrating services (autonomous driving computing technology), developing autonomous driving solutions and service platform technology (communication infrastructure source technology), and research on safety infrastructure for cooperative automated driving on urban roads (road traffic infrastructure source technology). They are linked with the information, communication, and broadcasting development program of the Ministry of Science and ICT (development and demonstration of 5G-based convergence services) and the transport and logistics research program of the Ministry of Land, Infrastructure and Transport (cooperative automated driving technology development).
-3. **Autonomous driving technology development innovation program (Level 4, 2021-2027):** Demonstrates new convergence technologies of vehicles, ICT, and road traffic, together with MaaS, divided into five fields: vehicle convergence technology, ICT convergence technology, road traffic convergence technology, autonomous driving services, and the autonomous driving ecosystem. The target technology readiness is TRL 7 or higher.
-4. **New full autonomous driving program (Level 5, 2028-203x):** Realizes an autonomous mobility network society, with a target technology readiness of TRL 7 or higher. Before it, the Ministry of Trade, Industry and Energy, the Ministry of Science and ICT, the Ministry of Land, Infrastructure and Transport, and the National Police Agency carry out full autonomous driving Fast Track projects in 2025-2027 (small embedded supercomputing, automation of AI and big data, real-time processing of hyper-space 3D spatial information, Level 5 unmanned driving capability and licensing systems), at a technology readiness of TRL 5 or lower.
+1. **Core Technology Development Program for Autonomous Vehicles (Level 3, 2017-2021):** develops core components and a passenger-car-based Level 3 autonomous driving system to foster the Korean auto parts industry.
+2. **Fast Track projects (source technologies):** develop and demonstrate source technologies for autonomous driving computing, communication infrastructure, and road traffic infrastructure.
+3. **Autonomous Driving Technology Development Innovation Program (Level 4, 2021-2027):** demonstrates new technologies converging vehicles, ICT, and road traffic together with autonomous driving services, with a target technology readiness of TRL 7 or higher. This program is covered again in Week 12.
+4. **New full autonomous driving program (Level 5, 2028-203x):** aims to realize an autonomous mobility network society.
 
 > **Definition:** **TRL (technology readiness level)** is a scale from 1 to 9 indicating the stage of a technology from basic research (1) to actual operation (9). TRL 7 is the stage of demonstrating a system prototype in a real environment.
 
-### 4.7 Major Autonomous Driving Projects
-
-| Item | Major Project 1 | Major Project 2 | Major Project 3 |
-|:-----|:-----|:-----|:-----|
-| Project title | Development and performance evaluation of automated driving systems for motorways and urban roads | Development of an AI-based autonomous driving computing module and service demonstration | Development of autonomous shuttle demonstration infrastructure technology for verifying the performance of autonomous driving parts |
-| Period | May 2017 - December 2021 | April 2019 - December 2021 | September 2018 - December 2021 |
-| Budget | 17.5 billion won in total | 28.0 billion won in total | 9.6 billion won in total |
-| Content | Development of five Level 3 automated driving system technologies including lane keeping and inter-vehicle distance keeping, development of TDP/TRS and construction of a shared evaluation environment, development of a vehicle platform to support parts suppliers | Development of a prototype computing module capable of Level 4 autonomous driving AI computing performance, technology demonstration and standardization for performance verification | Development and pilot operation of an EV shuttle drive platform, automated driving system, and HMI-linked system to support improving the performance and reliability of Korean autonomous driving parts |
-| Consortium | Lead KATECH; DNV-GL, Controlworks, Fusionsoft, Mando, Autonomous a2z, Seoul National University, Hanyang University, Kyungil University, Kookmin University, KOTI, KIAPI | Lead Hyundai Mobis; KATECH, Bayliss, Unitrontech, Revotech, Telecons, Triple S Consulting, Infobank, Spring Cloud, GeoC&I, Conpitech, AI Matics, SML, Seoul National University, Kookmin University, Inha University, Hanyang University, KSA, KEA, KAATA | Lead KATECH; Maru ENG, Spring Cloud, Newtech, Fusionsoft, Advanced Institute of Convergence Technology |
-| Main results | Perception, decision, control, and MRM logic; vehicles (two G80s, one Ioniq); 37 domestic and 22 international papers; 17 patents filed and 5 registered; 5 technology transfers; international standards | A computing module of up to 240 TOPS, two passenger and multipurpose demonstration vehicles, an AI cooperation model of the Ministry of Trade, Industry and Energy and the Ministry of Science and ICT, an autonomous driving standardization forum (six subcommittees) | Four domestic sensors installed, automated driving software for low-speed automated driving (LSAD) shuttles, three KAMO autonomous shuttles, demonstrations in Daegu and Sejong (until December 2021), two exhibitions, two private projects |
-
-*Table 23. Major autonomous driving projects of KATECH*
-
-> **Definition:** **TOPS (tera operations per second)** is a unit of AI computing performance meaning one trillion operations per second. 240 TOPS is $2.4 \times 10^{14}$ operations per second.
-
-> **Definition:** **LSAD (low-speed automated driving)** is an automated driving system that operates at low speed within a defined area; autonomous shuttles are a typical example.
-
-The system of Major Project 1 was validated through driver usability evaluation, VILS (vehicle-in-the-loop simulation) evaluation, which combines a real vehicle with a virtual environment, and real-vehicle evaluation on a proving ground (PG). The computing module of Major Project 2 has several vehicle communication interfaces. Eight camera channels are connected through GMSL2 serialized links (MAX9295 and MAX9296 SERDES, link rate 6 Gbit/s), and the camera sensor and ISP pairs are AR0231 with AP0200 (30 fps) and AR0233 with GW5200 (60 fps). The module also has three automotive Ethernet 100BASE-T1 ports (100 Mbit/s), 1000BASE-T Ethernet connecting four 16-channel 360° mechanical LiDARs, wireless interfaces (GNSS on the GPS L1 and GLONASS bands, and LTE Cat 4 with 150 Mbit/s downlink and 75 Mbit/s uplink), and a display output.
-
-> **Definition:** A **SERDES (serializer/deserializer)** is a circuit that converts parallel data into a high-speed serial signal for transmission and converts it back to parallel at the receiving end.
+Among these, the AI-based autonomous driving computing module project (2019-2021) is worth a look from the viewpoint of vehicle communication. The module it produced connects eight camera channels through GMSL2 serial links (link rate 6 Gbit/s), four lidars through 1000BASE-T Ethernet, and other controllers through 100BASE-T1 automotive Ethernet (100 Mbit/s), and it has GNSS and LTE wireless interfaces. The principle of Section 2, that sensors producing more data use faster links, appears in the computing module as well.
 
 > **Definition:** **GMSL (gigabit multimedia serial link)** is an automotive serial link that transmits large data such as camera video over a single coaxial cable at several Gbit/s.
 
@@ -952,7 +761,7 @@ Connect each situation with the concept that serves as the basis for judgment.
 | Engine speed must be displayed on the instrument cluster, but the cluster is on the low-speed bus. | **Gateway.** A gateway such as the CEM forwards messages from the high-speed bus to the low-speed bus. |
 | In a vehicle without a column shaft, losing the steering wheel signal makes steering impossible. | **Redundancy in X-by-wire.** With no mechanical linkage, power, communication, and controllers must be redundant and a fault-tolerant network must be used. |
 
-*Table 24. Concepts to connect to each situation and the reasons*
+*Table 15. Concepts to connect to each situation and the reasons*
 
 **True/False Check:**
 

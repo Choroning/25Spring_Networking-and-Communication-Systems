@@ -2,10 +2,10 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-12-16
+> **Last Updated:** 2026-12-20
 
 > **Learning Objectives:**
-> 1. Explain the four keywords of the future vehicle industry, C.A.S.E., and interpret the market outlook of each area together with its source
+> 1. Explain the four keywords of the future vehicle industry, C.A.S.E., and interpret the direction in which each area is changing
 > 2. Compare the autonomous driving policy frameworks of the United States, Europe, and Japan with the structural characteristics of the Korean automotive industry
 > 3. Divide automotive communication into in-vehicle networks (IVN) and vehicle-to-everything (V2X) communication, and explain why bus-type networks became necessary as the number of ECUs grew
 > 4. Explain the four types of V2X communication and why connected automated driving is needed, from the viewpoint of sensors and data volume
@@ -77,25 +77,13 @@ Table 1 is based on data compiled by SBD Automotive [1]. In Table 1, connected a
 
 > **Definition:** A **connected car** is a vehicle that exchanges data with external networks (the internet, other vehicles, road infrastructure) through a communication module or a smartphone.
 
-In North America and Europe, an average of 90% of new cars were expected to have connected functions in 2022. Korea, by contrast, expanded its connected car market relatively slowly. According to a 2020 forecast by Frost & Sullivan, the share of connected cars among new vehicles worldwide was expected to rise every year from 66% in 2019 to 86% in 2025 [2]. The forecast combines the North American, European, Chinese, Japanese, Korean, and South American markets, and it shows that connected functions are becoming standard equipment in new cars as the market spreads rapidly.
+Centered on North America and Europe, connected functions are becoming standard equipment in new cars. A 2020 forecast by Frost & Sullivan expected the share of connected cars among new vehicles worldwide to rise from 66% in 2019 to 86% in 2025 [2].
 
-Services delivered through connected cars fall into six broad groups: infotainment, smartphone integration, electric vehicle services, navigation, telematics, and autonomous driving services. The present and future of the first five, as summarized by Frost & Sullivan in 2020, are shown in Table 2 [2].
-
-| Service | Current | Future |
-|:-----|:-----|:-----|
-| Infotainment | There are few partnerships between automakers and third parties, and most services are delivered through Apple CarPlay and Android Auto. | Automakers' own apps, music and video streaming, personalized content, ubiquitous Wi-Fi hotspots |
-| Smartphone integration | Proprietary apps, CarPlay, Android Auto, and MirrorLink are common. | Seamless transfer of media streaming, wireless app integration, CarPlay and Android Auto on all brands, declining MirrorLink adoption |
-| Electric vehicle services | Shows the charge status and the locations of charging stations. | Charge scheduling, dynamic maps reflecting the remaining range, eco-driving analysis, range-optimized routing |
-| Navigation | Traffic, weather, and parking information arrives mostly through a smartphone connection (tethering). | Predictive traffic and parking assistance, real-time traffic information (RTTI) on all vehicles, first-mile and last-mile guidance, 3D satellite imagery |
-| Telematics | Mandated emergency calls (eCall) and electric vehicle launches drive the introduction of telematics. | User profiles and customization, prescriptive maintenance, security alerts, eCall on all vehicles |
-
-*Table 2. Present and future of connected car services*
+Services delivered through connected cars fall into six broad groups: infotainment, smartphone integration (Apple CarPlay, Android Auto, and the like), electric vehicle services (charging status and charging station guidance, and the like), navigation (real-time traffic information and the like), telematics (emergency calls, remote diagnostics, and the like), and autonomous driving services.
 
 > **Definition:** **Infotainment**, a blend of information and entertainment, is the function that provides music, video, and information services inside the car.
 
 > **Definition:** **Telematics** combines telecommunication and informatics and refers to technology that attaches communication to a vehicle to provide services such as automatic crash notification, remote diagnostics, and location tracking.
-
-> **Definition:** **RTTI (real-time traffic information)** is the abbreviation for real-time information on road traffic conditions collected and delivered to vehicles, or for the service that provides it.
 
 > **Definition:** **eCall** is the European emergency call system in which a vehicle that has had an accident automatically calls the emergency rescue center and reports its location.
 
@@ -105,18 +93,7 @@ The physical layer of connected cars, that is, the communication means that actu
 
 The level of autonomous driving capability is expressed by **levels of driving automation**, from Level 0 (no automation) to Level 5 (full automation). The precise definitions of the levels are covered in Week 2; here it is enough to know that the higher the level, the more of the driving task the system takes over.
 
-| Level | 2019 | 2023 | 2025 | 2030 |
-|:-----|-----:|-----:|-----:|-----:|
-| L0 | 49,885,000 | 34,466,000 | 23,694,000 | - |
-| L1 | 39,908,000 | 51,699,000 | 58,988,000 | 62,998,000 |
-| L2 | 907,000 | 8,163,000 | 11,998,000 | 25,513,000 |
-| L3 | - | 397,000 | 1,160,000 | 2,572,000 |
-| L4 | - | 1,210,000 | 4,079,000 | 15,519,000 |
-| L5 | - | - | - | - |
-
-*Table 3. New vehicle sales forecast by level of driving automation (units, market forecast with base year 2019)*
-
-Table 3 shows that Level 0 vehicles, which have no autonomous driving function at all and are called **level-zero vehicles**, decline quickly. In the same forecast, the share of Level 0 vehicles among new cars falls from 55% in 2019 to 36% in 2023 and 24% in 2025, reaches 2% in 2028, and no Level 0 vehicles are sold in 2030. From 2023 to 2030 the best-selling vehicles are Level 1 vehicles, which assist with only one of lane keeping or adaptive cruise control, and Level 5 vehicles, which need no driver at all, were expected not to be sold even by 2030.
+A market forecast from around 2019 expected the share among new cars of Level 0 vehicles, which have no autonomous driving function at all and are called **level-zero vehicles**, to fall quickly from 55% in 2019 so that none would be sold in 2030. In the same forecast, the best-selling vehicles until 2030 are Level 1 vehicles, which assist with only one of lane keeping or adaptive cruise control, and Level 5 vehicles, which need no driver at all, are not sold even by 2030. In other words, adoption starts with driver assistance functions and moves only slowly to higher levels.
 
 ### 1.4 Shared: The Shared Mobility Market Outlook
 
@@ -126,20 +103,7 @@ Table 3 shows that Level 0 vehicles, which have no autonomous driving function a
 
 > **Definition:** **MaaS (Mobility-as-a-Service)** is the concept of bundling several modes of transport into one service that offers route search, booking, and payment at once.
 
-> **Definition:** The **gross merchandise value (GMV)** is the total amount of transactions made through a platform.
-
-DRT, eHailing, and MaaS all connect users with means of transport through a platform, so their market size is usually expressed as the gross merchandise value (GMV).
-
-| Segment | 2019 GMV (USD billion) | 2020 GMV (USD billion) | Year-over-Year Growth |
-|:-----|-----:|-----:|-----:|
-| eHailing | 809.4 | 818.0 | +1.1% |
-| DRT | 0.78 | 0.77 | -1.3% |
-| Bikesharing (North America, Europe) | 0.51 | 0.57 | +11.8% |
-| MaaS | 0.87 | 1.00 | +15.4% |
-
-*Table 4. Gross merchandise value of shared mobility segments*
-
-Table 4 is based on Frost & Sullivan data with 2019 as the base year [3]. Because of COVID-19, the shared mobility market as a whole was not expected to grow much. In size, however, eHailing is overwhelmingly the largest and was expected to reach USD 818 billion in 2020. The growth rate is computed from the values of the two years. For example, for MaaS $(1.00 - 0.87) / 0.87 \approx 0.149$, which is growth of about 15%; it differs slightly from the +15.4% in the table because all values in the source are rounded.
+All three services connect users with means of transport through a platform. Frost & Sullivan data from 2020 expected the shared mobility market as a whole to grow little because of COVID-19, but found eHailing to be by far the largest in size [3].
 
 ### 1.5 Electric: The Market Outlook for Engine Vehicles and Electrified Vehicles
 
@@ -161,18 +125,7 @@ Hybrid vehicles are further divided into three kinds according to whether they c
 
 > **Definition:** An **MHEV (mild hybrid electric vehicle)** is a hybrid vehicle whose electric motor only assists the engine.
 
-According to one market forecast, electrified vehicles (including electric and hydrogen vehicles) account for 28.6% of the entire passenger car market in 2025. This value equals 100% minus the 2025 ICE share of 71.4%.
-
-| Powertrain | ICE | BEV | FHEV | MHEV | PHEV | FCEV |
-|:-----|-----:|-----:|-----:|-----:|-----:|-----:|
-| 2025 share | 71.4% | 7.7% | 6.3% | 8.3% | 6.3% | 0.1% |
-
-*Table 5. Forecast shares of passenger car powertrains in 2025*
-
-This forecast contains two trends at once.
-
-1. The internal combustion engine vehicle market keeps growing until 2025. Because the passenger car market as a whole is growing, unit sales do not fall easily even though the share declines. In other words, the engine vehicle market is unlikely to shrink.
-2. Electrified vehicles grow rapidly as battery prices fall and performance improves. The key points of the forecast are China's new energy vehicle (NEV) policy in 2018, the beginning of the decline of pure ICE vehicles in 2020 due to the spread of hybrids, xEVs exceeding 10 million units in 2022, FCEVs exceeding 100,000 units in 2023, and in 2025 a stage in which hybrids and ICE vehicles shrink while electric vehicles grow.
+One market forecast expected ICE vehicles to still account for 71.4% of the passenger car market in 2025, while electrified vehicles grow rapidly as battery prices fall and performance improves. Because the passenger car market as a whole is growing, the forecast also shows that unit sales of engine vehicles do not fall easily even though their share declines.
 
 ### 1.6 Autonomous Driving Policies of Major Countries
 
@@ -202,100 +155,29 @@ Following the reference architecture of Society 5.0, the SIP-adus R&D plan defin
 | Europe | ERTRAC Connected Automated Driving Roadmap (2019), EPoSS roadmap (2015) | Presents roadmaps by vehicle type and by stage (R&D, demonstration, commercialization), and carries out a series of joint EU projects. |
 | Japan | SIP-adus (phase 1 2014-2018, phase 2 2018-2022) | Cross-ministry governance under the Cabinet Office, led by a PD from industry, pursued through eight strategic fields and ten technology fields. |
 
-*Table 6. Comparison of autonomous driving policies in the United States, Europe, and Japan*
+*Table 2. Comparison of autonomous driving policies in the United States, Europe, and Japan*
 
 ### 1.7 Size and State of the Global Automotive Market
 
 The automotive industry has lower profit margins than the smartphone or service industries, but its market is far larger and it is an equipment-intensive industry with large employment.
 
-| Segment | 2019 Market Size (USD billion) |
-|:-----|-----:|
-| Automobiles | 2,972 |
-| Automobile insurance | 880 |
-| Mobile network operators | 799 |
-| Mobile apps | 462 |
-| Smartphones | 389 |
-| Mobile network equipment | 160 |
-| Google advertising | 135 |
-| SNS advertising | 90 |
-| Delivery platforms (2018 order value) | 82 |
-| Mobile games (2020 forecast) | 77 |
-| Mobility platforms (2021 forecast) | 61 or more |
-| Infotainment | 24 or more |
-| Software for vehicle functions | 13 or more |
-
-*Table 7. Comparison of the 2019 market sizes of automobiles and ICT-related segments*
-
-The automobile market is about 5.4 times the combined smartphone and mobile network equipment markets. The calculation is $2{,}972 / (389 + 160) = 2{,}972 / 549 \approx 5.4$.
-
-Global vehicle sales in 2021 were about 81.13 million units [10]. By region, Asia-Pacific accounted for 40.59 million (50.0%), North America 18.21 million (22.4%), Europe 16.34 million (20.1%), Central and South America 3.23 million (4.0%), and the Middle East, Africa, and others 2.76 million (3.4%).
-
-| Rank | Group | 2021 Sales (thousand units) |
-|:-----|:-----|-----:|
-| 1 | Toyota | 10,496 |
-| 2 | Volkswagen | 8,576 |
-| 3 | Renault-Nissan | 7,793 |
-| 4 | Hyundai Motor Group (Hyundai, Kia) | 6,667 |
-| 5 | Stellantis | 6,583 |
-| 6 | GM | 6,291 |
-| 7 | Honda | 4,121 |
-| 8 | Ford | 3,942 |
-| 9 | Suzuki | 2,764 |
-| 10 | Mercedes-Benz | 2,751 |
-
-*Table 8. Top 10 automotive groups by sales in 2021*
-
-By country, sales were highest in China (26.25 million), followed by the United States (15.49 million), Japan (4.45 million), India (3.76 million), and Germany (2.92 million), and Korea sold 1.71 million [10]. Production volumes are shown in Table 9.
-
-| Country | 2017 | 2018 | 2019 | 2020 | 2021 | 2021 Share |
-|:-----|-----:|-----:|-----:|-----:|-----:|-----:|
-| China | 29,073 | 27,768 | 25,699 | 25,171 | 26,057 | 34.1% |
-| United States | 11,190 | 11,327 | 10,921 | 8,773 | 9,123 | 11.9% |
-| Japan | 9,559 | 9,575 | 9,509 | 7,973 | 7,778 | 10.2% |
-| India | 4,780 | 5,174 | 4,516 | 3,393 | 4,396 | 5.8% |
-| Korea | 4,115 | 4,028 | 3,951 | 3,507 | 3,462 | 4.5% |
-| Germany | 5,919 | 5,293 | 4,998 | 3,713 | 3,353 | 4.4% |
-| Mexico | 3,932 | 3,916 | 3,751 | 3,032 | 2,982 | 3.9% |
-
-*Table 9. Vehicle production by country (thousand units)*
-
-World production in 2021 was about 76.42 million units, with China first at 26.06 million and Korea fifth at 3.46 million. The share is the production volume divided by world production. For China, for example, $26{,}057 / 76{,}424 \approx 0.341$.
+In 2019 the automobile market was worth about USD 2,972 billion, about 5.4 times the combined smartphone (USD 389 billion) and mobile network equipment (USD 160 billion) markets. In 2021 global vehicle sales were about 81.13 million units and production about 76.42 million units; China produced the most, at about 34%, and Korea ranked fifth [10].
 
 ### 1.8 Weight and Characteristics of the Korean Automotive Industry
 
-**Weight of the industry.** The automotive industry supplies high-quality jobs and is hard to replace with other industries. Parts companies are spread across the country, for example Gyeonggi (1,859 companies), Gyeongnam (1,988), Chungnam (1,490), Daegu (1,038), Gyeongbuk (738), Incheon (508), Ulsan (455), Jeonbuk (378), Gwangju (302), and Chungbuk (266), supporting regional economies [11]. The automotive industry accounts for 193 trillion won of production (13% of manufacturing), 400,000 jobs (11% of manufacturing), and USD 64 billion of exports (11% of total exports) [12]. According to a news report citing 2018 Statistics Korea data, employment by industry is as shown in Table 10 [13].
-
-| Industry | Employment |
-|:-----|-----:|
-| All industries | 26.82 million |
-| Manufacturing | 4.510 million |
-| Automobiles | 496,000 |
-| Electronics | 226,000 |
-| Semiconductors | 128,000 |
-| Steel | 107,000 |
-| Pharmaceuticals | 97,000 |
-
-*Table 10. Employment by industry (2018)*
+**Weight of the industry.** The automotive industry supplies high-quality jobs and is hard to replace with other industries, and its parts companies are spread across the country, supporting regional economies [11]. The automotive industry accounts for 193 trillion won of production (13% of manufacturing), 400,000 jobs (11% of manufacturing), and USD 64 billion of exports (11% of total exports) [12].
 
 **Korea's characteristics from the viewpoint of the automotive industry.** Korea has favorable conditions for the future vehicle industry in the following three respects.
 
 1. **It is a country with both an electronics industry and an automotive industry.** In Japan, the electronics base once represented by Sony TVs and Panasonic is not what it used to be, to the point that electronics graduates prefer Toyota. European countries such as France and Germany have electronics companies such as ST and Bosch and an automotive base such as Renault, PSA, BMW, Volvo, and Volkswagen, but they have shown no agile response in consumer electronics such as home appliances and smartphones. The United States has both unrivaled competitiveness in electronics and ICT, centered on big tech, and a large automotive industrial base.
-2. **It is a country with diverse groups of parts companies in electronics and automobiles.** The world's top 100 automotive suppliers include Hyundai Mobis, Hyundai Kefico, Hyundai Transys, Hyundai Wia, Mando, Hanon Systems, SL, and Seoyon E-Hwa [14].
-3. **It is a country that can build a single nationwide infrastructure and provide services on it.** Because the United States is large, infrastructure projects are carried out by state or local governments, so the infrastructure varies widely with each local government's finances and the service areas are limited. Europe builds infrastructure according to each country's industrial and fiscal characteristics and political hegemony; it starts standardization discussions first but takes the longest to enact standards, build infrastructure, and provide services. Japan provides a variety of services based on 71.55 million in-vehicle VICS units (as of the end of 2020) [15] and a large base station infrastructure, but VICS relies mainly on three methods, FM multiplex broadcasting (76-90 MHz), 2.5 GHz radio beacons, and infrared (IR) beacons, and remains limited to relatively low-speed information delivery. In Korea, the Ministry of Land, Infrastructure and Transport can consistently build a unified infrastructure thanks to its strong legal authority over infrastructure construction, permits, and vehicle certification, and the Ministry of Science and ICT can likewise bring its strong leadership in information and communications to the market.
+2. **It is a country with diverse groups of parts companies in electronics and automobiles.** The world's top 100 automotive suppliers include Hyundai Mobis, Hyundai Kefico, Hyundai Transys, Hyundai Wia, Mando, Hanon Systems, SL, and Seoyon E-Hwa [13].
+3. **It is a country that can build a single nationwide infrastructure and provide services on it.** Because the United States is large, infrastructure projects are carried out by state or local governments, so the infrastructure varies widely with each local government's finances and the service areas are limited. Europe builds infrastructure according to each country's industrial and fiscal characteristics and political hegemony; it starts standardization discussions first but takes the longest to enact standards, build infrastructure, and provide services. Japan provides a variety of services based on in-vehicle VICS units and a large base station infrastructure, but VICS relies mainly on three methods, FM multiplex broadcasting, radio beacons, and infrared (IR) beacons, and remains limited to relatively low-speed information delivery. In Korea, the Ministry of Land, Infrastructure and Transport can consistently build a unified infrastructure thanks to its strong legal authority over infrastructure construction, permits, and vehicle certification, and the Ministry of Science and ICT can likewise bring its strong leadership in information and communications to the market.
 
 > **Definition:** **VICS (Vehicle Information and Communication System)** is Japan's road traffic information system, which sends congestion, accident, and restriction information to navigation devices in real time.
 
 ### 1.9 Paradigm Shift in the Automotive Industry
 
-**Restructuring of the workforce.** The key to technological competition in future vehicles is securing specialized talent, and leading companies are expanding their software workforce and engineers for the industrial transition.
-
-| Item | Abroad | Korea |
-|:-----|:-----|:-----|
-| Future vehicle workforce | 250,000 eco-friendly vehicle workers in the United States (2019, six times Korea), 23,000 software specialists | About one-sixth of the U.S. eco-friendly vehicle workforce |
-| Software workforce plans | From 2022 Toyota plans to fill more than 40% of new hires with software staff to secure 18,000 software experts | About 1,000 |
-| Automotive engineers | Germany 126,400, United States 110,000 | About 40,000 in total |
-
-*Table 11. Comparison of future vehicle workforces by country*
+**Restructuring of the workforce.** The key to technological competition in future vehicles is securing specialized talent, and leading companies are expanding their software workforce and engineers for the industrial transition. Korea's eco-friendly vehicle workforce is about one-sixth that of the United States, its software workforce falls far short of the number Toyota plans to secure, and its automotive engineering workforce falls far short of those of Germany and the United States.
 
 **Restructuring of the supply chain.** About 70% of future vehicle parts are electrical and electronic parts. After the financial crisis, the United States pushed to convert more than 20% of its parts suppliers into producers of eco-friendly vehicle parts, whereas in Korea only 5% of parts makers produce electrical and electronic parts. Building on world-class software competitiveness, the United States is preparing to produce software-defined vehicles (SDV) centered on software-based parts.
 
@@ -311,7 +193,7 @@ The supply chain for automotive parts is a hierarchy in which suppliers deliver 
 
 > **Definition:** An **E/E architecture (electrical/electronic architecture)** is the structure that determines how a vehicle's electrical and electronic parts, controllers, wiring, and networks are divided and connected.
 
-The change in the supply chain goes hand in hand with the change in the vehicle's electrical/electronic (E/E) architecture. Table 12 compares the existing and future structures; the key point is that computation is centralized in order to increase functionality. The stages of E/E architecture evolution are covered in detail in Week 2.
+The change in the supply chain goes hand in hand with the change in the vehicle's electrical/electronic (E/E) architecture. Table 3 compares the existing and future structures; the key point is that computation is centralized in order to increase functionality. The stages of E/E architecture evolution are covered in detail in Week 2.
 
 | Item | Yesterday (distributed) | Tomorrow (centralized) |
 |:-----|:-----|:-----|
@@ -323,7 +205,7 @@ The change in the supply chain goes hand in hand with the change in the vehicle'
 | Scalability | Scaled by removing or adding processors | Scaled by the processing power of the computing platform |
 | Cybersecurity | High security risks | Security built in, with intrusion detection and OTA |
 
-*Table 12. Existing and future structures of the vehicle E/E architecture*
+*Table 3. Existing and future structures of the vehicle E/E architecture*
 
 > **Definition:** A **sensor** is a device that measures a physical quantity such as temperature, speed, or position and converts it into an electrical signal.
 
@@ -339,11 +221,9 @@ The change in the supply chain goes hand in hand with the change in the vehicle'
 
 **Electric and autonomous vehicles.** In electric vehicles, major countries are investing in large-scale EV infrastructure (charging infrastructure) while encouraging **reshoring** (the return of manufacturing to the home country) of their companies operating abroad and an exit strategy from China. The commercialization of autonomous vehicles is behind earlier expectations, but major countries are enacting or revising laws and institutions and widening the scope of permitted test driving.
 
-Readiness assessments of countries and companies reflect this trend. In KPMG's 2020 Autonomous Vehicles Readiness Index, the top countries were Singapore (1st), the Netherlands (2nd), Norway (3rd), the United States (4th), Finland (5th), Sweden (6th), and Korea (7th), with Korea rising from 13th in 2019 to 7th [16]. In Navigant Research's 2020 assessment of automated driving competitiveness, Waymo, Ford, GM Cruise, and Baidu were leaders, and Intel-Mobileye, Aptiv-Hyundai (now Motional), Zoox, Yandex, Volkswagen, Toyota, Daimler-Bosch, May Mobility, BMW, and Voyage were contenders [17].
-
 ### 1.10 The State of the Korean Automotive Industry
 
-**Industry size and R&D investment.** The automotive industry is a key national industry with 360,000 direct and 1.54 million indirect jobs [18], but its R&D investment is only 14% of Germany's. The industrial structure is also shifting, with the market share of future vehicle parts makers rising and that of traditional parts makers falling.
+**Industry size and R&D investment.** The automotive industry is a key national industry with 360,000 direct and 1.54 million indirect jobs [14], but its R&D investment is only 14% of Germany's. The industrial structure is also shifting, with the market share of future vehicle parts makers rising and that of traditional parts makers falling.
 
 | Part Group | ICE Vehicle (parts) | Electric Vehicle (parts) |
 |:-----|-----:|-----:|
@@ -354,30 +234,13 @@ Readiness assessments of countries and companies reflect this trend. In KPMG's 2
 | Electrical parts | 3,000 | 900 |
 | Total | 24,600 | 13,500 |
 
-*Table 13. Comparison of the number of parts in ICE and electric vehicles*
+*Table 4. Comparison of the number of parts in ICE and electric vehicles*
 
-According to Table 13, data from the Japan Auto Parts Industries Association [19], an electric vehicle has $1 - 13{,}500 / 24{,}600 \approx 0.451$, or about 45%, fewer parts than an ICE vehicle. Engine parts disappear entirely, so companies that made engine parts have no choice but to change their business.
+According to Table 4, data from the Japan Auto Parts Industries Association [15], an electric vehicle has $1 - 13{,}500 / 24{,}600 \approx 0.451$, or about 45%, fewer parts than an ICE vehicle. Engine parts disappear entirely, so companies that made engine parts have no choice but to change their business.
 
 **Arrival of new competitors.** The entry of foreign companies such as Tesla and the growing influence of battery (LG Chem) and telecommunications (SKT, KT) companies are weakening the dominance of incumbent firms. Electric vehicles can be built on a **skateboard platform**, which gathers the battery, motors, and drivetrain in a flat underbody, so various vehicle types can be developed quickly by mounting different bodies on top. Volkswagen's MEB is a representative example.
 
-**Workforce restructuring outlook.** As the traditional automotive workforce shrinks and demand for future vehicle technicians grows, a structural transition of the workforce is expected to be unavoidable.
-
-- Korea: an increase of 10.5% in the share of electric vehicle production (2022) was expected to eliminate 4,718 jobs (Korea Institute for Industrial Economics and Trade), and an electric vehicle share of 25% of total production (2030) was expected to cut employment by 5,044 (Hyundai Motor).
-- Abroad: Germany's National Platform Future of Mobility (NPM) warned of 88,000-400,000 job losses by 2030, and the UK's Cambridge Econometrics found that building 10,000 electric vehicles requires 5,870 fewer workers than building conventional vehicles.
-
-**Dependence on captive transactions and preparation for future vehicles.** The excessive dependence of Korean tier-1 suppliers on Hyundai Motor and Kia (captive transactions) weakens the industry's global competitiveness in future mobility. According to a 2020 survey by the Korea Automobile Manufacturers Association (KAMA), only 39.6% of Korean parts makers are responding to the development and production of future vehicles, and overall 60% of companies are not responding [18].
-
-| Reasons of Non-Responding Companies | Share | Stage of Responding Companies (101 valid responses) | Share |
-|:-----|-----:|:-----|-----:|
-| Current products are sufficient | 59.5% | R&D stage | 31.7% |
-| Do not know how to respond (what to produce, etc.) | 17.6% | Mass production started, not yet profitable | 21.8% |
-| Lack of funds | 10.8% | Prototype stage | 18.8% |
-| Gave up on future vehicles due to the nature of current products and technology | 6.8% | Mass production stage, profitable | 17.8% |
-| Lack of human resources | 5.4% | Developing products or services other than existing ones | 9.9% |
-
-*Table 14. How Korean parts makers are responding to future vehicles*
-
-In Table 14, about 60% of the non-responding companies answered that their current products are sufficient, and even among the responding companies only 17.8% have reached a profitable mass production stage.
+**Dependence on captive transactions and preparation for future vehicles.** The excessive dependence of Korean tier-1 suppliers on Hyundai Motor and Kia (captive transactions) weakens the industry's global competitiveness in future mobility. In a 2020 survey by the Korea Automobile Manufacturers Association (KAMA), only 39.6% of Korean parts makers were responding to the development and production of future vehicles, and about 60% of the non-responding companies answered that their current products were sufficient [14].
 
 ### 1.11 From Autonomous Driving to Connected Automated Driving
 
@@ -404,7 +267,7 @@ A vehicle consists of about 20,000 parts, which can be divided into four systems
 | Body | The body and its parts that carry people and cargo. | Body frame, sunroof, headlamps |
 | Multimedia (electrical/electronic) | Electrical, electronic, and electrical-equipment parts and information devices. | Wiring harness, multimedia devices |
 
-*Table 15. The four systems of a vehicle and their main parts*
+*Table 5. The four systems of a vehicle and their main parts*
 
 Automotive communication belongs to the electrical/electronic system among these, but it is a foundational technology spanning the entire vehicle in that it connects all the controllers of the powertrain, chassis, and body.
 
@@ -441,7 +304,7 @@ flowchart TD
 | Representative technologies | CAN, LIN, FlexRay, automotive Ethernet | WAVE (IEEE 802.11p), C-V2X, cellular |
 | Main purpose | Real-time exchange of control information among in-vehicle controllers | Obtaining information beyond sensor range, cooperative driving, providing services |
 
-*Table 16. Comparison of in-vehicle networks and V2X communication*
+*Table 6. Comparison of in-vehicle networks and V2X communication*
 
 > **Definition:** **CAN (Controller Area Network)** is the serial communication protocol created by Robert Bosch GmbH to connect the controllers in a vehicle, used for real-time control of the powertrain, chassis, and body (Week 3).
 
@@ -516,7 +379,7 @@ Whereas ADAS assists the driver by assessing the driving situation, ABS, ESP, an
 
 ### 2.5 Composition of the In-Vehicle Network
 
-Several protocols with different uses and speeds are used together in an in-vehicle network. The representative ones are CAN, LIN, FlexRay, and automotive Ethernet, and among them CAN is both the most widespread and the most important. The maximum data rate and main use of each protocol are shown in Table 17 [20], [21].
+Several protocols with different uses and speeds are used together in an in-vehicle network. The representative ones are CAN, LIN, FlexRay, and automotive Ethernet, and among them CAN is both the most widespread and the most important. The maximum data rate and main use of each protocol are shown in Table 7 [16], [17].
 
 | Protocol | Maximum Data Rate | Main Use |
 |:-----|:-----|:-----|
@@ -525,13 +388,13 @@ Several protocols with different uses and speeds are used together in an in-vehi
 | FlexRay | 10 Mbit/s | Chassis control and X-by-wire requiring fault tolerance and temporal determinism |
 | Automotive Ethernet | 100 Mbit/s or more | Cameras, infotainment, high-speed backbone |
 
-*Table 17. Major in-vehicle network protocols*
+*Table 7. Major in-vehicle network protocols*
 
 ![Figure 6. An in-vehicle network organized around a gateway](../../images/Week01_p64.png)
 
 *Figure 6. An in-vehicle network organized around a gateway*
 
-Figure 6 is an example of the IVN configuration of a real vehicle [22]. The central gateway connects the different networks. The OBD-II diagnostic port, the cellular module, and, through an Ethernet switch, cameras and ECUs are connected to the gateway. The low-speed CAN bus connects the radio, GPS, infotainment, and telematics, as well as body control ECUs such as door, light, and climate control. The high-speed CAN bus connects safety systems such as ABS, SRS (airbags), and EBA (emergency brake assist) and powertrain ECUs such as engine, transmission, and oil supply control. The domain controller is linked to the gateway by CAN and sits between the low-speed and high-speed CAN buses, and ECUs connected by LIN hang below it as a sub-network. In addition, ECUs are attached to a separate CAN bus and a FlexRay bus that branch from the gateway. In the legend of the figure, CAN-High (red line) and CAN-Low (blue line) denote the high-speed and low-speed CAN buses, respectively. ISO 11898 high-speed CAN and low-speed fault-tolerant CAN both carry signals as the voltage difference between two wires, CAN_H and CAN_L, a principle covered in Week 3.
+Figure 6 is an example of the IVN configuration of a real vehicle [18]. The central gateway connects the different networks. The OBD-II diagnostic port, the cellular module, and, through an Ethernet switch, cameras and ECUs are connected to the gateway. The low-speed CAN bus connects the radio, GPS, infotainment, and telematics, as well as body control ECUs such as door, light, and climate control. The high-speed CAN bus connects safety systems such as ABS, SRS (airbags), and EBA (emergency brake assist) and powertrain ECUs such as engine, transmission, and oil supply control. The domain controller is linked to the gateway by CAN and sits between the low-speed and high-speed CAN buses, and ECUs connected by LIN hang below it as a sub-network. In addition, ECUs are attached to a separate CAN bus and a FlexRay bus that branch from the gateway. In the legend of the figure, CAN-High (red line) and CAN-Low (blue line) denote the high-speed and low-speed CAN buses, respectively. ISO 11898 high-speed CAN and low-speed fault-tolerant CAN both carry signals as the voltage difference between two wires, CAN_H and CAN_L, a principle covered in Week 3.
 
 > **Definition:** A **gateway** is a device that converts and forwards messages between networks with different protocols or speeds.
 
@@ -556,7 +419,7 @@ V2X is divided into four types according to the communication partner.
 | V2P | Vehicle to Pedestrian | Pedestrians' devices | Warning of pedestrians at a crosswalk |
 | V2N | Vehicle to Nomadic device / Network | Personal devices, cellular network and servers | Smartphone integration, remote services |
 
-*Table 18. The four types of V2X communication*
+*Table 8. The four types of V2X communication*
 
 > **Definition:** **V2V (vehicle-to-vehicle)** is V2X communication in which a vehicle exchanges information directly with other vehicles.
 
@@ -566,7 +429,7 @@ V2X is divided into four types according to the communication partner.
 
 > **Definition:** **V2N (vehicle-to-network)** is V2X communication in which a vehicle communicates with servers through the base station and the core network.
 
-> **Note:** The N in V2N is sometimes read as a device that a person carries (nomadic device), but the 3GPP standards use it in the sense of vehicle-to-network [23], and this meaning is the more common one today.
+> **Note:** The N in V2N is sometimes read as a device that a person carries (nomadic device), but the 3GPP standards use it in the sense of vehicle-to-network [19], and this meaning is the more common one today.
 
 ### 3.2 Communication Module Types of Connected Cars: Embedded and Tethered
 
@@ -575,7 +438,7 @@ There are two ways to give a vehicle communication capability.
 - **Embedded:** A communication module is mounted directly in the vehicle. Because the vehicle has its own line, a separate communication fee is charged.
 - **Tethered:** The vehicle connects to a communication device such as a smartphone via Bluetooth or similar and borrows that device's communication function. There is no separate fee for the vehicle.
 
-The trend is for embedded to outnumber tethered. According to Frost & Sullivan, new vehicles with connectivity grew by 14.2%, from 23.3 million in 2016 to 26.6 million in 2017 [24].
+The trend is for embedded to outnumber tethered. According to Frost & Sullivan, new vehicles with connectivity grew by 14.2%, from 23.3 million in 2016 to 26.6 million in 2017 [20].
 
 | Region | Tethered | Embedded (LTE) | Embedded (3G, 2G) | Total |
 |:-----|-----:|-----:|-----:|-----:|
@@ -583,19 +446,19 @@ The trend is for embedded to outnumber tethered. According to Frost & Sullivan, 
 | Europe | 2.5 | 1.0 | 4.3 | 7.8 |
 | China | 1.8 | 0.3 | 4.5 | 6.6 |
 
-*Table 19. Connectivity types of new connected vehicles by region in 2017 (million units)*
+*Table 9. Connectivity types of new connected vehicles by region in 2017 (million units)*
 
-The same source interpreted the regional situation as follows [24]. LTE adoption depends on the decisions of automakers driven by demand. U.S. consumers are willing to pay for safety and security services. In Europe, market diversity slows the rollout of standard services. In Brazil, growth slowed because of economic turmoil.
+The same source interpreted the regional situation as follows [20]. LTE adoption depends on the decisions of automakers driven by demand. U.S. consumers are willing to pay for safety and security services. In Europe, market diversity slows the rollout of standard services. In Brazil, growth slowed because of economic turmoil.
 
 ### 3.3 Connected Car Trends
 
-In 2019, Frost & Sullivan identified the main feature trends of connected cars as the in-vehicle marketplace (e-commerce inside the car), Features on Demand, V2X communication protocols, in-vehicle payments, digital assistants (such as Alexa), and automotive biometrics [25].
+In 2019, Frost & Sullivan identified the main feature trends of connected cars as the in-vehicle marketplace (e-commerce inside the car), Features on Demand, V2X communication protocols, in-vehicle payments, digital assistants (such as Alexa), and automotive biometrics [21].
 
 **Marketplace.** Many automakers are integrating in-vehicle payments. According to a VISA study, purchases made during commutes exceed USD 200 billion, and the average commute lasts 15-60 minutes. As automated driving spreads, in-car advertisements become more likely to turn into purchases. Marketplaces are divided into those that transact directly inside the vehicle and those that use access to the vehicle (for example, trunk delivery). Representative use cases are paying for fuel and parking, ordering and paying for food, booking restaurants and hotels, navigating to the destination, service offers from dealerships, and finding partner brands and offers. To prevent driver distraction, the options are limited; for example, a Starbucks order is chosen only from a few previous orders. Hyundai's Blue Link and Genesis Connected Services have been integrated with Alexa.
 
 > **Definition:** **Features on Demand (FoD)** is a business model in which hardware is installed in the vehicle in advance and the corresponding function is enabled by software when the user pays for it. It comes as one-time purchases or recurring subscriptions.
 
-More than 30 services can be offered as Features on Demand, launched through dealership retrofits or OTA. Tesla currently offers one-time purchases, and recurring purchases were expected to become available in the longer term. Examples by category are shown in Table 20 [25].
+More than 30 services can be offered as Features on Demand, launched through dealership retrofits or OTA. Tesla currently offers one-time purchases, and recurring purchases were expected to become available in the longer term. Examples by category are shown in Table 10 [21].
 
 | Category | Examples of Features on Demand |
 |:-----|:-----|
@@ -607,11 +470,11 @@ More than 30 services can be offered as Features on Demand, launched through dea
 | Value adds | On-demand insurance, two free feature upgrades every year |
 | Smart interiors and exteriors | Personalized lighting, fragrance, and climate, projectors and on-demand screens, user interface skins, seat recline and movie mode, premium audio, automatic climate adjustment, panoramic roof, additional storage, trunk deliveries |
 
-*Table 20. Categories and examples of Features on Demand*
+*Table 10. Categories and examples of Features on Demand*
 
-**V2X players.** In the C-V2X camp, adoption of C-V2X became evident as partnerships between companies increased, and system integrators released products supporting both DSRC and C-V2X. Keysight offered C-V2X test equipment that can be extended to 5G, and 5GAA announced at CES 2019 a plan to put 5G C-V2X on the road by 2020. Ford announced that all its new models would carry C-V2X from 2022 and ran a pilot in China, and Lexus tested 4G C-V2X on the RX 450h F Sport with the Australian government and Telstra. LG Innotek and Quectel released C-V2X modules based on the Qualcomm 9150 chipset, and Danlaw released an on-board unit (OBU) and roadside unit (RSU) based on the same chipset. Qorvo presented at CES 2019 a module supporting both C-V2X and DSRC, Autotalks a chipset supporting both, Continental a hybrid V2X supporting both C-V2X and DSRC over 4G and 5G networks, and Savari the StreetWAVE 2000 supporting both. As 5G commercialization progressed, C-V2X was preferred, and apart from Toyota and GM, DSRC took a back seat for lack of regulatory support [25].
+**V2X players.** In the C-V2X camp, adoption of C-V2X became evident as partnerships between companies increased, and system integrators released products supporting both DSRC and C-V2X. Keysight offered C-V2X test equipment that can be extended to 5G, and 5GAA announced at CES 2019 a plan to put 5G C-V2X on the road by 2020. Ford announced that all its new models would carry C-V2X from 2022 and ran a pilot in China, and Lexus tested 4G C-V2X on the RX 450h F Sport with the Australian government and Telstra. LG Innotek and Quectel released C-V2X modules based on the Qualcomm 9150 chipset, and Danlaw released an on-board unit (OBU) and roadside unit (RSU) based on the same chipset. Qorvo presented at CES 2019 a module supporting both C-V2X and DSRC, Autotalks a chipset supporting both, Continental a hybrid V2X supporting both C-V2X and DSRC over 4G and 5G networks, and Savari the StreetWAVE 2000 supporting both. As 5G commercialization progressed, C-V2X was preferred, and apart from Toyota and GM, DSRC took a back seat for lack of regulatory support [21].
 
-**Regional trends.** Most regions favored C-V2X, and because 5G was not yet in full swing, commercial launches in 2019 began with LTE [25].
+**Regional trends.** Most regions favored C-V2X, and because 5G was not yet in full swing, commercial launches in 2019 began with LTE [21].
 
 | Region | Trend |
 |:-----|:-----|
@@ -620,9 +483,9 @@ More than 30 services can be offered as Features on Demand, launched through dea
 | China | The Ministry of Industry and Information Technology (MIIT) designated 5,905-5,925 MHz as an experimental band, and Qualcomm partnered with automakers on LTE C-V2X. |
 | Japan | V2X standardization was government-led, and 5.8 GHz DSRC was deployed. The ITS Connect and ITS Japan consortia led V2V and V2I safety applications. |
 
-*Table 21. V2X trends by region*
+*Table 11. V2X trends by region*
 
-> **Note:** Japan's ITS Connect is a safe driving support system using V2V and V2I communication in the 760 MHz band, which Toyota began applying to production vehicles with the Crown launched in October 2015 [26]. In Japan, 5.8 GHz DSRC is used mainly for electronic toll collection (ETC) and road information services.
+> **Note:** Japan's ITS Connect is a safe driving support system using V2V and V2I communication in the 760 MHz band, which Toyota began applying to production vehicles with the Crown launched in October 2015 [22]. In Japan, 5.8 GHz DSRC is used mainly for electronic toll collection (ETC) and road information services.
 
 ### 3.4 Why Connected Automated Driving Is Needed
 
@@ -640,7 +503,7 @@ Combining wireless communication with autonomous vehicles brings the following b
 | Convenience (throughput is critical) | Infotainment | Mobile office, mobile internet, remote vehicle management |
 | Convenience (throughput is critical) | Autonomous driving service support | Automatic map updates, remote autonomous driving software updates, remote vehicle operation, unmanned delivery, insurance, valet parking |
 
-*Table 22. Classification of connected automated driving services*
+*Table 12. Classification of connected automated driving services*
 
 Safety services and convenience services place different demands on communication. Safety services must deliver small data within a fixed time (for example, 10 ms) without fail, so latency is critical. Convenience services must deliver large data such as video and internet content quickly, so throughput is critical.
 
@@ -702,7 +565,7 @@ There are three representative V2X communication standards for vehicles.
 | WAVE | A low-latency, free technology specialized for vehicle safety services. | Infrastructure must be installed, and throughput is low. |
 | C-V2X | Enables communication among things (IoT) and high-speed transmission. 5G C-V2X can achieve low latency. | It is built around the mobile communication industry, and its service cost structure depends on mobile network operators. |
 
-*Table 23. Advantages and disadvantages of V2X communication methods for vehicles*
+*Table 13. Advantages and disadvantages of V2X communication methods for vehicles*
 
 > **Definition:** The **IEEE (Institute of Electrical and Electronics Engineers)** is the institute based in the United States that makes communication standards such as Wi-Fi.
 
@@ -727,23 +590,23 @@ The difference between WAVE and C-V2X stems from the standards they started from
 | Lead ministry | Ministry of Land, Infrastructure and Transport | Ministry of Science and ICT | Ministry of Science and ICT |
 | Lead industry | Transport and automotive industries | Mobile communication industry | Mobile communication industry |
 
-*Table 24. Comparison of WAVE, C-V2X, and cellular methods (Korean context)*
+*Table 14. Comparison of WAVE, C-V2X, and cellular methods (Korean context)*
 
-In Table 24, the cellular method cannot perform V2V because all data must pass through the base station. WAVE and C-V2X allow devices to communicate directly with each other without a base station.
+In Table 14, the cellular method cannot perform V2V because all data must pass through the base station. WAVE and C-V2X allow devices to communicate directly with each other without a base station.
 
 ![Figure 9. The two communication interfaces of C-V2X, Uu and PC5](../../images/Week01_p84.png)
 
 *Figure 9. The two communication interfaces of C-V2X, Uu and PC5*
 
-As in Figure 9, C-V2X has two communication interfaces. Uu is the ordinary cellular link in which the vehicle communicates with a base station, used for V2N connections to cloud computing or edge computing servers beyond the base station. PC5 is the link in which devices communicate directly with each other without passing through a base station (the sidelink), used for V2V, V2I, and V2P. PC5 direct communication can operate even where there is no cellular network coverage [27].
+As in Figure 9, C-V2X has two communication interfaces. Uu is the ordinary cellular link in which the vehicle communicates with a base station, used for V2N connections to cloud computing or edge computing servers beyond the base station. PC5 is the link in which devices communicate directly with each other without passing through a base station (the sidelink), used for V2V, V2I, and V2P. PC5 direct communication can operate even where there is no cellular network coverage [23].
 
 > **Definition:** **Uu** is the radio interface between a device and a base station in C-V2X.
 
 > **Definition:** **PC5** is the direct interface between devices without a base station (the sidelink) in C-V2X.
 
-> **Note:** Table 24 classifies C-V2X as paid because it reflects services that use Uu and the business structure in which mobile network operators build the infrastructure. PC5 direct communication does not pass through a base station, so the communication itself may incur no mobile network charges.
+> **Note:** Table 14 classifies C-V2X as paid because it reflects services that use Uu and the business structure in which mobile network operators build the infrastructure. PC5 direct communication does not pass through a base station, so the communication itself may incur no mobile network charges.
 
-In 2019, Frost & Sullivan summarized the landscape of V2X protocols as follows [25].
+In 2019, Frost & Sullivan summarized the landscape of V2X protocols as follows [21].
 
 | Item | C-V2X | DSRC | Hybrid |
 |:-----|:-----|:-----|:-----|
@@ -752,15 +615,15 @@ In 2019, Frost & Sullivan summarized the landscape of V2X protocols as follows [
 | Suppliers | Qualcomm, Quectel, Keysight, LG Innotek | Qualcomm, Savari | Autotalks, Qorvo |
 | When | Ready in 2019-2020, regulatory support required | Deployed as early as 2019 after trials | Hybrid chips introduced in 2019 |
 
-*Table 25. Participants and timing by V2X protocol*
+*Table 15. Participants and timing by V2X protocol*
 
 Direct C-V2X communication (PC5) and WAVE (DSRC) both use the 5.9 GHz band (Japan is an exception, using ITS Connect in the 760 MHz band and 5.8 GHz DSRC). The same source judged C-V2X more promising than DSRC and expected cellular companies to benefit whichever is adopted. Since both methods can technically implement vehicle safety communication, what actually decides the choice is less a technical question than a policy question of spectrum allocation, who invests in infrastructure, and industrial interests.
 
 ### 3.7 Connected Car Policies Abroad
 
-**United States.** In November 2020 the U.S. Federal Communications Commission (FCC) adopted rules repurposing the 75 MHz of the 5.9 GHz band (5.850-5.925 GHz), and the rules took effect in July 2021. The lower 45 MHz was moved to unlicensed (Wi-Fi) use, the upper 30 MHz of the ITS spectrum (5.895-5.925 GHz) was kept for C-V2X, and WAVE technology was excluded from the use of the ITS spectrum [28]. In November 2024 the FCC finalized the detailed operating rules for C-V2X and set a transition period for phasing out DSRC [29].
+**United States.** In November 2020 the U.S. Federal Communications Commission (FCC) adopted rules repurposing the 75 MHz of the 5.9 GHz band (5.850-5.925 GHz), and the rules took effect in July 2021. The lower 45 MHz was moved to unlicensed (Wi-Fi) use, the upper 30 MHz of the ITS spectrum (5.895-5.925 GHz) was kept for C-V2X, and WAVE technology was excluded from the use of the ITS spectrum [24]. In November 2024 the FCC finalized the detailed operating rules for C-V2X and set a transition period for phasing out DSRC [25].
 
-Before that, the United States had tried to mandate WAVE-based connected cars. In 2014 the National Highway Traffic Safety Administration (NHTSA) issued an advance notice for Federal Motor Vehicle Safety Standard FMVSS No. 150 (49 CFR Part 571), which would require V2X communication modules in passenger cars and light trucks, and in January 2017 it published a notice of proposed rulemaking (NPRM). However, it was halted when policy changed under the Trump administration, and policy changed again under the Biden administration. In November 2023 NHTSA formally withdrew the proposed rule, citing the emergence of a new V2V communication protocol and the FCC's changes to the 5.9 GHz rules [30].
+Before that, the United States had tried to mandate WAVE-based connected cars. In 2014 the National Highway Traffic Safety Administration (NHTSA) issued an advance notice for Federal Motor Vehicle Safety Standard FMVSS No. 150 (49 CFR Part 571), which would require V2X communication modules in passenger cars and light trucks, and in January 2017 it published a notice of proposed rulemaking (NPRM). However, it was halted when policy changed under the Trump administration, and policy changed again under the Biden administration. In November 2023 NHTSA formally withdrew the proposed rule, citing the emergence of a new V2V communication protocol and the FCC's changes to the 5.9 GHz rules [26].
 
 | Date | U.S. DOT Connected Vehicle Milestones (plan as of 2015) |
 |:-----|:-----|
@@ -771,9 +634,9 @@ Before that, the United States had tried to mandate WAVE-based connected cars. I
 | End of 2015 | The V2V NPRM is sent to interagency review |
 | 2017 | New cars with connected vehicle technology expected |
 
-*Table 26. U.S. connected automated driving milestones (2015 plan)*
+*Table 16. U.S. connected automated driving milestones (2015 plan)*
 
-**Europe.** In March 2019 the European Commission adopted a delegated regulation as the legal basis for promoting C-ITS deployment on European roads, but it was rejected after the Council of the EU objected in July 2019 [31]. The spectrum implementing decision of October 2020 widened the safety-related ITS band from 5.875-5.905 GHz to 5.875-5.935 GHz without naming a technology, and described ITS-G5 and LTE-V2X as two competing technologies [32].
+**Europe.** In March 2019 the European Commission adopted a delegated regulation as the legal basis for promoting C-ITS deployment on European roads, but it was rejected after the Council of the EU objected in July 2019 [27]. The spectrum implementing decision of October 2020 widened the safety-related ITS band from 5.875-5.905 GHz to 5.875-5.935 GHz without naming a technology, and described ITS-G5 and LTE-V2X as two competing technologies [28].
 
 > **Definition:** **ITS-G5** is the European vehicle communication standard defined by the European standards body ETSI on the basis of IEEE 802.11p. It belongs to the same family of technology as WAVE in the United States.
 
@@ -781,7 +644,7 @@ Before that, the United States had tried to mandate WAVE-based connected cars. I
 
 ### 3.8 Connected Car Policy in Korea
 
-In 2016 Korea allocated 70 MHz of the 5.9 GHz band (5.855-5.925 GHz) for ITS use but did not specify the communication method [33]. The C-ITS infrastructure plan included in the social overhead capital (SOC) digitalization projects of the Korean New Deal in July 2020 announced that C-ITS would be installed on 2,085 km, half of the national expressways, by 2022, and on the entire 4,075 km by 2025 [34].
+In 2016 Korea allocated 70 MHz of the 5.9 GHz band (5.855-5.925 GHz) for ITS use but did not specify the communication method [29]. The C-ITS infrastructure plan included in the social overhead capital (SOC) digitalization projects of the Korean New Deal in July 2020 announced that C-ITS would be installed on 2,085 km, half of the national expressways, by 2022, and on the entire 4,075 km by 2025 [30].
 
 The procedure for deciding the communication method was planned as follows.
 
@@ -790,13 +653,13 @@ The procedure for deciding the communication method was planned as follows.
 3. **Selection:** After the LTE-V2X demonstration, a dual-mode pilot project using both WAVE and LTE-V2X (a 2,000 km section) compares performance in 2023, and then a single V2X communication method is selected.
 4. **Deployment:** From 2024, the main C-ITS infrastructure deployment project proceeds based on the selected method.
 
-> **Note:** For the pilot projects of the two methods, in March 2022 the lower 20 MHz of the 70 MHz was assigned to LTE-V2X and the upper 30 MHz to WAVE, with the 20 MHz between them kept as a guard band to prevent interference between the two technologies [33]. Then, in December 2023, the Ministry of Science and ICT and the Ministry of Land, Infrastructure and Transport, following the recommendation of an expert committee, chose LTE-V2X as the single communication method for C-ITS and announced follow-up measures such as revising the technical standards [35].
+> **Note:** For the pilot projects of the two methods, in March 2022 the lower 20 MHz of the 70 MHz was assigned to LTE-V2X and the upper 30 MHz to WAVE, with the 20 MHz between them kept as a guard band to prevent interference between the two technologies [29]. Then, in December 2023, the Ministry of Science and ICT and the Ministry of Land, Infrastructure and Transport, following the recommendation of an expert committee, chose LTE-V2X as the single communication method for C-ITS and announced follow-up measures such as revising the technical standards [31].
 
 ![Figure 10. Components of Korean C-ITS and the pilot operation section](../../images/Week01_p89.png)
 
 *Figure 10. Components of Korean C-ITS and the pilot operation section*
 
-The left of Figure 10 shows the C-ITS components installed on the road, and the right is a map of the C-ITS pilot operation section and the points where terminals were installed. The meanings of the components are given in Table 27.
+The left of Figure 10 shows the C-ITS components installed on the road, and the right is a map of the C-ITS pilot operation section and the points where terminals were installed. The meanings of the components are given in Table 17.
 
 | Abbreviation | Name | Role |
 |:-----|:-----|:-----|
@@ -809,7 +672,7 @@ The left of Figure 10 shows the C-ITS components installed on the road, and the 
 | LCS | Lane control system | Showing whether each lane is open |
 | VMS | Variable message sign | Displaying traffic information to drivers |
 
-*Table 27. Components of Korean C-ITS*
+*Table 17. Components of Korean C-ITS*
 
 ### 3.9 Cooperative Automated Driving: C-ITS and Autonomous Driving
 
@@ -856,7 +719,7 @@ Connect each situation with the concept that serves as the basis for judgment.
 | The vehicle's remote services work only when a smartphone is connected. | **Tethered method.** The vehicle has no communication module and borrows the smartphone's communication function. |
 | An engine parts supplier's sales fall due to the shift to electric vehicles. | **Restructuring of the supply chain.** Electric vehicles need no engine parts, so the number of parts falls by about 45%. |
 
-*Table 28. Concepts to connect to each situation and the reasons*
+*Table 18. Concepts to connect to each situation and the reasons*
 
 **True/False Check:**
 
@@ -986,26 +849,22 @@ Connect each situation with the concept that serves as the basis for judgment.
 10. 한국자동차연구원, 세계 자동차 판매와 생산 현황 자료, 2022년 1월.
 11. 관계부처 합동, "제조업 활력 회복 및 혁신 전략," 2018.
 12. 관계부처 합동, "미래자동차 산업 발전 전략," 2019.
-13. 이데일리, 산업별 고용 현황 보도(2018년 통계청 자료 인용), 2020.
-14. Automotive News, "Top 100 global suppliers," June 2021.
-15. VICS Center, VICS 단말 출하 대수(2020년 말 기준). https://www.vics.or.jp
-16. KPMG International, *2020 Autonomous Vehicles Readiness Index*, 2020.
-17. Navigant Research (Guidehouse Insights), *Leaderboard: Automated Driving Vehicles*, 2020.
-18. 한국자동차산업협회(KAMA), 자동차 산업 현황과 부품 업계 미래차 대응 실태 조사, 2020.
-19. 일본자동차부품공업회(JAPIA), 내연기관차와 전기차의 부품 수 비교 자료.
-20. N. Navet, Y. Song, F. Simonot-Lion, and C. Wilwert, "Trends in automotive communication systems," *Proceedings of the IEEE*, vol. 93, no. 6, pp. 1204-1223, 2005.
-21. IEEE Std 802.3bw-2015, *Physical Layer Specifications and Management Parameters for 100 Mb/s Operation over a Single Balanced Twisted Pair Cable (100BASE-T1)*, 2015.
-22. H. Zhang, X. Meng, X. Zhang, and Z. Liu, "CANsec: A practical in-vehicle controller area network security evaluation tool," *Sensors*, vol. 20, no. 17, art. 4900, 2020.
-23. 3GPP TS 22.185, *Service requirements for V2X services*, Release 14, 2017.
-24. Frost & Sullivan, *Global Connected Car Market Outlook, 2017*, 2017.
-25. Frost & Sullivan, *Global Connected Car Market Outlook, 2019*, 2019.
-26. Toyota Motor Corporation, "Toyota bringing advanced ITS technology to mass-market models," news release, Sep. 30, 2015. https://global.toyota/en/detail/9676551
-27. 3GPP TS 23.285, *Architecture enhancements for V2X services*, Release 14, 2017.
-28. Federal Communications Commission, *Use of the 5.850-5.925 GHz Band*, First Report and Order, FCC 20-164, ET Docket No. 19-138, Nov. 2020.
-29. Federal Communications Commission, *Use of the 5.850-5.925 GHz Band*, Second Report and Order, FCC 24-123, ET Docket No. 19-138, Nov. 2024.
-30. NHTSA, "Federal Motor Vehicle Safety Standards; V2V Communications," withdrawal of notice of proposed rulemaking, *Federal Register*, vol. 88, no. 222, pp. 80685-80686, Nov. 20, 2023.
-31. European Parliament, "2019/2651(DEA): Deployment and operational use of cooperative intelligent transport systems," Legislative Observatory. https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2019/2651(DEA)
-32. European Commission, "Commission Implementing Decision (EU) 2020/1426 of 7 October 2020 on the harmonised use of radio spectrum in the 5 875-5 935 MHz frequency band for safety-related applications of intelligent transport systems (ITS) and repealing Decision 2008/671/EC," *Official Journal of the European Union*, L 328, p. 19, Oct. 9, 2020.
-33. 과학기술정보통신부, 국토교통부, "자율주행 시대를 앞당기기 위해 과기정통부와 국토부 맞손," 보도자료, 2022년 3월 16일.
-34. 관계부처 합동, "한국판 뉴딜 종합계획," 2020년 7월.
-35. 김병욱, "정부, 지능형 교통체계 통신방식 'LTE-V2X'로 통합 추진," *뉴데일리*, 2023년 12월 12일.
+13. Automotive News, "Top 100 global suppliers," June 2021.
+14. 한국자동차산업협회(KAMA), 자동차 산업 현황과 부품 업계 미래차 대응 실태 조사, 2020.
+15. 일본자동차부품공업회(JAPIA), 내연기관차와 전기차의 부품 수 비교 자료.
+16. N. Navet, Y. Song, F. Simonot-Lion, and C. Wilwert, "Trends in automotive communication systems," *Proceedings of the IEEE*, vol. 93, no. 6, pp. 1204-1223, 2005.
+17. IEEE Std 802.3bw-2015, *Physical Layer Specifications and Management Parameters for 100 Mb/s Operation over a Single Balanced Twisted Pair Cable (100BASE-T1)*, 2015.
+18. H. Zhang, X. Meng, X. Zhang, and Z. Liu, "CANsec: A practical in-vehicle controller area network security evaluation tool," *Sensors*, vol. 20, no. 17, art. 4900, 2020.
+19. 3GPP TS 22.185, *Service requirements for V2X services*, Release 14, 2017.
+20. Frost & Sullivan, *Global Connected Car Market Outlook, 2017*, 2017.
+21. Frost & Sullivan, *Global Connected Car Market Outlook, 2019*, 2019.
+22. Toyota Motor Corporation, "Toyota bringing advanced ITS technology to mass-market models," news release, Sep. 30, 2015. https://global.toyota/en/detail/9676551
+23. 3GPP TS 23.285, *Architecture enhancements for V2X services*, Release 14, 2017.
+24. Federal Communications Commission, *Use of the 5.850-5.925 GHz Band*, First Report and Order, FCC 20-164, ET Docket No. 19-138, Nov. 2020.
+25. Federal Communications Commission, *Use of the 5.850-5.925 GHz Band*, Second Report and Order, FCC 24-123, ET Docket No. 19-138, Nov. 2024.
+26. NHTSA, "Federal Motor Vehicle Safety Standards; V2V Communications," withdrawal of notice of proposed rulemaking, *Federal Register*, vol. 88, no. 222, pp. 80685-80686, Nov. 20, 2023.
+27. European Parliament, "2019/2651(DEA): Deployment and operational use of cooperative intelligent transport systems," Legislative Observatory. https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2019/2651(DEA)
+28. European Commission, "Commission Implementing Decision (EU) 2020/1426 of 7 October 2020 on the harmonised use of radio spectrum in the 5 875-5 935 MHz frequency band for safety-related applications of intelligent transport systems (ITS) and repealing Decision 2008/671/EC," *Official Journal of the European Union*, L 328, p. 19, Oct. 9, 2020.
+29. 과학기술정보통신부, 국토교통부, "자율주행 시대를 앞당기기 위해 과기정통부와 국토부 맞손," 보도자료, 2022년 3월 16일.
+30. 관계부처 합동, "한국판 뉴딜 종합계획," 2020년 7월.
+31. 김병욱, "정부, 지능형 교통체계 통신방식 'LTE-V2X'로 통합 추진," *뉴데일리*, 2023년 12월 12일.

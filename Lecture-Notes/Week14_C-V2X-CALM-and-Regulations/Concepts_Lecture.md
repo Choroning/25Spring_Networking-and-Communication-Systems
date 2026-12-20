@@ -2,14 +2,14 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-12-16
+> **Last Updated:** 2026-12-20
 
 > **Learning Objectives:**
 > 1. Explain the evolution of mobile communication generations and the 3GPP standardization procedure, and compare the three 5G service categories and key performance indicators with those of 4G
 > 2. Explain the differences between ProSe, the sidelink (PC5), and the Uu interface, and the D2D resource allocation methods (scheduled mode and autonomous mode)
 > 3. Explain the operation scenarios of LTE-V2X and NR-V2X, the two C-V2X transmission modes, and their evolution across releases, and compare C-V2X with IEEE 802.11p
 > 4. Explain the goals of CALM and the layers, entities, nodes, and interfaces of the ITS station reference architecture
-> 5. Explain the roles of the CALM-related ISO standards (ISO 21218, ISO/TS 16460, FNTP, FSAP, ISO 24102) and interpret the fields of an LM NPDU
+> 5. Explain the roles of the CALM-related ISO standards (ISO 21218, ISO/TS 16460, FNTP, FSAP, ISO 24102) and interpret the header structure of an LM NPDU
 > 6. Explain the difference between regulations and standards, UN/ECE WP.29 and UN R155 and R156, Korea's regulatory improvement tasks for autonomous driving, and national V2X deployment policies
 
 ---
@@ -812,76 +812,17 @@ In Figure 34, one communication interface (CI) of the access layer consists, fro
 
 ISO/TS 16460:2016 (Intelligent transport systems - Communications access for land mobiles (CALM) - Communications protocol messages for global usage) is a technical specification that lets the American IEEE WAVE and the ISO CALM exchange the same radio messages [28].
 
-The concept and contents of ISO/TS 16460 are as follows.
-
-- **Concept:** It harmonizes FNTP with WSMP and FSAP with WSA. In this way it supports both IEEE WAVE and ETSI ITS, and it supports a private service channel.
-- **Contents:** It defines message formats, the Localized Message (LM), the Service Advertisement Message (SAM), and the Service Response Message (SRM).
+ISO/TS 16460 harmonizes ISO's FNTP with IEEE's WSMP and ISO's FSAP with IEEE's WSA, so that WAVE devices and ITS stations share IEEE 1609.2 security, the formats of the service advertisement and response messages (SAM, SRM), and the format of the localized message (LM) as common protocol elements. As a result, over-the-air interoperability between the two kinds of devices is guaranteed in the selected operating modes, and the extended operating modes used by FSAP and FNTP can be activated without breaking the binary backward compatibility of IEEE 1609.3.
 
 > **Definition:** **FSAP (Fast Service Advertisement Protocol)** is the protocol, defined by ISO 22418, that quickly advertises ITS services in an area.
 
-![Figure 35. Common protocol elements shared by WAVE devices and ITS stations](../../images/Week14_p83.png)
-
-*Figure 35. Common protocol elements shared by WAVE devices and ITS stations*
-
-The left of Figure 35 shows the standards of a WAVE device (IEEE 1609.0 architecture, WSA and WSMP of IEEE 1609.3, IEEE 1609.4 and IEEE 802.11), and the right shows the standards of an ITS station (ISO 21217 architecture, FSAP, FNTP, M5 of ISO 21215). Because both sides use the common protocol elements in the middle (IEEE 1609.2 security and the SAM/SRM format and LM format of ISO 16460), over-the-air interoperability is guaranteed for selected modes of operation. The enhanced modes of operation defined in ISO 16460 and used by FSAP and FNTP can be activated without breaking the binary backward compatibility of IEEE 1609.3.
-
 > **Definition:** An **NPDU (network protocol data unit)** is the data unit exchanged by the network layer.
 
-The general format of the LM NPDU defined by ISO/TS 16460 is shown in Figure 36.
-
-```text
-LM NPDU
-├─ N-Header
-│   ├─ Subtype ..................... 4 bits
-│   ├─ N-Extensions flag ........... 1 bit
-│   ├─ Version ..................... 3 bits
-│   ├─ (depends on Subtype) ........ variable
-│   └─ N-Extensions ................ variable
-├─ T-Header
-│   ├─ TPID
-│   │   ├─ Feature selector ........ 7 bits
-│   │   └─ T-Extensions flag ....... 1 bit
-│   ├─ (depends on TPID) ........... variable
-│   ├─ T-Extensions ................ variable
-│   └─ Length of User Data ......... 1-2 octets
-└─ Body
-    └─ User Data ................... variable
-```
-
-*Figure 36. General format of the LM NPDU*
-
-The LM NPDU consists of a network header (N-Header), a transport header (T-Header), and a body. The first three fields of the N-Header take $4 + 1 + 3 = 8$ bits, exactly one octet, and the TPID (Transport Protocol Identifier) of the T-Header also takes $7 + 1 = 8$ bits, one octet. If an extensions flag is 1, extension fields follow; if it is 0, they are omitted. Depending on the value of the subtype or TPID, the fields needed for that feature follow, and finally the length of the user data (1-2 octets) and the user data come.
+An LM NPDU consists of a network header (N-Header), a transport header (T-Header), and a body. The N-Header starts with the Subtype (4 bits), which selects the networking function, the N-Extensions flag (1 bit), which tells whether extension fields follow, and the Version (3 bits), so the first three fields take $4 + 1 + 3 = 8$ bits, exactly one octet, and the TPID of the T-Header is also one octet, made of the feature selector (7 bits), which selects the transport function, and the T-Extensions flag (1 bit). After them come the fields needed for the subtype or TPID, the length of the user data (1-2 octets), and the user data. The values that IEEE 1609.3-2016 defines as mandatory are Subtype 0 (null networking) and feature selector 0 (information dissemination), and the WSMP-N-Header and WSMP-T-Header of Week 13 Section 3.9 have the same structure.
 
 > **Definition:** An **octet** is 8 bits; because the size of a byte can differ between systems, communication specifications use this word instead of byte.
 
-The subtype field selects the networking feature. For every value, N-Extensions follow when the N-Extensions flag is 1 and are absent when it is 0.
-
-| Subtype | Networking feature | Remark |
-|:-----|:-----|:-----|
-| 0 | Null networking | Mandatory feature specified in IEEE 1609.3-2016 |
-| 1 | ITS station-internal forwarding | |
-| 2 | N-hop forwarding | |
-| 3 | Geo-forwarding | Reserved. Not specified in this version |
-| 4-7 | Reserved for ISO | Allows for 4 further networking features |
-| 8-15 | Reserved for IEEE | Allows for 8 further networking features |
-
-*Table 24. Subtype values of the LM NPDU*
-
-The feature selector of the TPID selects the transport feature. The T-Extensions flag and T-Extensions are related in the same way.
-
-| Feature selector | Transport feature | Remark |
-|:-----|:-----|:-----|
-| 0 | Information dissemination | Mandatory feature specified in IEEE 1609.3-2016 |
-| 1 | General session mode | |
-| 2 | LPP mode | |
-| 3-10 | Reserved for ISO | Allows for 8 further transport features |
-| 11-127 | Reserved for IEEE | Allows for 117 further transport features |
-
-*Table 25. TPID values of the LM NPDU*
-
-The value ranges in the two tables match the bit widths of the fields. The 4-bit subtype has $2^4 = 16$ values (4 defined, 4 reserved for ISO, and 8 reserved for IEEE), and the 7-bit feature selector has $2^7 = 128$ values (3 defined, 8 reserved for ISO, and 117 reserved for IEEE).
-
-For example, assuming that the fields are filled in the order of Figure 36 starting from the most significant bit of the first octet, the first octet of a header with Subtype 2 (N-hop forwarding), N-Extensions flag 1, and Version 3 is as follows.
+For example, assuming that the fields are filled in the order above starting from the most significant bit of the first octet, the first octet of a header with Subtype 2 (N-hop forwarding), N-Extensions flag 1, and Version 3 is as follows.
 
 ```math
 \underbrace{0010}_{\text{Subtype}=2}\ \underbrace{1}_{\text{flag}}\ \underbrace{011}_{\text{Version}=3} = 00101011_2 = \text{0x2B}
@@ -889,25 +830,11 @@ For example, assuming that the fields are filled in the order of Figure 36 start
 
 ### 2.11 FNTP and FSAP
 
-FNTP (Fast Networking & Transport Layer Protocol) is the protocol defined by ISO 29281-1 (Intelligent transport systems - Localized communications - Part 1: Fast networking & transport layer protocol (FNTP)) [29].
+FNTP (Fast Networking & Transport Layer Protocol) is a protocol defined by ISO 29281-1 for short-range localized communications that does not use IP (non-IP) [29]. In the ITS-S access layer it is identified by the EtherType (Week 13 Section 3.10) value 0x8950, and because it omits procedures such as the IP header, address translation, and route discovery, its header is short and processing is fast. In exchange, it is not directly connected to the IP Internet, so it is used for short, time-critical messages with nearby stations. It is the ISO protocol with the same purpose as WAVE's WSMP, and the ISO/TS 16460 of Section 2.10 harmonizes the two protocols.
 
-- **Concept:** FNTP is a non-IP protocol and a protocol for nearby localized communications. At the ITS-S access layer it is identified by the EtherType (Section 3.10 of Week 13) value 0x8950.
-- **Contents:** It defines the protocol elements (SAPs, FNTP NPDU), general protocol procedures (port management, forwarding tables, and so on), the procedure for transmitting packets, and the procedure for receiving packets.
-
-FNTP omits procedures such as the IP header, address resolution, and route discovery, so its header is short and its processing fast. In exchange, it does not connect directly to the IP Internet, so it is used for short, time-critical messages to nearby stations. It can be seen as the ISO protocol with the same purpose as WSMP in WAVE, and ISO/TS 16460 in Section 2.10 harmonizes the two protocols.
-
-FSAP is the protocol defined by ISO 22418 [30].
-
-- **Concept:** It supports locally advertising ITS services that are uniquely identified by an ITS application identifier (ITS-AID).
-- **Contents:** It defines the formats of the FSAM (fast service advertisement message) and FSRM (fast service response message), three types of application session, and the protocol procedures including the FSAP communication handler and the FSAP manager. The FSAM with which FSAP advertises services corresponds to the WSA (WAVE Service Advertisement) of WAVE seen in Week 13.
+FSAP is the protocol defined by ISO 22418 that supports advertising in an area ITS services uniquely identified by an ITS application identifier (ITS-AID) [30]. The FSAM (fast service advertisement message), with which FSAP advertises a service, corresponds to the WSA of WAVE seen in Week 13, and the reply to it is the FSRM (fast service response message). The functions of FSAP are divided among the FSAP manager in the management entity, the FSAP communication handler in the facilities layer, and the FSAP security support in the security entity, and messages are carried through FNTP in the networking and transport layer and ITS-M5 in the access layer.
 
 > **Definition:** The **ITS-AID (ITS Application Identifier)** is a number that identifies an ITS application, using the same numbering system as the PSID of IEEE WAVE.
-
-![Figure 37. FSAP reference architecture](../../images/Week14_p88.png)
-
-*Figure 37. FSAP reference architecture*
-
-In Figure 37, the functions of FSAP are spread over several entities. The FSAP manager in the management entity uses protocol stack selection and station-internal management communications, the FSAP communication handler in the facilities layer builds and parses messages, and the FSAP security support in the security entity protects them. Messages are carried by FNTP in the networking & transport layer and ITS-M5 in the access layer.
 
 ### 2.12 ITS Station Management Standards: ISO 24102
 
@@ -919,22 +846,7 @@ An example in which cross-CI prioritization is needed is a vehicle equipped with
 
 Of the remaining parts, Part 2 (ISO 24102-2) specifies the functions by which another station remotely manages the information and software of an ITS-SCU; Part 3 (ISO 24102-3) specifies the service access points (SAPs) where the management and security entities meet each layer, and their service primitives (Section 2.5 of Week 13); and Part 4 (ISO 24102-4) specifies how management entities in different ITS-SCUs of the same station communicate over the station-internal network.
 
-![Figure 38. ITS station reference architecture with named interfaces](../../images/Week14_p97.png)
-
-*Figure 38. ITS station reference architecture with named interfaces*
-
-As in Figure 38, interface names are formed by joining the initials of the two connected elements.
-
-| Interface | The two elements it connects |
-|:-----|:-----|
-| MA, MF, MN, MI | Management entity (M) and applications (A), facilities (F), networking & transport (N), access (I) |
-| SA, SF, SN, SI | Security entity (S) and applications (A), facilities (F), networking & transport (N), access (I) |
-| MS | Management entity (M) and security entity (S) |
-| FA | Facilities layer (F) and applications (A) |
-| NF | Networking & transport layer (N) and facilities layer (F) |
-| IN | Access layer (I) and networking & transport layer (N) |
-
-*Table 26. Interface names of the ITS station reference architecture*
+Interface names are formed by joining the initials of the two connected elements. The management entity (M) and the security entity (S) meet the application (A), facilities (F), networking and transport (N), and access (I) layers through MA, MF, MN, MI and SA, SF, SN, SI respectively, the two entities meet through MS, and the layers meet through FA, NF, and IN.
 
 ### 2.13 Path and Flow Management: ISO 24102-6
 
@@ -945,21 +857,13 @@ ISO 24102-6 (path and flow management) defines the functions that decide which o
 
 > **Definition:** An **ITS-S path** is the route that a packet sent by an ITS station travels from its source to its destination.
 
-![Figure 39. Architecture of communication profile and path selection](../../images/Week14_p98.png)
-
-*Figure 39. Architecture of communication profile and path selection*
-
-In Figure 39, the communication profile selection and path selection functions inside the ITS-S management entity take three inputs: the ITS-S application requirements and objectives on the left (for example, tolerable latency, required data rate, and cost), the communication protocol status on the right (the link status reported by the protocols of each layer through the MF, MN, and MI SAPs), and the set of rules at the bottom (regulations and policies).
+The communication profile selection and path selection functions in the ITS-S management entity take three inputs: the requirements and objectives of the ITS-S application (for example, tolerable delay, required data rate, and cost), the state of the communication protocols (the link state that the protocols of each layer report through the MF, MN, and MI SAPs), and a rule set (regulations and policies).
 
 > **Definition:** A **flow** is a sequence of packets of one application session with the same requirements.
 
 > **Definition:** A **communication profile** is the combination of protocols and access technology used to send one flow (for example, FNTP over M5, or IPv6 over LTE).
 
-![Figure 40. Concept of the ITS-S path and the ITS-S anchor segment](../../images/Week14_p100.png)
-
-*Figure 40. Concept of the ITS-S path and the ITS-S anchor segment*
-
-Figure 40 shows three paths from the source vehicle ITS station (host and router with 3G, IEEE 802.11n, and 802.11p interfaces) to the destination vehicle ITS station.
+From a source vehicle ITS station (host and router with 3G, IEEE 802.11n, and 802.11p interfaces) to a destination vehicle ITS station there can be three paths, as in Table 24.
 
 | Path | Route |
 |:-----|:-----|
@@ -967,7 +871,7 @@ Figure 40 shows three paths from the source vehicle ITS station (host and router
 | ITS-S path 2 | Enters a roadside router (ingress anchor 2) and reaches the destination through egress anchor 2 in the Internet. |
 | ITS-S path 3 | The vehicles communicate directly without going through infrastructure. |
 
-*Table 27. The three ITS-S paths of Figure 40*
+*Table 24. Three ITS-S paths from the source vehicle to the destination vehicle*
 
 The ingress anchor is the point where packets enter the infrastructure network, the egress anchor is the point where they leave it, and the segment between them is called the **ITS-S anchor segment**. Path and flow management chooses the appropriate path for each flow. For example, an infotainment flow that downloads video content tolerates latency and carries a large volume, so it is sent over path 1 (cellular), while a collision warning flow to the vehicle right next to it needs the shortest latency, so it is sent over path 3 (802.11p direct communication). If the cellular signal weakens, the same flow is moved to path 2 to keep the communication going. This is the core of what CALM calls hybrid communications.
 
@@ -990,13 +894,13 @@ For autonomous driving communication technology to be used on roads, it needs th
 | International body | UN/ECE WP.29 | ISO TC22, ISO TC204 |
 | System in Korea | Ministry of Land, Infrastructure and Transport, Korea Transportation Safety Authority, Korea Automobile Testing and Research Institute | Korean Agency for Technology and Standards of the Ministry of Trade, Industry and Energy, Korean Standards Association |
 
-*Table 28. Comparison of regulations and standards*
+*Table 25. Comparison of regulations and standards*
 
-![Figure 41. International and Korean regulatory and standards systems related to autonomous driving](../../images/Week14_p102.png)
+![Figure 35. International and Korean regulatory and standards systems related to autonomous driving](../../images/Week14_p102.png)
 
-*Figure 41. International and Korean regulatory and standards systems related to autonomous driving*
+*Figure 35. International and Korean regulatory and standards systems related to autonomous driving*
 
-The left of Figure 41 is the regulatory system. Under the Inland Transport Committee (ITC) of the UN Economic Commission for Europe (UN ECE), in which countries such as Japan, Korea, the United Kingdom, the United States, France, and Germany take part, are the World Forum for Harmonization of Vehicle Regulations (WP.29) and the ITS informal working group (ITS IWG). Under WP.29 are six working parties (GRs), and under GRVA, which deals with autonomous and connected vehicles, there are further informal working groups (Section 3.2).
+The left of Figure 35 is the regulatory system. Under the Inland Transport Committee (ITC) of the UN Economic Commission for Europe (UN ECE), in which countries such as Japan, Korea, the United Kingdom, the United States, France, and Germany take part, are the World Forum for Harmonization of Vehicle Regulations (WP.29) and the ITS informal working group (ITS IWG). Under WP.29 are six working parties (GRs), and under GRVA, which deals with autonomous and connected vehicles, there are further informal working groups (Section 3.2).
 
 Regulation in Korea is led by the Ministry of Land, Infrastructure and Transport (MOLIT), and the Korea Transportation Safety Authority and its affiliated Korea Automobile Testing and Research Institute handle testing and certification. Under the Motor Vehicle Management Act there are three subordinate statutes.
 
@@ -1008,7 +912,7 @@ Whereas the first subordinate statute sets the safety standards for individual d
 
 > **Definition:** A **temporary operation permit** is a permit issued by MOLIT that lets autonomous vehicles, for which safety standards do not yet exist, drive on roads for testing.
 
-The right of Figure 41 is the standards system. Companies such as Hyundai Motor, Toyota, Bosch, and Qualcomm take part in developing ISO standards, and vehicle-related standards are divided between ISO TC22, which covers road vehicles, and ISO TC204, which covers intelligent transport systems (ITS).
+The right of Figure 35 is the standards system. Companies such as Hyundai Motor, Toyota, Bosch, and Qualcomm take part in developing ISO standards, and vehicle-related standards are divided between ISO TC22, which covers road vehicles, and ISO TC204, which covers intelligent transport systems (ITS).
 
 The CALM of Section 2 is a standard created by WG16 of TC204, and the CAN standard (ISO 11898) of Weeks 3 and 9 is handled by the data communication subcommittee (SC31) of TC22. In Korea, the Korean Standards Association under the Korean Agency for Technology and Standards of the Ministry of Trade, Industry and Energy runs an autonomous driving standardization forum, which establishes association standards (standards agreed on by industry associations).
 
@@ -1024,18 +928,18 @@ The working group directly related to autonomous driving communication is CS/OTA
 
 ### 3.3 Regulatory Reform Roadmap for Autonomous Vehicles
 
-To find and fix in advance the regulations that block the commercialization of autonomous vehicles, the Korean government prepared a regulatory reform roadmap for autonomous vehicles, and in December 2021 it finalized the Regulatory Innovation Roadmap 2.0 for autonomous vehicles, which supplements it [33]. Roadmap 2.0 divides the tasks to be pursued by 2030 into short-term (2022-2023), medium-term (2024-2026), and long-term (2027-2030) tasks. There are six short-term tasks, and the two directly related to vehicle communication are given in Table 29.
+To find and fix in advance the regulations that block the commercialization of autonomous vehicles, the Korean government prepared a regulatory reform roadmap for autonomous vehicles, and in December 2021 it finalized the Regulatory Innovation Roadmap 2.0 for autonomous vehicles, which supplements it [33]. Roadmap 2.0 divides the tasks to be pursued by 2030 into short-term (2022-2023), medium-term (2024-2026), and long-term (2027-2030) tasks. There are six short-term tasks, and the two directly related to vehicle communication are given in Table 26.
 
 | Area | Task (responsible ministry, related law) | Before | Improvement |
 |:-----|:-----|:-----|:-----|
 | Vehicle | 1. Allow over-the-air updates (OTA) (MOLIT, Motor Vehicle Management Act) | In principle, vehicle maintenance must be done at a repair shop, and over-the-air updates (OTA) of electronic control units and the like are partly allowed under a temporary regulatory exemption for demonstration. | Electronic control units and the like can be updated or maintained by OTA without visiting a repair shop. OTA is excluded from the scope of the maintenance business (by 2022). |
 | Infrastructure | 5. Establish a certification management system for cooperative automated driving systems (MOLIT, Autonomous Vehicle Act) | When vehicles communicate with vehicles and with roads through the next-generation intelligent transport system (C-ITS), there are concerns about hacking, personal information leakage, and so on. | Under the Autonomous Vehicle Act amended on July 27, 2021, detailed criteria are prepared and operated for a certification management system in which only vehicles and infrastructure issued certificates can communicate (by 2022). |
 
-*Table 29. Communication-related short-term tasks of the regulatory reform roadmap for autonomous vehicles*
+*Table 26. Communication-related short-term tasks of the regulatory reform roadmap for autonomous vehicles*
 
 > **Definition:** The **Autonomous Vehicle Act** is the short name of the Act on the Promotion of and Support for Commercialization of Autonomous Vehicles.
 
-Task 5 of Table 29 is directly tied to the security of C-ITS communication. For a vehicle that receives a V2X message to trust it and brake, it must be able to verify that the vehicle or roadside unit that sent the message is a legitimate participant holding a valid certificate. The other four short-term tasks are permitting the use of autonomous driving video data for training, preparing rules on driver safety education, allowing online provision of high-definition road maps, and creating a regulatory sandbox for the mobility field (a system that lets new services be tested for a set period with existing regulations waived or deferred).
+Task 5 of Table 26 is directly tied to the security of C-ITS communication. For a vehicle that receives a V2X message to trust it and brake, it must be able to verify that the vehicle or roadside unit that sent the message is a legitimate participant holding a valid certificate. The other four short-term tasks are permitting the use of autonomous driving video data for training, preparing rules on driver safety education, allowing online provision of high-definition road maps, and creating a regulatory sandbox for the mobility field (a system that lets new services be tested for a set period with existing regulations waived or deferred).
 
 ### 3.4 Over-the-Air Updates (OTA)
 
@@ -1045,18 +949,18 @@ Short-term task 1 is to allow over-the-air updates of vehicle software. Its core
 
 > **Definition:** **OTA (over-the-air)** is a technology that remotely sends a device's software, firmware, and settings over wireless communication to update them.
 
-![Figure 42. Flow of an OTA update](../../images/Week14_p105.png)
+![Figure 36. Flow of an OTA update](../../images/Week14_p105.png)
 
-*Figure 42. Flow of an OTA update*
+*Figure 36. Flow of an OTA update*
 
-As in Figure 42, OTA proceeds in the following order: the manufacturer's device management system releases firmware and software updates, the cloud sends them to the devices embedded in vehicles, and each device downloads the new code. OTA is divided by target as follows.
+As in Figure 36, OTA proceeds in the following order: the manufacturer's device management system releases firmware and software updates, the cloud sends them to the devices embedded in vehicles, and each device downloads the new code. OTA is divided by target as follows.
 
 | Kind | Meaning |
 |:-----|:-----|
 | SOTA (Software over-the-air) | Updates software such as infotainment, maps, and applications wirelessly. |
 | FOTA (Firmware over-the-air) | Updates the firmware of controllers such as engine, brake, and steering ECUs wirelessly. |
 
-*Table 30. Kinds of OTA*
+*Table 27. Kinds of OTA*
 
 Changing the firmware of a brake or steering ECU by FOTA changes the safety functions of the vehicle themselves, so rules that guarantee the integrity and safety of updates are needed (Section 3.6).
 
@@ -1075,7 +979,7 @@ Two reference documents underlie this task.
 | UN R155 | A WP.29 regulation (regulation) | Uniform provisions concerning the approval of vehicles with regards to cyber security and the cyber security management system (CSMS). It entered into force as an annex to the 1958 Agreement on January 22, 2021 [34]. |
 | ISO/SAE 21434 | A joint ISO and SAE standard (standard) | The standard for cybersecurity engineering of road vehicles. Its first edition was published in August 2021 [35]. |
 
-*Table 31. International criteria for vehicle cybersecurity*
+*Table 28. International criteria for vehicle cybersecurity*
 
 > **Definition:** A **CSMS (Cyber Security Management System)** is the system by which a manufacturer manages cybersecurity risks at the organizational level from vehicle development through operation; UN R155 requires it.
 
@@ -1124,18 +1028,18 @@ flowchart LR
     SP -->|"compressed data"| VIS
 ```
 
-*Figure 43. Sense, understand, and act processing flow of an autonomous vehicle*
+*Figure 37. Sense, understand, and act processing flow of an autonomous vehicle*
 
-In Figure 43, sensor data are turned into object parameters (time stamp, dimensions, position and velocity) through per-sensor processing, and sensor fusion combines them with V2V and V2I communication and map information to build a 3D map. Based on the fusion result and the driver state, the action engine chooses one of doing nothing, warning, complementing, or controlling, and the vehicle controls execute braking, acceleration, and steering. The per-sensor processing results are compressed and sent to the visualization/display subsystem, which also displays the fusion result and the action decision. If any point of this flow (communication, network, software, or sensors) is attacked, it leads to wrong decisions and control, so information security must be applied to almost every element.
+In Figure 37, sensor data are turned into object parameters (time stamp, dimensions, position and velocity) through per-sensor processing, and sensor fusion combines them with V2V and V2I communication and map information to build a 3D map. Based on the fusion result and the driver state, the action engine chooses one of doing nothing, warning, complementing, or controlling, and the vehicle controls execute braking, acceleration, and steering. The per-sensor processing results are compressed and sent to the visualization/display subsystem, which also displays the fusion result and the action decision. If any point of this flow (communication, network, software, or sensors) is attacked, it leads to wrong decisions and control, so information security must be applied to almost every element.
 
-![Figure 44. Concepts of spoofing and jamming](../../images/Week14_p108.png)
+![Figure 38. Concepts of spoofing and jamming](../../images/Week14_p108.png)
 
-*Figure 44. Concepts of spoofing and jamming*
+*Figure 38. Concepts of spoofing and jamming*
 
 Typical attacks aimed at wireless communication and satellite positioning are spoofing and jamming.
 
-- **Spoofing:** An attack that sends false information while disguised as a legitimate sender. On the left of Figure 44, a malicious vehicle creates a fake signal imitating a satellite and gives wrong position information to genuine vehicles. The genuine vehicles end up following the strong fake signal coming from nearby rather than the signal of the real satellite.
-- **Jamming:** An attack that transmits strong interfering radio waves so that legitimate signals cannot be received. On the right of Figure 44, a jamming device on a vehicle blocks the reception of satellite signals.
+- **Spoofing:** An attack that sends false information while disguised as a legitimate sender. On the left of Figure 38, a malicious vehicle creates a fake signal imitating a satellite and gives wrong position information to genuine vehicles. The genuine vehicles end up following the strong fake signal coming from nearby rather than the signal of the real satellite.
+- **Jamming:** An attack that transmits strong interfering radio waves so that legitimate signals cannot be received. On the right of Figure 38, a jamming device on a vehicle blocks the reception of satellite signals.
 
 As seen in Section 1.9, C-V2X direct communication uses GNSS not only for positioning but also for time synchronization, so spoofing and jamming aimed at GNSS can not only corrupt position information but also disrupt V2X communication itself. For this reason, vehicle security must cover not only the signing of communication messages but also anomaly detection on sensor and positioning signals.
 
@@ -1151,13 +1055,13 @@ OTA first became common in smartphones and then spread to vehicles [39]. After A
 
 UN R156 (uniform provisions concerning the approval of vehicles with regards to software update and the software update management system) entered into force together with R155 on January 22, 2021 [40].
 
-![Figure 45. Software update management system required by UN R156](../../images/Week14_p110.png)
+![Figure 39. Software update management system required by UN R156](../../images/Week14_p110.png)
 
-*Figure 45. Software update management system required by UN R156*
+*Figure 39. Software update management system required by UN R156*
 
 > **Definition:** A **SUMS (Software Update Management System)** is the management system that UN R156 requires so that manufacturers manage vehicle software updates safely.
 
-The middle of Figure 45 is the SUMS, which requires four checks before a software update is released.
+The middle of Figure 39 is the SUMS, which requires four checks before a software update is released.
 
 1. Document the software and provide the related information.
 2. Check compatibility with the other configurations of the vehicle before updating.
@@ -1170,11 +1074,11 @@ An update that has passed these checks is managed with the RXSWIN, and campaign 
 
 > **Definition:** The **RXSWIN (R X Software Identification Number)** is a number that identifies the vehicle software relevant to type approval under UN Regulation X. When an update changes software relevant to type approval, the RXSWIN changes too, so authorities and manufacturers use this number to track whether a vehicle is in an approved state.
 
-![Figure 46. SUMS and CSMS of UN R156](../../images/Week14_p111.png)
+![Figure 40. SUMS and CSMS of UN R156](../../images/Week14_p111.png)
 
-*Figure 46. SUMS and CSMS of UN R156*
+*Figure 40. SUMS and CSMS of UN R156*
 
-Figure 46 shows how the SUMS and CSMS mesh within the software development and operations (DevOps) flow (requirements, development, testing and validation, deployment, monitoring, and operation). The SUMS in the middle exchanges updates with the target vehicle through the elements of Figure 45, and the CSMS at the bottom supports the whole from the security side with activities such as risk assessment, security by design, patch management, and a security operation center. In short, R155 requires the cyber security management system (CSMS) and R156 the software update management system (SUMS), and safe OTA requires the two systems to work together.
+Figure 40 shows how the SUMS and CSMS mesh within the software development and operations (DevOps) flow (requirements, development, testing and validation, deployment, monitoring, and operation). The SUMS in the middle exchanges updates with the target vehicle through the elements of Figure 39, and the CSMS at the bottom supports the whole from the security side with activities such as risk assessment, security by design, patch management, and a security operation center. In short, R155 requires the cyber security management system (CSMS) and R156 the software update management system (SUMS), and safe OTA requires the two systems to work together.
 
 ### 3.7 V2X Communication Mandates and Deployment Status
 
@@ -1188,7 +1092,7 @@ Looking at the deployment policies of major countries, the United States and Chi
 | Europe | In March 2019 the European Commission adopted a delegated regulation that was to be the legal basis for C-ITS deployment, but it was rejected after the Council of the EU objected in July 2019 [45]. The spectrum implementing decision of October 2020 widened the safety-related ITS band from 5.875-5.905 GHz to 5.875-5.935 GHz (the part above 5.925 GHz is for urban rail) without naming a technology, and described ITS-G5 (based on 802.11p) and LTE-V2X as two competing technologies [46]. |
 | China | In October 2018, the 5.905-5.925 GHz range was officially designated for C-V2X. National-level testbeds based on C-V2X technology were built in more than ten regions, and about ten automakers were expected to launch vehicles capable of C-V2X direct communication by 2022. |
 
-*Table 32. V2X deployment status abroad*
+*Table 29. V2X deployment status abroad*
 
 In 2016 Korea allocated 70 MHz of the 5.9 GHz band (5.855-5.925 GHz) for ITS use but did not specify the communication method. In July 2021 the Ministry of Science and ICT and the Ministry of Land, Infrastructure and Transport formed a joint working group and planned, in order, an LTE-V2X demonstration, a pilot project comparing WAVE and LTE-V2X, the selection of a single method, and the main project from 2024 (Section 3.8 of Week 1).
 
@@ -1210,7 +1114,7 @@ In 2016 Korea allocated 70 MHz of the 5.9 GHz band (5.855-5.925 GHz) for ITS use
 | A manufacturer wants to update the firmware of a brake ECU remotely. | This is FOTA, and following the SUMS of UN R156, compatibility, type approval, and security impacts must be checked and the RXSWIN managed (Sections 3.4 and 3.6). |
 | An attacker transmits fake GNSS signals to deceive nearby vehicles about their positions. | This is a spoofing attack, and risk assessment and treatment under the CSMS of UN R155 and anomaly detection on positioning signals are needed (Section 3.5). |
 
-*Table 33. Concept application cases*
+*Table 30. Concept application cases*
 
 **True/False Check:**
 
@@ -1337,12 +1241,12 @@ In 2016 Korea allocated 70 MHz of the 5.9 GHz band (5.855-5.925 GHz) for ITS use
 
    </details>
 
-10. **LM NPDU:** Assuming that the fields are filled in the order of Figure 36 starting from the most significant bit of the first octet, write the first octet with Subtype 1, N-Extensions flag 0, and Version 3 in binary and hexadecimal. Also, how many subtype values are reserved for IEEE?
+10. **LM NPDU:** Assuming that the fields are filled in the order described in Section 2.10 starting from the most significant bit of the first octet, write the first octet with Subtype 1, N-Extensions flag 0, and Version 3 in binary and hexadecimal.
 
     <details>
     <summary>Answer</summary>
 
-    Subtype 1 is 0001 in 4 bits, the flag is 0, and Version 3 is 011 in 3 bits, so the first octet is $`0001\ 0\ 011 = 00010011_2 = \text{0x13}`$. The values reserved for IEEE are 8-15, so there are $15 - 8 + 1 = 8$ of them.
+    Subtype 1 is 0001 in 4 bits, the flag is 0, and Version 3 is 011 in 3 bits, so the first octet is $`0001\ 0\ 011 = 00010011_2 = \text{0x13}`$.
 
     </details>
 
@@ -1373,7 +1277,7 @@ In 2016 Korea allocated 70 MHz of the 5.9 GHz band (5.855-5.925 GHz) for ITS use
 
     </details>
 
-14. **Path selection:** A vehicle with the three paths of Figure 40 must (a) download a large map update file and (b) send a collision warning to the vehicle right next to it. State the suitable path for each flow and the reason.
+14. **Path selection:** A vehicle with the three paths of Table 24 must (a) download a large map update file and (b) send a collision warning to the vehicle right next to it. State the suitable path for each flow and the reason.
 
     <details>
     <summary>Answer</summary>

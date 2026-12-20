@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-12-16
+> **Last Updated:** 2026-12-20
 
 > **Learning Objectives:**
 > 1. Compare the development of connected automated driving in the United States, Europe, Japan, and Korea by dividing it into the stages of proof of concept, field operational tests, pre-deployment, and deployment, with years and representative projects
@@ -172,44 +172,19 @@ V2X spans vehicles (the National Highway Traffic Safety Administration, NHTSA), 
 
 > **Definition:** **Speed harmonization** is a traffic management technique that gives recommended speeds to vehicles approaching a congested section to reduce the speed differences among them.
 
-**Deployment scenarios.** The Texas A&M Transportation Institute (TTI) presented two scenarios for how fast automated driving functions would spread [7].
-
-![Figure 2. Evolutionary and revolutionary scenarios for the spread of automated driving](../../images/Week12_12-1_p10.png)
-
-*Figure 2. Evolutionary and revolutionary scenarios for the spread of automated driving*
-
-In Figure 2 the horizontal axis is driving speed and the vertical axis is driving complexity. Adaptive cruise control (ACC) lies in the Level 2 area at the bottom, traffic jam assist and highway driving assist lie in the Level 3 area in the middle, and parking assist, low-speed shared vehicles, and highway autopilot lie in the Level 4 area at the top. The red dashed line is the path along which functions spread over time, and along it lie institutional gates: the V2V mandate, the AV certification procedure, and the critical mass of Level 3 and V2V.
-
-| Milestone | Evolutionary Scenario | Revolutionary Scenario |
-|:-----|:-----|:-----|
-| V2V mandate (Level 2) | 2016 | 2016 |
-| AV certification procedure, Level 3 functions | 2025 | 2017 |
-| Critical mass of Level 3 and V2V, Level 4 functions | 2035 | 2020 |
-| Significant numbers of self-driving vehicles | 2050 | 2025 |
-
-*Table 3. Years assumed in the two TTI deployment scenarios*
-
-The evolutionary scenario assumed that existing driver assistance functions would be upgraded gradually, and the revolutionary scenario assumed that institutions and technology would mesh quickly so that self-driving vehicles would spread within ten years. It is worth noting that both scenarios take the V2V mandate as their starting point. In reality, as seen in Week 1, the proposed U.S. rule mandating V2V was withdrawn in 2023, so the spread of connected functions has been slower than either scenario assumed.
+**Deployment scenarios.** In 2015 the Texas A&M Transportation Institute (TTI) presented two scenarios for how fast automated driving functions would spread [7]. The evolutionary scenario, which assumed that existing driver assistance functions would advance gradually, placed the point of reaching the critical mass of Level 3 and V2V around 2035, and the revolutionary scenario, which assumed that regulation and technology would mesh quickly, placed it around 2020; both scenarios took a V2V mandate in 2016 as the starting point. In reality, as seen in Week 1, the U.S. V2V mandate rulemaking was withdrawn in 2023, so the spread of connected functions has been slower than either scenario assumed.
 
 ### 1.6 The CAMP Consortium and the VSC Projects
 
 In CAMP (Section 1.3), competing companies jointly develop pre-competitive technology, that is, the message formats, security systems, and test methods that all companies must use in common, with support from the DOT. V2V is meaningful only when vehicles of different manufacturers communicate with each other, so this structure of joint development is essential.
 
-Reading the list of projects that CAMP has carried out since 1996 in chronological order shows how the center of U.S. V2X research moved [8]. In the late 1990s and early 2000s, sensor-based collision warning such as forward collision warning was central; communication-based safety services (VSC, emergency electronic brake lights, and CICAS-V for intersection collision avoidance) appeared around 2005. After 2013, projects on security (V2V communication security, SCMS) and interoperability needed to actually deploy V2V increased, and after 2015 automation (CACC, cooperative automated driving systems) and cellular-based C-V2X (Section 1.14) were added.
+The center of the projects CAMP has carried out since 1996 moved from sensor-based collision warning (late 1990s) to communication-based safety services (from around 2005), to security (SCMS) and interoperability needed to actually deploy V2V (after 2013), and to automation (CACC) and cellular-based C-V2X (after 2015, Section 1.14) [8].
 
 > **Definition:** **FCW (Forward Collision Warning)** is an application that warns the driver when there is a risk of colliding with the vehicle ahead.
 
 > **Definition:** **SCMS (Security Credential Management System)** is a public key infrastructure that issues and revokes the certificates used to attach digital signatures to V2X messages. A receiving vehicle verifies the signature to confirm that the message came from a legitimate device and was not forged.
 
-**VSC series projects.** VSC is a series of projects that defined, developed, and evaluated V2V and V2I safety services. The automakers that took part in each stage are shown in Table 4.
-
-| Project | Period | Content and Participating Companies |
-|:-----|:-----|:-----|
-| VSC | 2002-2004 | Evaluated vehicle safety services made possible or enhanced by communication (BMW, DaimlerChrysler, Ford, GM, Nissan, Toyota, VW) |
-| EEBL | 2005-2006 | Developed and evaluated the emergency electronic brake light (EEBL) service (BMW, DaimlerChrysler, Ford, GM, Nissan, Toyota) |
-| VSC 2 | 2006-2009 | CICAS-V project, VSC-A project (DOT, DaimlerChrysler, Ford, GM, Honda, Toyota) |
-
-*Table 4. VSC series projects in the United States*
+**VSC family of projects.** VSC (2002-2004) was a project that defined and evaluated V2V and V2I safety services made possible or improved by communication, with American, European, and Japanese automakers participating together, and it was followed by the emergency electronic brake lights project (EEBL, 2005-2006) and VSC 2 (2006-2009, CICAS-V and VSC-A).
 
 The VSC project defined 34 safety services that can be implemented with communication: 15 V2V services exchanged between vehicles and 19 V2I services exchanged between vehicles and infrastructure. Examples of the V2V services are cooperative forward collision warning, emergency electronic brake lights, blind spot warning, lane change warning, and pre-crash sensing, and examples of the V2I services are curve speed warning, traffic signal violation warning, stop sign violation warning, left turn assistant, and work zone warning.
 
@@ -244,23 +219,15 @@ VSC-A also prepared an application for each crash type outside the representativ
 | 7 | Vehicle(s) changing lanes, same direction | BSW, LCW |
 | 8 | Left turn across path, opposite direction (LTAP/OD) at non-signalized junctions | IMA |
 
-*Table 5. V2V safety applications that VSC-A mapped to crash scenarios*
+*Table 3. V2V safety applications that VSC-A mapped to crash scenarios*
 
 > **Definition:** **LTAP/OD (Left Turn Across Path, Opposite Direction)** is the crash type in which a left-turning vehicle crosses the path of a vehicle coming straight from the opposite direction and collides with it.
 
-Table 5 shows that one application can reduce several crash types and that several applications can be used together for one crash type. For example, IMA is used in all three scenarios at non-signalized junctions (3, 4, 8), and EEBL and FCW are used together for a decelerating lead vehicle (5).
+Table 3 shows that one application can reduce several crash types and that several applications can be used together for one crash type. For example, IMA is used in all three scenarios at non-signalized junctions (3, 4, 8), and EEBL and FCW are used together for a decelerating lead vehicle (5).
 
-**Euro NCAP and EEBL.** V2X safety functions such as EEBL also began to be reflected in Europe's new car safety assessment. In the *Euro NCAP 2025 Roadmap* announced on September 12, 2017, Euro NCAP presented its plan for introducing assessment items up to 2025 [9].
+**Euro NCAP and EEBL.** V2X safety functions such as EEBL also began to be reflected in Europe's new car safety assessment. In the *Euro NCAP 2025 Roadmap* announced in September 2017, Euro NCAP stated its plan to add automatic emergency steering, V2X, and the rating of automated driving functions as new assessment items, and gave emergency electronic brake lights, motorcycle approaching warning, and roadwork ahead warning as examples of V2X safety functions [9]. The roadmap stressed that for V2X to add value to vehicle sensors, it must identify hazards before the onboard sensors can see them.
 
 > **Definition:** **Euro NCAP (European New Car Assessment Programme)** is a program that assesses the crash safety and active safety functions of new cars sold in Europe and publishes the results as star ratings. It is not a legal requirement, but because it strongly influences consumer purchases, automakers actively equip their cars with the functions that are assessed in order to obtain high ratings.
-
-![Figure 3. Plan for introducing assessment items in the Euro NCAP 2025 Roadmap](../../images/Week12_12-1_p26.png)
-
-*Figure 3. Plan for introducing assessment items in the Euro NCAP 2025 Roadmap*
-
-Figure 3 shows the assessment items for 2018-2025. The safety rating of Roadmap 2025 includes items such as driver monitoring, autonomous emergency braking at junctions, automatic emergency steering, and V2X, and the automated driving (AD) part includes the grading of AD functions. As highlighted by the green circles, Euro NCAP decided to newly include automatic emergency steering, V2X, and the grading of automated driving functions.
-
-The V2X item of the roadmap (planned for 2024) explains that V2X communication has the potential to improve traffic safety and efficiency, and gives as examples of safety-related functions "Emergency electronic brake lights", "Motorcycle is approaching", and "Roadwork ahead". It stresses that to provide a benefit beyond on-board sensors, V2X must identify a potential risk earlier than any of the surrounding sensors can see the danger.
 
 ### 1.8 Safety Pilot Model Deployment
 
@@ -274,17 +241,11 @@ The V2X item of the roadmap (planned for 2024) explains that V2X communication h
 | Goal 2 | Understand how regular drivers use connected vehicle technologies |
 | Goal 3 | Determine the safety benefits of connected vehicles |
 
-*Table 6. Overview of the Safety Pilot Model Deployment*
+*Table 4. Overview of the Safety Pilot Model Deployment*
 
 > **Definition:** **DSRC (Dedicated Short Range Communications)** is short-range wireless communication that operates in a frequency band dedicated to vehicle communication (5.9 GHz in the United States).
 
-![Figure 4. The Safety Pilot Model Deployment area in Ann Arbor, Michigan](../../images/Week12_12-1_p29.png)
-
-*Figure 4. The Safety Pilot Model Deployment area in Ann Arbor, Michigan*
-
-Figure 4 shows the locations of the equipment installed in Ann Arbor and on the surrounding freeways. The traffic light symbols are signalized intersections connected to roadside units (instrumented signals), the warning symbols are curve speed warning sites, and the circles mark equipped freeway sections (instrumented freeway). UMTRI in the middle of the map is the University of Michigan Transportation Research Institute, which conducted the demonstration.
-
-The SPMD proceeded in four stages: device development (from July 2010), pre-model deployment planning and testing, model deployment execution (August 2012-August 2013), and post-model deployment evaluation that analyzed the collected data (until August 2014). Three kinds of devices were developed: VADs, ASDs, and roadside units (RSUs).
+SPMD proceeded in the stages of device development (from July 2010), the model deployment (August 2012-August 2013), and post-deployment evaluation analyzing the collected data (until August 2014), and was carried out by the University of Michigan Transportation Research Institute (UMTRI). The devices developed were of three kinds: the VAD, the ASD, and the roadside unit (RSU).
 
 > **Definition:** A **VAD (Vehicle Awareness Device)** is a simple device that only sends messages containing its own vehicle's position and speed and gives no warnings.
 
@@ -306,9 +267,9 @@ The U.S. Department of Transportation classified the applications to be implemen
 | Mobility | Intelligent traffic signal system (I-SIG), signal priority (transit, freight), mobile accessible pedestrian signal (PED-SIG), emergency vehicle preemption, dynamic speed harmonization, queue warning, CACC, dynamic ridesharing |
 | Smart roadside | Wireless inspection, smart truck parking |
 
-*Table 7. Classification of connected vehicle applications by the U.S. DOT*
+*Table 5. Classification of connected vehicle applications by the U.S. DOT*
 
-Table 7 makes it clear that connected vehicles are not a technology for safety alone. The position and speed information that vehicles send (probe data) is used by road agencies for traffic studies and pavement management, signal information is used to save fuel and reduce emissions, and the efficiency of transit and freight transport is also improved.
+Table 5 makes it clear that connected vehicles are not a technology for safety alone. The position and speed information that vehicles send (probe data) is used by road agencies for traffic studies and pavement management, signal information is used to save fuel and reduce emissions, and the efficiency of transit and freight transport is also improved.
 
 > **Definition:** **Probe data** are the position, speed, and status information measured and sent by vehicles traveling on the road. The name means that vehicles are used like moving probes to grasp the traffic conditions of the whole road network.
 
@@ -318,35 +279,11 @@ Table 7 makes it clear that connected vehicles are not a technology for safety a
 
 If the SPMD verified the effects of V2V safety applications, the **CV Pilot Deployment Program** is a pilot deployment program that applies connected vehicle technology to solving the traffic problems of real regions. The goals of the program are to combine connected vehicle and mobile device technologies to improve safety, to advance mobility and system productivity, and to reduce environmental impacts [12].
 
-```mermaid
-flowchart LR
-    S["September 2015<br/>Start"] --> P1["Phase 1<br/>Concept development"]
-    P1 --> G1{"Gate (September 2016)<br/>Is the concept ready<br/>for deployment?"}
-    G1 --> P2["Phase 2<br/>Design, build, test"]
-    P2 --> G2{"Gate (May 2018)<br/>Does the system<br/>function as planned?"}
-    G2 --> P3["Phase 3<br/>Operate and maintain<br/>(until November 2019)"]
-    P3 --> T["Post-pilot operations<br/>Transition to routine operations"]
-```
-
-*Figure 5. Schedule and progress gates of the CV Pilot Deployment Program*
-
-The dates in Figure 5 are the schedule planned at the 2015 launch. The program consists of three phases, concept development (up to 12 months), design, build, and test (up to 20 months), and operate and maintain (at least 18 months), with a progress gate between phases. Phase 1 produces the system requirements and a concept of operations (ConOps), a document that describes from the user's point of view who uses the system, in what situations, and how. After Phase 1, the program checks whether the concept is ready for deployment, and after Phase 2, whether the system functions as planned, before moving to the next phase. After Phase 3, it transitions to post-pilot operations that integrate connected vehicle technology into routine traffic operations. The pilot sites selected in September 2015 are New York City, Wyoming, and Tampa, Florida.
+The program consists of three phases, concept development (up to 12 months), design, build, and test (up to 20 months), and operate and maintain (at least 18 months), with a progress gate between phases. Only after confirming at the end of phase 1 that the concept is ready for deployment, and at the end of phase 2 that the system works as planned, does the program move to the next phase, and after phase 3 it transitions to post-pilot operations that integrate connected vehicle technology into routine traffic operations. The pilot sites selected in September 2015 were New York City, Wyoming, and Tampa, Florida.
 
 ### 1.11 The New York City Pilot
 
-The New York City Department of Transportation (NYCDOT) pilot evaluated the following [12].
-
-1. Reduce crashes.
-2. Reduce pedestrian injuries.
-3. Use connected vehicle technology to assist the visually impaired.
-
-New York City is a dense urban environment with a very large number of vehicles of many types, so solving the problems of deploying connected vehicles in such an environment was also a task.
-
-![Figure 6. Overall concept of the New York City pilot](../../images/Week12_12-1_p39.png)
-
-*Figure 6. Overall concept of the New York City pilot*
-
-In Figure 6, vehicles such as taxis, buses, sanitation trucks, and delivery trucks are equipped with aftermarket safety devices (ASD) and communicate with each other over DSRC. The CV roadside units (RSU) at intersections are connected to the traffic signal controllers and send signal information to vehicles. The roadside units are connected through the city's wireless network (NYCWiN) to the traffic control system, CV support systems, and security management system of the New York City Traffic Management Center. Pedestrians connect through a personal DSRC app on a smartphone or through 4G/LTE, so that visually impaired people can receive the signal information of crosswalks.
+The pilot of the New York City Department of Transportation (NYCDOT) aimed to reduce crashes and pedestrian injuries in a dense urban area with very many vehicles of diverse types, and to assist visually impaired people with connected vehicle technology [12]. Taxis, buses, city-owned vehicles, and delivery trucks were fitted with aftermarket safety devices (ASDs) that communicate with each other over DSRC, roadside units (RSUs) at intersections were connected to traffic signal controllers, and visually impaired pedestrians received the signal information of crosswalks through a smartphone app.
 
 Roadside units and vehicles exchange messages of the SAE J2735 standard. The formats of the messages are covered in detail in Week 11; here the roles that each message played in the pilot are summarized.
 
@@ -359,7 +296,7 @@ flowchart LR
     V1 <-->|"BSM: location, heading,<br/>speed, path history"| V2["Other vehicle"]
 ```
 
-*Figure 7. V2I and V2V messages used in the New York City pilot*
+*Figure 2. V2I and V2V messages used in the New York City pilot*
 
 Whereas the BSM (Basic Safety Message) is a V2V message exchanged between vehicles, the other three messages, SPaT (Signal Phase and Timing), MAP, and TIM (Traveler Information Message), are V2I messages that the roadside unit sends to vehicles. MAP, SPaT, and TIM support V2I safety applications, and BSM supports V2V safety applications.
 
@@ -367,11 +304,7 @@ Whereas the BSM (Basic Safety Message) is a V2V message exchanged between vehicl
 
 The pilot of the Wyoming Department of Transportation (WYDOT) targeted the freight corridor of the interstate highway (I-80), where heavy snow and strong winds in winter cause frequent crashes [12]. Its objectives were to improve the road weather condition reports received by the traffic management center (TMC), to improve how the TMC disseminates alerts, closures, and speed limits to en-route vehicles and commercial vehicle fleet managers, and to reduce incidents and their severity with V2V messages and emergency notifications.
 
-![Figure 8. The CV pilot system of the Wyoming Department of Transportation](../../images/Week12_12-1_p43.png)
-
-*Figure 8. The CV pilot system of the Wyoming Department of Transportation*
-
-The vehicle system on the left of Figure 8 includes snowplows, heavy trucks, patrol cars, and freight trucks, and the Wyoming CV system on the right consists of roadside infrastructure and a back office system. The two systems are connected by roadside units and satellite communication, and the external interfaces at the bottom connect them with the systems of other agencies. The pilot environment consisted of 75 roadside units and 400 vehicles equipped with DSRC. The V2V applications are forward collision warning and distress notification, and the V2I applications are situational awareness, spot weather warning, and work zone warning.
+The pilot environment consisted of 75 roadside units and 400 DSRC-equipped vehicles (snowplows, heavy trucks, patrol cars, and freight vehicles). The V2V applications are forward collision warning and distress notification, and the V2I applications are situational awareness, spot weather warning, and work zone warning.
 
 > **Definition:** A **TMC (Traffic Management Center)** is an operations center that monitors traffic conditions on roads and manages signals, message signs, and control information.
 
@@ -381,13 +314,7 @@ The vehicle system on the left of Figure 8 includes snowplows, heavy trucks, pat
 
 The pilot in Tampa, Florida was led by the Tampa-Hillsborough Expressway Authority (THEA). It targeted the downtown reversible express lanes (Selmon Reversible Express Lanes), whose direction is switched during rush hours, and the surrounding downtown streets [13].
 
-![Figure 9. Deployment area and applications of the Tampa pilot](../../images/Week12_12-1_p45.png)
-
-*Figure 9. Deployment area and applications of the Tampa pilot*
-
-Figure 9 shows the applications deployed at each location downtown. The exit of the reversible express lanes deals with rush hour collision avoidance and wrong-way entry prevention, the downtown intersections deal with traffic flow optimization, bus priority, pedestrian safety, and pedestrian mobility, and the streetcar line deals with streetcar safety.
-
-The Tampa system consists of the traffic management center, roadside equipment (signal controllers and RSUs), passenger cars, buses, and streetcars with on-board units (OBUs), pedestrians' handheld devices, and a data center that stores the collected data.
+Rush-hour collision avoidance and wrong-way entry prevention were addressed at the exit of the reversible express lanes, traffic flow optimization, bus signal priority, and pedestrian safety at downtown intersections, and streetcar safety along the streetcar line, with passenger cars, buses, and streetcars carrying on-board units (OBUs) and pedestrians' handheld devices taking part.
 
 The three pilots are worth comparing because they applied the same technology to different regional problems.
 
@@ -398,31 +325,23 @@ The three pilots are worth comparing because they applied the same technology to
 | Main vehicles | Taxis, buses, city-owned vehicles, delivery trucks | Snowplows, patrol cars, heavy trucks | Passenger cars, buses, streetcars |
 | Representative applications | V2V safety, signal-based V2I safety, walking support for the visually impaired | Road weather warnings, distress notification, work zone warning | Wrong-way prevention, end of ramp deceleration warning, signal optimization, transit signal priority |
 
-*Table 8. Comparison of the three U.S. CV pilots*
+*Table 6. Comparison of the three U.S. CV pilots*
 
 ### 1.14 C-V2X Projects in the United States
 
 > **Definition:** **C-V2X (Cellular V2X)** is the V2X technology defined by 3GPP on the basis of LTE and 5G. It can use both the PC5 interface for direct communication between devices and the Uu interface through a base station.
 
-Early U.S. connected vehicle programs all used DSRC, but from 2018 pilots of cellular-based C-V2X also began. In June 2018, Panasonic, Qualcomm, and Ford announced that they would jointly pursue the first U.S. deployment of C-V2X in Colorado [14]. The characteristics of this project are as follows.
-
-1. It was designed to be compatible with 5G and to complement ADAS sensors such as cameras, radar, and lidar.
-2. It was designed to provide the C-V2X direct device-to-device (D2D) communication mode that does not go through a base station.
-3. Evaluation was to start around Panasonic's CityNOW headquarters in Denver and expand to selected sections of the I-70 corridor later the same year, and the roadside and vehicle units used the Qualcomm 9150 C-V2X chipset.
+Early U.S. connected vehicle programs all used DSRC, but from 2018 pilots of cellular-based C-V2X also began. In June 2018, Panasonic, Qualcomm, and Ford announced that they would jointly pursue the first U.S. deployment of C-V2X in Colorado [14]. The project was designed to complement ADAS sensors with direct device-to-device communication that does not go through a base station, planned to start evaluation around Panasonic's CityNOW headquarters in Denver and extend to part of the I-70 highway, and used the Qualcomm 9150 C-V2X chipset in roadside units and on-board units.
 
 Qualcomm named as the advantages of C-V2X its range and reliability in direct communication without network assistance, support for relative speeds of up to 500 km/h, and an evolution path to 5G NR [15]. The communication modes of C-V2X and its comparison with DSRC are covered in Week 14.
+
+**Current direction.** On August 16, 2024, the U.S. Department of Transportation announced the national V2X deployment plan, *Saving Lives with Connectivity: A Plan to Accelerate V2X Deployment* [16]. The plan set the goals of deploying V2X on 20% of the National Highway System (NHS) by 2028 and on 50% by 2031, and on the entire system no later than 2036. This marks a move past the pilot stage to planning nationwide deployment, and the spectrum policy behind it and the state of fitment are covered in Week 14, Section 3.7.
 
 ### 1.15 The Smart City Challenge
 
 To drive the development of the automated and connected vehicle industry, the U.S. Department of Transportation launched the **Smart City Challenge** at the end of 2015. It was a competition in which mid-sized cities proposed plans to solve urban problems with advanced transportation technology, and one city was selected for concentrated support.
 
-![Figure 10. Progress of the Smart City Challenge and the proposals of Columbus](../../images/Week12_12-1_p51.png)
-
-*Figure 10. Progress of the Smart City Challenge and the proposals of Columbus*
-
-The numbers on the left of Figure 10 summarize the progress of the program. 78 cities applied, 7 cities (Austin, Columbus, Denver, Kansas City, Pittsburgh, Portland, San Francisco) became finalists in March 2016, the finalists secured about USD 500 million in partnerships with more than 150 partner organizations, and Columbus, Ohio was finally selected as the one winning city. The photographs on the right are services proposed by Columbus: truck platooning with platoon signal priority at the top and electric automated shuttles connecting the first and last mile at the bottom. Columbus proposed automated public transit and truck platooning linked with large retailers and others.
-
-> **Note:** The USD 500 million was not a budget given to the winning city but the total of support pledged to the seven finalists by partner organizations. The winner, Columbus, received up to USD 40 million from the DOT and USD 10 million from the private sponsor Vulcan [16].
+Seventy-eight cities applied, seven reached the finals in March 2016, and Columbus, Ohio, which proposed automated transit, truck platooning with signal priority, and electric automated shuttles connecting the first and last miles, was finally selected. The support pledged to the finalist cities by partner organizations totaled about 500 million dollars, but the support the winner Columbus received was up to 40 million dollars from the Department of Transportation and 10 million dollars from the private sponsor Vulcan [17].
 
 The lessons from the U.S. cases are as follows. First, V2V between vehicles of different manufacturers became possible because competing companies jointly developed pre-competitive common technology (messages, security, test methods). Second, staged demonstrations involving real drivers and regional transportation agencies, such as the SPMD and the CV pilots, confirmed the effects and operational problems. Third, even when the technology is ready, a change in the V2V mandate or spectrum policy changes the path of deployment, so the technology roadmap and the institutional roadmap must be viewed together.
 
@@ -436,77 +355,27 @@ Because Europe must deal with roads and spectrum shared by many countries, it ch
 
 ### 2.1 The Progression of EU Projects
 
-| Category | Period | Content |
-|:-----|:-----|:-----|
-| Laws and institutions | 2002-2006 | 6th FP, eSafety Initiative |
-| Laws and institutions | 2006 | Intelligent Car Initiative (COM 59) |
-| Laws and institutions | 2007-2013 | 7th FP |
-| Laws and institutions | 2008 | 5.875-5.925 GHz (including extension) allocated as ITS spectrum for safety |
-| Laws and institutions | 2008- | ITS Action Plan of the European Commission |
-| Laws and institutions | 2014-2020 | Horizon 2020 |
-| Projects | 2006-01 ~ 2009-12 | COMeSafety (later COMeSafety2) |
-| Projects | 2006-01 ~ 2010-02 | CVIS, SAFESPOT, COOPERS |
-| Projects | 2008-09 ~ 2012-09 | simTD (Germany) |
-| Projects | 2011-01 ~ 2014-06 | Drive C2X |
-| Projects | 2011-04 ~ 2014-09 | FOTsis |
-| Projects | 2013-01 ~ 2015-01 | Compass4D |
-| Projects | Mid-2010s | C-ITS Corridor (Netherlands, Germany, Austria) |
-| Projects | 2016-2017 | Horizon 2020 ART calls |
-
-*Table 9. EU institutions and projects related to C-ITS*
-
-EU projects also followed the sequence of proof of concept, demonstration sites, pilot projects, and commercialization [17]. CVIS, SAFESPOT, COOPERS, and COMeSafety were carried out under FP6, Drive C2X, FOTsis, and COMeSafety2 under FP7, and C-ITS Platform and C-Roads, GEAR 2030, the Round Table on Connected and Automated Driving (RT-CAD), and the Horizon 2020 ART calls under Horizon 2020. Throughout this flow, C2C-CC (CAR 2 CAR Communication Consortium), a consortium of European automakers, suppliers, and research institutes, led the standards on the vehicle side.
+EU projects also followed the sequence of proof of concept, demonstration sites, pilot projects, and commercialization [18]. On the policy side, the eSafety Initiative (from 2002), the Intelligent Car Initiative (2006), the decision allocating 5.875-5.925 GHz (including the extension) as the safety ITS band (2008), and the European Commission's ITS Action Plan (from 2008) supported the projects. On the project side, CVIS, SAFESPOT, COOPERS, and COMeSafety were carried out under FP6, Drive C2X, FOTsis, and COMeSafety2 under FP7, and C-ITS Platform and C-Roads, GEAR 2030, the Round Table on Connected and Automated Driving (RT-CAD), and the Horizon 2020 ART calls under Horizon 2020. Throughout this flow, C2C-CC (CAR 2 CAR Communication Consortium), a consortium of European automakers, suppliers, and research institutes, led the standards on the vehicle side.
 
 The three FP6 research projects developed the technology of cooperative systems: CVIS researched a cooperative communication platform through which vehicles and infrastructure communicate, SAFESPOT cooperative safety systems in which vehicles and the road share information, and COOPERS cooperative traffic management in which road operators give vehicles real-time traffic information. The projects that followed gathered the results into a common European ITS communication architecture (COMeSafety), tested them on real roads in several countries (Drive C2X and FOTsis), and carried them into interoperable deployment in the member states (C-Roads).
 
 ### 2.2 The Structure of EU Projects
 
-EU vehicle safety projects of the FP6 period were organized by dividing roles along layers (driver, applications, communication channels, service facilitator) and along the time axis.
-
-![Figure 11. Structure of EU vehicle safety projects in the FP6 period](../../images/Week12_12-2_p03.png)
-
-*Figure 11. Structure of EU vehicle safety projects in the FP6 period*
-
-The top of Figure 11 is the layered structure. AIDE covers the interaction between driver and vehicle, EASIS the vehicle electronic architecture, and GST the architecture for providing telematics services. The graph at the bottom places the projects with the communication range (vehicle to infrastructure, vehicle to vehicle, autonomous) on the vertical axis and the time remaining until the crash (minutes, seconds, milliseconds, minutes after the crash) on the horizontal axis. COOPERS covers cooperative traffic management on the scale of minutes, CVIS cooperative efficiency, SAFESPOT cooperative safety on the scale of seconds, PReVENT active safety on the scale of milliseconds, APROSYS passive safety at the moment of the crash and after it, and eCall emergency calls on the scale of minutes after the crash.
+The EU vehicle safety projects of the FP6 period divided their roles by the time remaining until a crash. COOPERS handled cooperative traffic management and CVIS cooperative efficiency on the scale of minutes, SAFESPOT cooperative safety on the scale of seconds, PReVENT active safety on the scale of milliseconds, APROSYS passive safety at and after the moment of the crash, and eCall emergency calls on the scale of minutes after the crash, while driver-vehicle interaction (AIDE), vehicle electronic architecture (EASIS), and the telematics service delivery structure (GST) were handled separately as common layers supporting them.
 
 This structure is linked to the classification of crash response technologies that divides a crash in time order (perception and prevention before the crash, protection at the moment of the crash, rescue after the crash). Communication-based cooperative systems matter because they can intervene earliest, before the driver or vehicle sensors know about the hazard.
 
 ### 2.3 The EU Automated Vehicle Project Roadmap
 
-ERTRAC, the European road transport research advisory council, organized the projects related to automated driving carried out by the EU in 2005-2020 into four areas [18].
-
-![Figure 12. Roadmap of EU projects related to automated vehicles](../../images/Week12_12-2_p04.png)
-
-*Figure 12. Roadmap of EU projects related to automated vehicles*
-
-In Figure 12 each arrow is the duration of a project.
-
-1. **Robot car:** Examples are CityMobil and CityMobil2 on urban driverless shuttles.
-2. **Driver assistance systems:** There are PReVENT on active safety, HAVEit on high automation, interactIVe on integrated safety, and AdaptIVe, which demonstrated automated driving functions.
-3. **Connectivity and communication:** Examples are INTERSAFE-2 on intersection safety, SARTRE on highway platooning, AutoNet2030 on cooperative automated driving, and COMPANION on truck platoon operation.
-4. **Networking and challenges:** Examples are GCDC (Grand Cooperative Driving Challenge), in which various vehicles competed in cooperative driving, and VRA (Vehicle and Road Automation), which supported networking in the field of vehicle and road automation.
+ERTRAC, the European road transport research advisory council, organized the automated driving projects the EU carried out in 2005-2020 into four areas: robot cars (such as CityMobil for urban driverless shuttles), driver assistance systems (such as PReVENT, HAVEit, interactIVe, and AdaptIVe), connectivity and communication (such as SARTRE for platooning, AutoNet2030 for cooperative automated driving, and COMPANION for truck platoon operation), and networking and challenges (such as the GCDC cooperative driving challenge) [19].
 
 ERTRAC also presented a staged plan for automated urban road transport, in the order of technological research (2014-2018), large-scale demonstration (2018-2021), adapting regulation for Levels 4 and 5 (2021-2022), and industrialization (2023-2025). Regulation is adapted after demonstration because the data obtained in demonstrations become the basis for the regulation.
 
 ### 2.4 C2C-CC and Penetration Rate
 
-C2C-CC was founded in 2002 and published its roadmap for Day 2 and beyond in 2021 [19]. In 2006-2011 it did the following [20].
+C2C-CC was founded in 2002 and pursued the standardization of V2V and V2I interfaces and protocols, interoperability between vehicles of different manufacturers, the development and demonstration of services, and the allocation of a license-free frequency band in Europe, and in 2021 it still published a roadmap for Day 2 and beyond [20], [21]. Its members included automakers such as Audi, Daimler, Renault, and Volkswagen and suppliers such as Bosch and Continental.
 
-1. It standardized the interfaces and protocols of V2V and V2I.
-2. It developed and established a European industry standard.
-3. It ensured interoperability between vehicles of different manufacturers.
-4. It developed and demonstrated services.
-5. It pursued the allocation of a frequency band that can be used free of charge in Europe.
-
-The participants included automakers such as Audi, Daimler, Renault, and Volkswagen and suppliers such as Bosch and Continental.
-
-![Figure 13. Forms of vehicle communication defined by C2C-CC](../../images/Week12_12-2_p06.png)
-
-*Figure 13. Forms of vehicle communication defined by C2C-CC*
-
-Figure 13 shows the forms of communication envisioned by C2C-CC. The two vehicles in the middle communicate car to car, and they communicate car to infrastructure with public infrastructure on the left such as speed limit signs, hazard signs, and parking signs. The upper right is home-to-car communication that connects a home and a vehicle by wireless LAN, the lower right is car-to-enterprise communication that connects a vehicle with businesses such as fast food restaurants and gas stations, and the top is car-to-mobile device communication that connects a handheld device and a vehicle.
-
-**Penetration rate and services.** V2V is effective only when there are partners to communicate with, so the required penetration rate of on-board units differs by type of service. Services using C2C communication must secure the following penetration rates [18].
+**Penetration rate and services.** V2V is effective only when there are partners to communicate with, so the required penetration rate of on-board units differs by type of service. Services using C2C communication must secure the following penetration rates [19].
 
 | Service | Required Market Penetration |
 |:-----|-----:|
@@ -514,13 +383,13 @@ Figure 13 shows the forms of communication envisioned by C2C-CC. The two vehicle
 | Minimal safety warnings | 10% or more |
 | Active safety functions | 90% or more |
 
-*Table 10. Market penetration required for C2C communication services*
+*Table 7. Market penetration required for C2C communication services*
 
-![Figure 14. Growth curves of V2X unit penetration by range of vehicle models](../../images/Week12_12-2_p07.png)
+![Figure 3. Growth curves of V2X unit penetration by range of vehicle models](../../images/Week12_12-2_p07.png)
 
-*Figure 14. Growth curves of V2X unit penetration by range of vehicle models*
+*Figure 3. Growth curves of V2X unit penetration by range of vehicle models*
 
-In Figure 14 the horizontal axis is the number of years since units began to be installed in new cars, and the vertical axis is the share of all vehicles that carry a unit. The horizontal dashed lines are the penetration rates required for traffic flow services (about 5%), minimal safety services (10%), and services with a safety effect. The four curves differ according to the range of vehicle models in which units are installed.
+In Figure 3 the horizontal axis is the number of years since units began to be installed in new cars, and the vertical axis is the share of all vehicles that carry a unit. The horizontal dashed lines are the penetration rates required for traffic flow services (about 5%), minimal safety services (10%), and services with a safety effect. The four curves differ according to the range of vehicle models in which units are installed.
 
 1. The optimistic (hypothetical) case of installing units in all new cars of all automakers is the steepest.
 2. Next is the case of installing them in models that account for 50% of all vehicles (for example, all models of BMW, DaimlerChrysler, and VW, or all middle-class and larger models).
@@ -529,128 +398,68 @@ In Figure 14 the horizontal axis is the number of years since units began to be 
 
 As the labels below the horizontal axis indicate, business cars are first resold after about 2 years and private cars after about 4 years, and the first cars are scrapped after about 10 years, so there is a limit to how fast the vehicle fleet is replaced. Therefore, even if all new cars are equipped, it takes time for existing vehicles to be replaced, and reaching a penetration rate close to the 90% needed for active safety requires 10 years or more, corresponding to the service life of vehicles. This is why the discussion of a V2V mandate matters, and also why aftermarket devices and infrastructure (V2I) are deployed together so as not to wait for fleet replacement.
 
-**Day 1, 2, 3 classification.** C2C-CC also presented a roadmap that divides C-ITS services by introduction time into Day 1 (awareness driving), Day 2 (sensing driving), and Day 3+ (cooperative driving) [19]. The services and messages of each stage were covered in Week 11.
+**Day 1, 2, 3 classification.** C2C-CC also presented a roadmap that divides C-ITS services by introduction time into Day 1 (awareness driving), Day 2 (sensing driving), and Day 3+ (cooperative driving) [20]. The services and messages of each stage were covered in Week 11.
 
 ### 2.5 Bosch's Vision of Automated Driving
 
-The supplier Bosch presented stages that move from automatic emergency braking (since 2010) through traffic jam assist and highway assist to the highway pilot (2020) and the auto pilot (after 2025). An assist is a function in which the driver supervises driving, and a pilot is a function in which the system takes over driving under specific conditions. The sequence widens the operating range from traffic jams (low speed) to highways (high speed) and then to all situations.
-
-![Figure 15. Bosch's vision of reducing fatal accidents and the share of avoidable accidents](../../images/Week12_12-2_p10.png)
-
-*Figure 15. Bosch's vision of reducing fatal accidents and the share of avoidable accidents*
-
-Bosch's vision is injury-free driving. In the graph on the left of Figure 15, the dark blue line is the relative number of accidents involving fatalities; taking 2000 as 100%, it was expected to fall to about 50% around 2025 and keep falling afterward. Over the same period, the penetration of electronic stability control (ESC), driver assistance functions, and automated driving rises one after another along S-shaped curves. The bar on the right is the share of accidents that each technology can avoid: driver assistance and active safety 45%, automation 26%, V2X solutions 11%, and accidents with no car involved 18%. In other words, V2X plays the role of additionally reducing part of the accidents that are hard to avoid with vehicle sensors alone.
-
-> **Definition:** **ESC (Electronic Stability Control)** is a device that prevents the body from skidding by adjusting the braking force of each wheel separately; in automated vehicles it is also used to carry out the controller's deceleration commands.
+The supplier Bosch presented a progression from automatic emergency braking through traffic jam assist and highway assist to highway pilot and auto pilot. An assist is a function in which the driver supervises driving, and a pilot is a function in which the system takes over driving under specific conditions. Bosch estimated the share of crashes avoidable by each technology as 45% for driver assistance and active safety, 26% for automation, and 11% for V2X solutions, meaning that V2X additionally reduces part of the crashes that are hard to avoid with vehicle sensors alone.
 
 ### 2.6 Horizon 2020 ART
 
-Horizon 2020 issued calls for projects in the area of **ART (Automated Road Transport)** every year from 2016 to 2019 [21]. The topics were automation pilots for passenger cars (AUTOPILOT, L3Pilot), safety and end-user acceptance, and road infrastructure to support automation (TransAID, INFRAMIX) in 2016; ICT infrastructure, multi-brand platooning in real traffic conditions, and automated urban transport systems in 2017; testing, validation, and certification procedures for highly automated driving functions in 2018; and human-centred design for the new driver role and shared automated vehicle fleets in urban areas in 2019.
-
-The change in call topics shows that vehicle technology and public road pilots came first, and infrastructure, platooning, certification procedures, human factors, and shared services were added later. This reflects a shift toward viewing automated driving not as the technology of a single vehicle but as a transport system that includes infrastructure, institutions, users, and services.
+Horizon 2020 issued calls every year in 2016-2019 for projects in **Automated Road Transport (ART)** [22]. The call topics started from passenger car automation pilots (AUTOPILOT, L3Pilot) and road infrastructure supporting automation (TransAID, INFRAMIX) and widened to multi-brand platooning, test, validation, and certification procedures for highly automated functions, human-centered design, and shared automated vehicle services. This reflects a shift toward seeing automated driving not as the technology of a single vehicle but as a transport system including infrastructure, regulation, users, and services.
 
 ### 2.7 The EU C-V2X Demonstration, AdaptIVe, and City Pilot
 
-**C-V2X demonstration.** In July 2018, Qualcomm, 5GAA, BMW Group, Groupe PSA, and Ford Motor Company jointly held near Paris, France, Europe's first demonstration of C-V2X direct communication between vehicles of multiple manufacturers [22]. The demonstration took place at the UTAC Montlhéry proving ground (UTAC is covered in the Week 13 appendix), and six services were tested among passenger cars, motorcycles, and roadside infrastructure, including the emergency electronic brake light, intersection collision warning, slow and stationary vehicle warning, signal phase and timing with signal violation warning, and vulnerable road user (pedestrian) warning.
+**C-V2X demonstration.** In July 2018, Qualcomm, 5GAA, BMW Group, Groupe PSA, and Ford Motor Company jointly gave Europe's first demonstration of direct C-V2X communication between vehicles of different manufacturers at UTAC's Montlhéry test site near Paris, France (UTAC is covered in the Week 13 appendix), testing six services including emergency electronic brake lights and intersection collision warning among passenger cars, motorcycles, and roadside infrastructure [23].
 
-The demonstration used the Qualcomm 9150 C-V2X chipset, and the participating companies aimed to be commercially ready for industry deployment in early 2020.
+**AdaptIVe.** AdaptIVe (January 2014-June 2017) was a pan-European project coordinated by the Volkswagen Group research and joined by several automakers and suppliers, which developed and demonstrated automated driving functions from advanced ADAS up to Level 3 in special areas such as parking lots, in cities, and on highways [24]. A notable feature is that in all three environments it had, as a common function, a safe stop that brings the vehicle safely to a halt when the system can no longer drive.
 
-**AdaptIVe.** AdaptIVe is a large pan-European project that developed and demonstrated automated driving functions in several operating environments [23].
-
-| Item | Content |
-|:-----|:-----|
-| Participants | Mercedes-Benz, Ford, BMW, Renault, Bosch, and others (coordinated by Volkswagen Group Research) |
-| Countries | France, Germany, Greece, Italy, Spain, Sweden, the Netherlands, the United Kingdom |
-| Budget | 25 million euros (EU funding 14.3 million euros) |
-| Period | January 2014-June 2017 (42 months) |
-| Scope of demonstrations | From advanced ADAS up to Level 3 automated driving |
-
-*Table 11. Overview of the AdaptIVe project*
-
-The applications of AdaptIVe fall into three branches by operating environment. In special areas such as parking lots they cover parking assistance and low-speed stop and go; in cities, city cruise and city chauffeur; and on highways, lane following, lane changes, overtaking, and stop and go. As a common function in all three environments, a safe stop brings the vehicle to a safe halt when the system can no longer drive.
-
-**City Pilot.** Mercedes-Benz pursued a plan to operate an automated bus in the Netherlands.
-
-![Figure 16. The CityPilot functions of the Mercedes-Benz Future Bus](../../images/Week12_12-2_p17.png)
-
-*Figure 16. The CityPilot functions of the Mercedes-Benz Future Bus*
-
-Figure 16 shows the route and functions of the Future Bus. The route is a bus rapid transit (BRT) line of about 20 km from Amsterdam Schiphol Airport to Haarlem. The bus has precise positioning that combines satellite positioning and cameras, detection of pedestrians and vehicles with stereo cameras and radar, automatic approach to bus stops (stopping within 10 cm of the kerb), and connectivity-based driving that communicates with traffic lights up to 200 m ahead to drive smoothly in step with the signals. The bus drives at up to 70 km/h, the usual speed on BRT routes, and it made an automated demonstration run on this route in July 2016 [24].
+**City pilot.** In July 2016, the Mercedes-Benz Future Bus made an automated demonstration run at up to 70 km/h on a bus rapid transit (BRT) route of about 20 km from Amsterdam Schiphol Airport to Haarlem in the Netherlands [25]. In addition to precise positioning, pedestrian and vehicle detection, and automatic approach to stops, it had connectivity-based driving that communicates with traffic lights up to 200 m ahead to move smoothly with the signals.
 
 > **Definition:** **BRT (Bus Rapid Transit)** is a bus system with dedicated roads or lanes and signal priority that runs as fast and punctually as a subway. Because it is a dedicated space separated from other vehicles, it is a good environment in which to introduce automated buses first.
 
 ### 2.8 Japan's SIP Automated Driving Framework
 
-As introduced in Week 1, Japan's SIP Automated Driving (SIP-adus, Automated Driving for Universal Services) is a cross-ministry governance framework under the Prime Minister's office (Cabinet Office), pursued in phase 1 (2014-2018) and phase 2 (2018-2022). The Ministry of Internal Affairs and Communications, the Ministry of Economy, Trade and Industry, the National Police Agency, the Ministry of Land, Infrastructure, Transport and Tourism, and others participate, and the program director (PD) comes from a private company [25].
+As introduced in Week 1, Japan's SIP Automated Driving (SIP-adus, Automated Driving for Universal Services) is a cross-ministry governance framework under the Prime Minister's office (Cabinet Office), pursued in phase 1 (2014-2018) and phase 2 (2018-2022). The Ministry of Internal Affairs and Communications, the Ministry of Economy, Trade and Industry, the National Police Agency, the Ministry of Land, Infrastructure, Transport and Tourism, and others participate, and the program director (PD) comes from a private company [26].
 
-```mermaid
-flowchart TD
-    IT["Cabinet Secretariat<br/>IT Strategic Headquarters"] <-->|"HQ coordination"| CO["Cabinet Office"]
-    CO --> PD["Program Director (PD)<br/>(from a private company)"]
-    PC["Promoting Committee<br/>(chair: PD, secretariat: Cabinet Office,<br/>members: Cabinet Secretariat, NPA, MIC, METI, MLIT, etc.)"] --- PD
-    PD --> WG1["System Implementation WG"]
-    PD --> WG2["Next-Generation Transport WG"]
-    PD --> WG3["International Cooperation WG"]
-    WG2 --> TF["2020 Tokyo Waterfront<br/>City Area FOT TF"]
-    PD --> MIN["Related ministries<br/>(NPA, MIC, MLIT, METI, etc.)"]
-    PD --> NEDO["NEDO"]
-    NEDO --> RG["Research groups"]
-```
-
-*Figure 17. The implementation organization of SIP-adus*
-
-In Figure 17 the PD leads the promoting committee and has three working groups (WG). Research projects are entrusted to research groups through the related ministries and **NEDO (New Energy and Industrial Technology Development Organization)**. It was decided that the promoting committee would be reviewed after the end of phase 1 and that a new promoting organization would be established in 2019. Although it is a government body, an industry expert leads it, so it is a structure in which industry takes the lead in building social consensus.
+The PD leads the promoting committee and has working groups (WG), and research projects are entrusted to research groups through the related ministries and **NEDO (New Energy and Industrial Technology Development Organization)**. Although it is a government body, an industry expert leads it, so it is a structure in which industry takes the lead in building social consensus.
 
 **Direction of SIP phase 2.** SIP phase 2 pursued vehicles for mobility services and privately owned vehicles separately.
 
-![Figure 18. Overview of phase 2 of SIP-adus](../../images/Week12_12-2_p19.png)
+![Figure 4. Overview of phase 2 of SIP-adus](../../images/Week12_12-2_p19.png)
 
-*Figure 18. Overview of phase 2 of SIP-adus*
+*Figure 4. Overview of phase 2 of SIP-adus*
 
-The text box at the top of Figure 18 summarizes the goals of phase 2. The goals were to extend the operational domain of automated driving from highways to arterial and general public roads and to implement automated driving systems in mobility services including public transport and logistics, thereby reducing traffic accidents and congestion and addressing mobility for people with limited access to transport and the driver shortage in the logistics industry. In the graph below, the vertical axis is the SAE automation level and the horizontal axis is the degree of restriction of operating conditions (region, roads, environment, traffic conditions, speed, driver).
+The text box at the top of Figure 4 summarizes the goals of phase 2. The goals were to extend the operational domain of automated driving from highways to arterial and general public roads and to implement automated driving systems in mobility services including public transport and logistics, thereby reducing traffic accidents and congestion and addressing mobility for people with limited access to transport and the driver shortage in the logistics industry. In the graph below, the vertical axis is the SAE automation level and the horizontal axis is the degree of restriction of operating conditions (region, roads, environment, traffic conditions, speed, driver).
 
 1. **Path A (logistics and mobility services):** It starts at high levels under restricted conditions, such as golf carts or unmanned transport vehicles in factories, and realizes Level 4 logistics and mobility services. The purpose is to solve social problems such as mobility in depopulated areas, driver shortages, and freedom of movement.
 2. **Path B (privately owned vehicles):** It starts at low levels under less restricted conditions, such as automatic braking and pedal error control, and expands the operational domain from highways to general roads. The purpose is to contribute to international cooperation and economic development through fewer traffic accidents and less congestion and higher vehicle value.
 
 Both paths aim at a fully automated driving society, but service vehicles raise the level first while narrowing operating conditions, whereas private vehicles widen operating conditions while raising the level step by step.
 
-**SIP phase 1 and 2 roadmap.** SIP built the framework of road traffic environment information in stages.
+**SIP phase 1 and 2 roadmap.** SIP built the road traffic environment information system step by step. Phase 1 (up to 2018) set the basic concept of the dynamic map and built the static information of high-definition 3D maps, and phase 2 (up to 2022) carried out the collection and use of vehicle probe information, cooperative control between infrastructure and vehicles such as signal information provision and merging assistance, and field operational tests of dynamic information distribution in the Tokyo waterfront area. The final goal was to realize smart mobility and logistics services through cooperative automated driving under Society 5.0 (a society that highly integrates cyberspace and physical space, Week 1), the Japanese government's national vision.
 
-![Figure 19. Roadmap for building the road traffic environment information framework in SIP phases 1 and 2](../../images/Week12_12-2_p20.png)
-
-*Figure 19. Roadmap for building the road traffic environment information framework in SIP phases 1 and 2*
-
-The stages in Figure 19 rise from bottom to top.
-
-1. **Phase 1 (until 2018), establishing static information infrastructure:** It set the basic concept of the dynamic map, constructed static information, and carried out a large-scale field operational test on linking high-definition 3D maps and information.
-2. **Phase 2 (until 2022), developing and operating dynamic traffic information (cooperative area):** It carried out the collection and use of vehicle probe information, signal information provision, cooperative control of infrastructure and vehicles such as merging support, and an FOT of dynamic information distribution in the Tokyo waterfront area. Through these, it aimed to reduce accidents with V2X, distribute information on traffic restrictions in real time, and reduce congestion with traffic flow control.
-3. **Target state:** Realizing Society 5.0 creates a geospatial information market and spreads high-definition 3D maps by reducing their cost, and cooperative automated driving realizes smart mobility and logistics services.
-
-> **Definition:** **Society 5.0** is the national vision of the Japanese government for a society that highly integrates cyberspace and physical space (Week 1).
-
-The bottom of Figure 19 is the scenario for private cars. The targets were Level 2 on ordinary roads by 2020, Level 2-3 on expressways around 2020, and Level 4 on expressways around 2025.
-
-**Roadmaps by technology field.** SIP-adus created and pursued separate roadmaps for ten technology fields, including maps (high-definition 3D maps, dynamic maps), communication infrastructure, perception and decision technology, human factors, cybersecurity, and safety assessment [25]. The content of each field was covered in Week 1.
+**Roadmaps by technology field.** SIP-adus created and pursued separate roadmaps for ten technology fields, including maps (high-definition 3D maps, dynamic maps), communication infrastructure, perception and decision technology, human factors, cybersecurity, and safety assessment [26]. The content of each field was covered in Week 1.
 
 ### 2.9 The Dynamic Map and DMP
 
 Automated vehicles use high-definition maps to know the road structure and conditions beyond the range their sensors see. Japan chose a public-private division of roles in which industry builds the base part of the map jointly.
 
-**DMP.** Japan established **Dynamic Map Platform (DMP)** as a company that creates, maintains, and provides high-definition 3D maps with a relative accuracy of 25 cm (equivalent to map information level 500) [26]. The company was founded in June 2016 as a planning company and became an operating company in June 2017, and its shareholders consisted of an investment fund, map and surveying companies (such as Mitsubishi Electric and ZENRIN), and ten automakers (such as Toyota, Nissan, and Honda).
+**DMP.** Japan established **Dynamic Map Platform (DMP)** as a company that creates, maintains, and provides high-definition 3D maps with a relative accuracy of 25 cm (equivalent to map information level 500) [27]. The company was founded in June 2016 as a planning company and became an operating company in June 2017, and its shareholders consisted of an investment fund, map and surveying companies (such as Mitsubishi Electric and ZENRIN), and ten automakers (such as Toyota, Nissan, and Honda).
 
-![Figure 20. Role of the dynamic map company in Japan](../../images/Week12_12-2_p23.png)
+![Figure 5. Role of the dynamic map company in Japan](../../images/Week12_12-2_p23.png)
 
-*Figure 20. Role of the dynamic map company in Japan*
+*Figure 5. Role of the dynamic map company in Japan*
 
-The bottom of Figure 20 is the process of creating the base map. A survey vehicle collects laser point clouds and video data (measurement results), which are drawn into a high-definition 3D map. This high-definition 3D map becomes the base of the dynamic map, and DMP maintains it. The cylinder in the middle divides the data by character. The base data (static information) at the bottom are the **cooperative area** shared by the industry, and the additional data (dynamic, semi-dynamic, and semi-static information) at the top are the **competitive area** in which each company competes with services. The dynamic map center on the right provides data to the automated driving field through an API and also expands to other fields such as maintaining social infrastructure like road management.
+The bottom of Figure 5 is the process of creating the base map. A survey vehicle collects laser point clouds and video data (measurement results), which are drawn into a high-definition 3D map. This high-definition 3D map becomes the base of the dynamic map, and DMP maintains it. The cylinder in the middle divides the data by character. The base data (static information) at the bottom are the **cooperative area** shared by the industry, and the additional data (dynamic, semi-dynamic, and semi-static information) at the top are the **competitive area** in which each company competes with services. The dynamic map center on the right provides data to the automated driving field through an API and also expands to other fields such as maintaining social infrastructure like road management.
 
 > **Key Point:** Every company needs the base data of high-definition maps equally, but creating them is expensive. Therefore, the structure of creating the base data jointly (cooperative area) and competing with additional services on top of it (competitive area) reduces duplicate investment and helps standardize maps.
 
 **Layers of the dynamic map.** The dynamic map is a digital map divided into four layers according to how often the information changes.
 
-![Figure 21. The dynamic map layered by time frame](../../images/Week12_12-2_p30.png)
+![Figure 6. The dynamic map layered by time frame](../../images/Week12_12-2_p30.png)
 
-*Figure 21. The dynamic map layered by time frame*
+*Figure 6. The dynamic map layered by time frame*
 
 | Layer | Update Period | Information | Examples |
 |:-----|:-----|:-----|:-----|
@@ -659,44 +468,32 @@ The bottom of Figure 20 is the process of creating the base map. A survey vehicl
 | Semi-static | Less than 1 hour | Planned and forecast information | Traffic regulations, road works, weather forecasts |
 | Static | Less than 1 month (sometimes given as 1 day) | Basic map database | Digital cartographic data, road surface and lane information, 3D structures, road facilities |
 
-*Table 12. The four layers of the dynamic map*
+*Table 8. The four layers of the dynamic map*
 
-The information of each layer is linked by location, so that semi-static, semi-dynamic, and dynamic information are overlaid on the static map. This structure follows the same idea as the four layers (permanent static, transient static, transient dynamic, and highly dynamic information) of the LDM defined by the European ETSI [27]. The LDM appears again in Section 3.6.
+The information of each layer is linked by location, so that semi-static, semi-dynamic, and dynamic information are overlaid on the static map. This structure follows the same idea as the four layers (permanent static, transient static, transient dynamic, and highly dynamic information) of the LDM defined by the European ETSI [28]. The LDM appears again in Section 3.6.
 
 > **Definition:** An **LDM (Local Dynamic Map)** is a data store in which a vehicle or roadside unit gathers static map information about its surroundings and dynamic information received through V2X and sensors, referenced by location.
 
 ### 2.10 ITS Frequencies in Japan
 
-Japan has allocated the area around 5.8 GHz mainly to ETC (corresponding to Korea's Hi-pass) [28]. Unlike the United States and Europe, which use the 5.9 GHz band for V2X, Japan's vehicle safety communication as of 2020 is characterized by using the 700 MHz band.
+Japan has allocated the area around 5.8 GHz mainly to ETC (corresponding to Korea's Hi-pass) [29]. Unlike the United States and Europe, which use the 5.9 GHz band for V2X, Japan's vehicle safety communication as of 2020 is characterized by using the 700 MHz band.
 
-![Figure 22. International status of ITS frequencies](../../images/Week12_12-2_p24.png)
+![Figure 7. International status of ITS frequencies](../../images/Week12_12-2_p24.png)
 
-*Figure 22. International status of ITS frequencies*
+*Figure 7. International status of ITS frequencies*
 
-Figure 22 is the arrangement of ITS frequencies in each country as of 2020, compiled by Japan's Ministry of Internal Affairs and Communications. The scale at the top is 5,730-5,930 MHz, and above it the 3GPP E-UTRA operating bands 46d (5,725-5,925 MHz) and 47 (5,855-5,925 MHz) are marked.
+Figure 7 is the arrangement of ITS frequencies in each country as of 2020, compiled by Japan's Ministry of Internal Affairs and Communications. The scale at the top is 5,730-5,930 MHz, and above it the 3GPP E-UTRA operating bands 46d (5,725-5,925 MHz) and 47 (5,855-5,925 MHz) are marked.
 
 1. **Japan:** ETC and ETC2.0 are placed in two blocks in the 5.8 GHz band, and as in the enlarged view on the left, a band for safety lies between LTE bands in the 700 MHz band (730-790 MHz). Wireless LAN (RLAN) channels also use part of the 5.8 GHz band.
 2. **United States:** V2V safety, I2V, vulnerable road user (VRU), control, and public safety channels were placed in the 5.9 GHz band, and the figure marks the direction, discussed by the FCC from December 2019 to April 2020, of turning the lower band into unlicensed (Wi-Fi) use and the upper band into cellular V2X use.
 3. **Canada, Europe, Korea, Singapore (DSRC):** Service, safety, and control channels are placed in the 5.9 GHz band.
 4. **China:** The upper part of the 5.9 GHz band is allocated to cellular V2X services.
 
-The text box in Figure 22 explains that discussions on introducing V2X systems into the 5.9 GHz band were in full swing at the time. China decided to introduce C-V2X in 2018, accelerating the move toward actual operation, and the U.S. FCC held public comments in December 2019 on the proposed frequency allocation for introducing C-V2X, with the final decision expected to take some time. The later U.S. decision was summarized in Week 1.
+The text box in Figure 7 explains that discussions on introducing V2X systems into the 5.9 GHz band were in full swing at the time. China decided to introduce C-V2X in 2018, accelerating the move toward actual operation, and the U.S. FCC held public comments in December 2019 on the proposed frequency allocation for introducing C-V2X, with the final decision expected to take some time. The later U.S. decision was summarized in Week 1.
 
 ### 2.11 Commercialization Scenarios and Demonstration Types
 
-The Japanese government's Public-Private ITS Initiative/Roadmaps 2020 presented scenarios for commercializing automated driving in three branches, private vehicles, logistics services, and transport services (public transport), divided into short, medium, and long term [29].
-
-| Branch | By FY2020 | Short Term (FY2021-2022) | Medium Term (FY2023-2025) |
-|:-----|:-----|:-----|:-----|
-| Private vehicles | Driver assistance on ordinary roads (Level 2), driver assistance and automated driving on expressways after large-scale testing (Levels 2, 3) | Sophistication of driver assistance systems (Levels 1, 2), promotion and expansion | Automated driving on expressways (Level 4), promotion |
-| Logistics services | Development and testing | Truck platooning on expressways, driverless automated delivery services in specified areas | Automated driving trucks on expressways (Level 4) |
-| Transport services | Driverless automated transport services in specified areas (Level 4) after public road testing in remote and underpopulated areas | Driverless automated transport services with remote monitoring only, driver assistance and automated driving of buses on expressways (Level 2 and above) | Expansion of target areas, operational design domains, and service scope of driverless transport services in specified areas (Level 4) |
-
-*Table 13. Japan's scenarios for commercialization and service implementation of automated driving*
-
-In Table 13, private vehicles raise the level step by step, while logistics and transport services start from Level 4 in restricted areas and widen the areas. This is the same idea as paths A and B of SIP phase 2 in Section 2.8.
-
-**Nationwide demonstrations.** As of March 2020 (including plans), Japan pursued demonstrations nationwide in many forms, such as automated driving services based at roadside rest areas and similar hubs, last-mile automated driving, truck platooning on expressways, and the SIP demonstration on general roads in the Tokyo waterfront area [29].
+The Japanese government's Public-Private ITS Initiative/Roadmaps 2020 presented commercialization scenarios for automated driving in three strands: private vehicles, logistics services, and mobility services (public transport) [30]. Private vehicles raise the level step by step from driver assistance (Level 2) to highway automated driving (Level 4), while logistics and mobility services start from highway truck platooning and driverless transport services in designated areas (Level 4) and widen the target areas and operational design domains, the same idea as paths A and B of SIP phase 2 in Section 2.8.
 
 **Classification of demonstration types.** Because the vehicle platform needed differs by demonstration area, KATECH presented a decision procedure that divides demonstrations into five types according to the character of the operating space.
 
@@ -712,7 +509,7 @@ flowchart TD
     Q4 -- "No" --> E["E. Mixed-traffic space<br/>(ordinary local roads)"]
 ```
 
-*Figure 23. Decision of automated driving demonstration types by operating space*
+*Figure 8. Decision of automated driving demonstration types by operating space*
 
 | Type | Vehicle Platforms for Moving People | Vehicle Platforms for Transporting Goods |
 |:-----|:-----|:-----|
@@ -722,46 +519,19 @@ flowchart TD
 | D. Managed traffic space | Passenger car, shuttle, personal mobility (PM), small bus (15 seats), medium bus (25 seats) | Small truck, delivery robot |
 | E. Mixed-traffic space | Passenger car, small bus (15 seats) | Small truck |
 
-*Table 14. Vehicle platforms required by demonstration type*
+*Table 9. Vehicle platforms required by demonstration type*
 
 Even for the same type, the required vehicle platform differs depending on whether people or goods are carried and on the conditions of the actual driving environment: vehicle speed, terrain such as curves and slopes, road conditions such as the number of lanes, sidewalks, and the road surface, weather, traffic volume, and day or night.
 
 ### 2.12 Mobility for Low-Density and Urban Areas
 
-Japan sought to solve the social problems caused by aging and rural depopulation with automated mobility. ITS Japan viewed population distribution in two types and presented an operating plan for each.
-
-![Figure 24. Mobility concept for low-density areas](../../images/Week12_12-2_p28.png)
-
-*Figure 24. Mobility concept for low-density areas*
-
-**Low-density areas.** About 5,000 low-density villages with populations of 10,000 or fewer were expected by ITS Japan to form. In such areas, existing commercial route buses cannot be operated because they are unprofitable. Therefore, as in Figure 24, small villages are connected to a basic service hub (community service hub) by transportation and information networks.
-
-1. Driverless shuttle buses (ART, Advanced Rapid Transit, not the ART of Section 2.6) connect the hub and regional centers.
-2. Automated taxis (robotaxis) connect scattered low-density residential areas.
-3. Passenger transport and parcel delivery services are integrated to improve operating efficiency.
-4. Personal mobility vehicles (PMV), bicycle sharing, and park and ride are used together.
-
-![Figure 25. Mobility concept for urban areas](../../images/Week12_12-2_p29.png)
-
-*Figure 25. Mobility concept for urban areas*
-
-**Urban areas.** About 60-70 integrated regional cities with populations of 300,000 or more were expected to form. If dense areas within one hour of each other are connected and managed as integrated cities of 300,000 or more, high levels of education, medical care, and employment opportunities can be maintained. As in Figure 25, dense areas are connected with each other by rail and expressways (including truck platooning) and internally by automated taxis and ART, and logistics centers distribute freight.
+Japan sought to solve the social problems caused by aging and rural depopulation with automated mobility. ITS Japan proposed that, since route buses are hard to run profitably in low-density villages of 10,000 people or fewer, small villages be tied to a community service hub and connected by driverless shuttle buses, automated taxis, and combined passenger and parcel transport. For urban areas of 300,000 or more people, it proposed connecting dense areas with each other by rail and highways (including truck platooning) and within each dense area by automated taxis and shuttles.
 
 ### 2.13 Low-Speed Vehicle Demonstrations and Platooning
 
-**Low-speed vehicle (LSV) demonstrations.** Japan carried out tests and demonstrations of low-speed automated vehicles (LSV, low-speed vehicles) in many regions across the country.
-
-![Figure 26. Regions of tests and demonstrations of low-speed automated vehicles in Japan](../../images/Week12_12-2_p31.png)
-
-*Figure 26. Regions of tests and demonstrations of low-speed automated vehicles in Japan*
-
-The map in Figure 26 marks demonstration sites: robot shuttles in Senboku (Akita Prefecture), Makuhari (Chiba Prefecture), and Fukuoka, electric carts in Wajima (Ishikawa Prefecture) and Kashiwa (Chiba Prefecture), Eiheiji-cho (Fukui Prefecture), and Chatan-cho (Okinawa Prefecture). Most take the form of shuttles or carts running along fixed routes at low speed.
+**Low-speed vehicle (LSV) demonstrations.** Japan carried out demonstrations of low-speed automated vehicles (LSVs), in which shuttles or electric carts run at low speed on fixed routes, in many regions across the country, such as Semboku in Akita, Wajima in Ishikawa, Eiheiji in Fukui, and Chatan in Okinawa.
 
 **Classification of platooning.** Japan classified truck platooning as a combination of three components.
-
-![Figure 27. Combinations of the components of platooning](../../images/Week12_12-2_p32.png)
-
-*Figure 27. Combinations of the components of platooning*
 
 | Component | Options | Adopted |
 |:-----|:-----|:-----|
@@ -769,24 +539,13 @@ The map in Figure 26 marks demonstration sites: robot shuttles in Senboku (Akita
 | (2) Structure of the road on which the automated vehicle travels | D exclusive road, E exclusive lane, F ordinary lane | E, F (2 types) |
 | (3) Mode of operation and responsibility for automated driving | G individual driver or vehicle assumes responsibility, H contracted party (individual driver of the vehicle ahead) assumes responsibility, I contracted party (automated driving operation company, etc.) assumes responsibility, J contracted party (road controller, etc.) assumes responsibility | I (1 type) |
 
-*Table 15. Components of Japan's classification of platooning*
+*Table 10. Components of Japan's classification of platooning*
 
 Multiplying the options adopted for the three components gives $2 \times 2 \times 1 = 4$ draft concepts: in exclusive lanes or in ordinary lanes, other vehicles either follow a vehicle operated by an automated driving operation company or the like, or form a convoy with it.
 
 The difference between following driving and convoy formation lies in how tightly the vehicles are coupled. In following driving, a following vehicle tracks the vehicle ahead and can leave or join the line while traveling, whereas in convoy formation several vehicles are bound into a single line and move together. The automated driving operation company was chosen as the responsible party because a business model was assumed in which the operator of the lead vehicle takes responsibility for the operation of the whole line.
 
-**NEDO's truck platooning vehicle.** NEDO's Energy ITS project developed a heavy truck platooning vehicle.
-
-![Figure 28. Configuration of NEDO's truck platooning vehicle](../../images/Week12_12-2_p34.png)
-
-*Figure 28. Configuration of NEDO's truck platooning vehicle*
-
-The truck in Figure 28 is equipped with a steering motor, a CCD camera that recognizes white lane lines, laser radar, millimeter-wave radar, a gap distance detector, radio and optical inter-vehicle communication devices, lamps that give information to the vehicle behind (control status indication, platooning sequence lamps, acceleration and deceleration indicator lamps), a human-machine interface (HMI) monitor and control switch at the driver's seat, and vehicle control equipment. This vehicle runs with CACC.
-
-1. The distance between vehicles is adjusted by sharing speed and acceleration information through inter-vehicle communication.
-2. The lateral motion (steering) of each vehicle is controlled so that steering safety is ensured even when several trucks are linked.
-
-Inter-vehicle communication is duplicated in two forms, radio and optical, because a loss of communication at short gaps can lead to a rear-end collision.
+**NEDO's truck platooning vehicles.** The heavy truck platooning vehicles developed by NEDO's Energy ITS project run with CACC. They adjust the inter-vehicle distance by sharing speed and acceleration information over vehicle-to-vehicle communication, and also control steering to ensure lateral safety even when several trucks are linked. Vehicle-to-vehicle communication was made redundant with two methods, radio and optical, because a communication loss at a short inter-vehicle distance could lead to a rear-end collision.
 
 The lessons from the European and Japanese cases are as follows. First, Europe used multinational projects and consortia to secure standards and spectrum shared by many countries and companies. Second, V2V is effective only when penetration reaches a certain level, so the limited speed of penetration must be compensated with infrastructure and aftermarket devices. Third, Japan built parts that everyone needs, such as the base data of maps, jointly as a cooperative area, and separated the paths of service vehicles and private vehicles to pursue both social problem solving and industrial competitiveness.
 
@@ -800,7 +559,7 @@ As seen in Section 1.2, Korea moved through national R&D programs such as u-Tran
 
 ### 3.1 The Autonomous Driving Technology Development Innovation Program
 
-The **Autonomous Driving Technology Development Innovation Program** is a cross-ministry R&D program pursued over seven years from 2021 to 2027 by four ministries, the Ministry of Trade, Industry and Energy, the Ministry of Science and ICT, the Ministry of Land, Infrastructure and Transport, and the Korean National Police Agency, and the **Korea Autonomous Driving Development Innovation Foundation (KADIF)** manages the program [30]. The goal is to complete the foundation for commercializing converged Level 4+ automated driving by 2027.
+The **Autonomous Driving Technology Development Innovation Program** is a cross-ministry R&D program pursued over seven years from 2021 to 2027 by four ministries, the Ministry of Trade, Industry and Energy, the Ministry of Science and ICT, the Ministry of Land, Infrastructure and Transport, and the Korean National Police Agency, and the **Korea Autonomous Driving Development Innovation Foundation (KADIF)** manages the program [31]. The goal is to complete the foundation for commercializing converged Level 4+ automated driving by 2027.
 
 | Field | Main Outputs | Technologies |
 |:-----|:-----|:-----|
@@ -810,7 +569,7 @@ The **Autonomous Driving Technology Development Innovation Program** is a cross-
 | Automated driving services | Seven major public services | Support for the transportation-disadvantaged, emergency management, real-time traffic management, shared vehicles, emergency vehicle support, urban environment management, traffic patrol |
 | Automated driving ecosystem | International standards, legal system, licensing system | International standards and legal system, driving and collision safety assessment, security stability assessment, assessment of the driving ability of automated driving software |
 
-*Table 16. The five fields of the Autonomous Driving Technology Development Innovation Program*
+*Table 11. The five fields of the Autonomous Driving Technology Development Innovation Program*
 
 > **Definition:** **SOTIF (Safety Of The Intended Functionality)** is a safety concept that deals with hazards that can arise even without a failure, because of the perception limits of sensors or unforeseen situations, and it is standardized as ISO 21448. It complements functional safety (ISO 26262), which deals with hazards caused by component failures.
 
@@ -822,11 +581,11 @@ The program proceeds in two steps. Step 1 (2021-2024) is a technology developmen
 
 The Korea Automotive Technology Institute (KATECH) is a research institute that develops and evaluates components and systems for automated vehicles and connected cars. The institute was introduced in the Week 2 appendix.
 
-![Figure 29. KATECH's test equipment for automated driving](../../images/Week12_12-3_p04.png)
+![Figure 9. KATECH's test equipment for automated driving](../../images/Week12_12-3_p04.png)
 
-*Figure 29. KATECH's test equipment for automated driving*
+*Figure 9. KATECH's test equipment for automated driving*
 
-The equipment in Figure 29 includes a light control chamber that tests the recognition performance of camera sensors by changing the intensity and direction of light, a V2X simulator and emulator that generates in the laboratory the V2X messages sent by many vehicles and roadside units to test communication devices, an MCU HILS that tests control logic with the controller (MCU) as real hardware, an electromagnetic compatibility (EMC) chamber, a 50 m radar chamber, and a V2X station vehicle that records V2X communication and vehicle data on real roads.
+The equipment in Figure 9 includes a light control chamber that tests the recognition performance of camera sensors by changing the intensity and direction of light, a V2X simulator and emulator that generates in the laboratory the V2X messages sent by many vehicles and roadside units to test communication devices, an MCU HILS that tests control logic with the controller (MCU) as real hardware, an electromagnetic compatibility (EMC) chamber, a 50 m radar chamber, and a V2X station vehicle that records V2X communication and vehicle data on real roads.
 
 > **Definition:** **HILS (Hardware-In-the-Loop Simulation)** is a test method in which the hardware under test is actually connected while the rest of the system is replaced by real-time simulation. It is safer and easier to repeat than tests in actual vehicles.
 
@@ -842,15 +601,15 @@ Automated vehicles recognize traffic safety facilities such as traffic signals, 
 | (KNPA 2) Development of enhanced traffic object perception and adverse condition resolution technology for Level 4 cooperative automated driving | Korea Institute of Civil Engineering and Building Technology | 2021-04 ~ 2025-12 (4 years 9 months) | About KRW 7.8 billion |
 | (KNPA 3) Development of infrastructure information fusion and management technology for real-time operation of traffic safety facilities | KATECH | 2021-04 ~ 2026-12 (5 years 9 months) | About KRW 7.4 billion |
 
-*Table 17. Projects of the Korean National Police Agency on traffic safety infrastructure for Level 4 automated driving*
+*Table 12. Projects of the Korean National Police Agency on traffic safety infrastructure for Level 4 automated driving*
 
 Depending on the material, the budget of (KNPA 3) is given as KRW 7.5 billion (Section 3.2) or as about KRW 7.374 billion. The Korean National Police Agency, the Korea Institute of Police Technology (KIPoT), and KADIF are involved in the three projects. Of the three projects, (KNPA 3) builds a system that collects and processes the information of traffic safety facilities in real time and delivers it to automated vehicles.
 
-![Figure 30. Configuration of the infrastructure-linked safe driving guide service of the (KNPA 3) project](../../images/Week12_12-3_p10.png)
+![Figure 10. Configuration of the infrastructure-linked safe driving guide service of the (KNPA 3) project](../../images/Week12_12-3_p10.png)
 
-*Figure 30. Configuration of the infrastructure-linked safe driving guide service of the (KNPA 3) project*
+*Figure 10. Configuration of the infrastructure-linked safe driving guide service of the (KNPA 3) project*
 
-The information flow in Figure 30 is as follows.
+The information flow in Figure 10 is as follows.
 
 1. The traffic safety facilities of the test bed regions (Daegu, Siheung) are analyzed and stored in the traffic safety facility database server.
 2. Traffic signals and object detectors send real-time movement information of pedestrians and vehicles to the infrastructure edge platform.
@@ -871,7 +630,7 @@ There are four safe driving guide services.
 | 3 | Detour route guidance | Road closure, road flooding |
 | 4 | Right of way | Non-signalized (roundabout) intersections (linked with the KNPA 1 and KNPA 2 projects) |
 
-*Table 18. Safe driving guide services of the (KNPA 3) project*
+*Table 13. Safe driving guide services of the (KNPA 3) project*
 
 **Development items.** The (KNPA 3) project develops a server that collects and manages the information of traffic safety facilities (road markings, safety signs, traffic signals) through the I2X interface device and the infrastructure edge platform, scenarios and vehicle platforms for evaluating the link between traffic safety facilities and automated vehicles, and a validity analysis and usage guidelines for the information, and it carries out public road demonstrations on the Daegu test bed with a hybrid terminal that uses both WAVE and LTE.
 
@@ -883,11 +642,11 @@ There are four safe driving guide services.
 
 The (MOTIE 25) project of the Ministry of Trade, Industry and Energy, development of cooperative vehicle control technology based on fusion of surrounding environment information, aims at cooperative automated driving that goes beyond the limits of the vehicle's own sensors by sharing the sensor information of surrounding vehicles over V2V.
 
-![Figure 31. Limits and goals of the cooperative vehicle control project](../../images/Week12_12-3_p15.png)
+![Figure 11. Limits and goals of the cooperative vehicle control project](../../images/Week12_12-3_p15.png)
 
-*Figure 31. Limits and goals of the cooperative vehicle control project*
+*Figure 11. Limits and goals of the cooperative vehicle control project*
 
-The top of Figure 31 matches the limits at the start of the project in 2023 (AS-IS) with the goals (TO-BE).
+The top of Figure 11 matches the limits at the start of the project in 2023 (AS-IS) with the goals (TO-BE).
 
 | Limits at the Start (AS-IS) | Goals (TO-BE) |
 |:-----|:-----|
@@ -895,9 +654,9 @@ The top of Figure 31 matches the limits at the start of the project in 2023 (AS-
 | Automated vehicles have limits in the perception area of their own sensors, and ways to overcome them are needed | Expand the perception area by fusing the data of the own vehicle and surrounding vehicles |
 | Cooperative vehicle control technology that overcomes the driving limit situations of automated driving systems needs to be verified | Develop vehicle control technology that improves driving convenience and safety through the cooperation of multiple vehicles |
 
-*Table 19. Limits at the start and goals of the cooperative vehicle control project*
+*Table 14. Limits at the start and goals of the cooperative vehicle control project*
 
-The lower left of Figure 31 shows the expansion of the perception area. With the perception range of the own vehicle's sensors (small area), the work zone hidden behind the vehicle ahead cannot be seen, but with the perception range fused with surrounding vehicles (large area), it can. The lower right shows five or more cooperative vehicle control technologies.
+The lower left of Figure 11 shows the expansion of the perception area. With the perception range of the own vehicle's sensors (small area), the work zone hidden behind the vehicle ahead cannot be seen, but with the perception range fused with surrounding vehicles (large area), it can. The lower right shows five or more cooperative vehicle control technologies.
 
 1. Support for passing non-signalized intersections
 2. Safety support at diverging and merging sections
@@ -909,7 +668,7 @@ The lower left of Figure 31 shows the expansion of the perception area. With the
 
 > **Definition:** A **cooperative MRM (C-MRM)** performs the MRM more safely in cooperation with surrounding vehicles, for example when surrounding vehicles slow down or make room while a failed vehicle pulls over to the shoulder.
 
-This project refers to SAE J3216 for the terms and classification of cooperative driving automation (CDA) [31]. J3216 divides the level of cooperation into four classes: status-sharing (class A), intent-sharing (class B), agreement-seeking (class C), and prescriptive (class D), and the details are covered in Week 11.
+This project refers to SAE J3216 for the terms and classification of cooperative driving automation (CDA) [32]. J3216 divides the level of cooperation into four classes: status-sharing (class A), intent-sharing (class B), agreement-seeking (class C), and prescriptive (class D), and the details are covered in Week 11.
 
 The final goal of the project is to develop an N2N (many vehicles to many vehicles) cooperative control module, in which multiple vehicles cooperate with one another in a V2V-based automated driving system, and to verify it with actual vehicles on proving grounds, public roads, and living labs. Its six technology areas are extending the perception range, cooperative positioning and path optimization, N2N cooperative control, verification with actual vehicles, vehicle platforms with sidelink V2V communication, and requirement specifications (use cases and metadata for V2V messages).
 
@@ -944,71 +703,26 @@ The **Development of Advanced Infra Systems for Automated Driving (C-AHS)** of t
 | Demonstrations | 2 on public interstate highways (4 cars) |
 | Development content | LDM based on a precise digital map, seamless V2X communication module, real-time road traffic information collection systems, improvement of road structure for precise positioning and sensor perception, road structure construction manual for automated driving |
 
-*Table 20. Overview of the smart road system for cooperative automated driving project*
+*Table 15. Overview of the smart road system for cooperative automated driving project*
 
-![Figure 32. Configuration of KATECH's cooperative automated driving test vehicle](../../images/Week12_12-3_p20.png)
-
-*Figure 32. Configuration of KATECH's cooperative automated driving test vehicle*
-
-The test vehicle in Figure 32 is equipped with a camera sensor, a radar sensor, a V2X communication module, an automated control ECU, and a user interface, and the automated control ECU controls the motor driven power steering (MDPS) and electronic stability control (ESC).
-
-> **Definition:** **MDPS (Motor Driven Power Steering)** is a device that assists steering with an electric motor; because the steering angle can be controlled by electrical signals, it is used for lateral control in automated driving.
-
-![Figure 33. Configuration of the smart road system for cooperative automated driving](../../images/Week12_12-3_p21.png)
-
-*Figure 33. Configuration of the smart road system for cooperative automated driving*
-
-The system in Figure 33 consists of four elements.
+The system consists of four elements.
 
 1. **LDM (Local Dynamic Map):** It manages road incident, weather and traffic, and road characteristic information overlaid on a precise map.
 2. **CGPS system:** Reference stations at the Seoul tollgate, Osan IC, North Yeoju IC, and the Yeoju test road generate correction information for satellite positioning and distribute it through the communication center and receiving stations.
 3. **Hybrid V2X communication:** It delivers the LDM information and positioning correction information of the main control center by hybrid V2X communication between roadside units and vehicles.
 4. **CAV (connected and automated vehicle):** It controls the vehicle by combining precise positioning, the LDM, and vehicle sensors.
 
-> **Definition:** A **CGPS system** is a system in which reference stations whose positions are precisely known compute the errors of satellite signals and generate and distribute correction information. Vehicles apply this correction information to improve positioning accuracy. The source material does not spell out the abbreviation.
+> **Definition:** A **CGPS system** is a system in which reference stations whose positions are precisely known compute the errors of satellite signals and generate and distribute correction information. Vehicles apply this correction information to improve positioning accuracy.
 
-The system architecture inside the vehicle is shown in Figure 34.
-
-```mermaid
-flowchart LR
-    ANT["V2X antenna"] --> WAVE["WAVE module<br/>(TIM/PVD, LDM layer 3,<br/>CDGPS carrier information)"]
-    WAVE --> VLDM["Vehicle LDM<br/>(LDM layer 1 and 2 DB)"]
-    WAVE --> LDMP["LDM processing module<br/>(TIM/PVD ASN.1 encoding and decoding,<br/>ADASISv3 LDM reconstruction)"]
-    VLDM --> LDMP
-    GNSS["GNSS receiver"] --> POS["High-precision hybrid positioning module<br/>(fusion of CDGPS, LDM, IVN and IMU, ADAS,<br/>map matching)"]
-    LDMP --> POS
-    CAM["Video sensor"] --> IMG["Image processing module<br/>(lane recognition, lane state judgment and transmission)"]
-    RAD["Radar"] --> RPC["Radar processing unit<br/>(frequency characteristic analysis, offline)"]
-    LDMP --> DCU["Cooperative automated driving control platform (DCU)<br/>local task manager, dynamic obstacle map,<br/>distance keeper, lane keeper,<br/>longitudinal control, lateral control"]
-    POS --> DCU
-    IMG --> DCU
-    RAD --> DCU
-    DCU --> MDPS["MDPS"]
-    DCU --> ESC["ESC"]
-    DCU <--> UI["User interface"]
-```
-
-*Figure 34. System architecture of the cooperative automated driving vehicle*
-
-In Figure 34, information received through V2X passes through the WAVE module and is organized into the LDM, and the high-precision positioning module fuses satellite positioning, correction information, and vehicle sensors to fit the vehicle's exact position onto the map. In the control platform (DCU), the local task manager decides the task suited to the service situation, the distance keeper and lane keeper functions produce targets based on the dynamic obstacle map, and the longitudinal and lateral control logic send commands to the ESC and MDPS. In the figure, PVD (probe vehicle data) is the message in which a vehicle sends the status data it collects while driving to a roadside unit (Week 11), ASN.1 is the notation in which V2X messages are encoded, ADASIS is the standard interface that delivers the road-ahead information of a map to ADAS controllers, and the IMU is the inertial measurement unit that measures acceleration and angular velocity.
+Inside the test vehicle, the WAVE module and the LDM processing module organize the information received over V2X into the LDM, the high-precision positioning module fuses satellite positioning, correction information, and vehicle sensors to place the vehicle's position on the map, and the cooperative automated driving control platform sends longitudinal and lateral control commands to the electronic stability control (ESC) and the motor driven power steering (MDPS).
 
 > **Definition:** **CDGPS (Carrier-phase Differential GPS)** is a correction method that also uses the carrier phase of satellite signals relative to a reference station, achieving positioning accuracy of a few centimeters.
 
 **Comprehensive performance evaluation.** The project carried out a comprehensive performance evaluation to check whether cooperative automated driving services actually succeed.
 
-```mermaid
-flowchart LR
-    C["Center LDM<br/>Information generation"] --> R["Roadside equipment (RSE)<br/>Information relay"]
-    R --> O["On-board equipment (OBE)<br/>Information reception"]
-    O --> G["Vehicle controller<br/>(vehicle gateway)<br/>Control command delivery"]
-    G --> H["Driver display terminal<br/>Control information display"]
-```
-
-*Figure 35. Steps for checking service success in the comprehensive performance evaluation*
-
 The evaluation concept is as follows. When the roadside equipment sends information such as TIM and roadside alerts (RSA) generated by the center LDM to the on-board equipment, the evaluation first checks whether the vehicle received the information, then whether the controller and display terminal used the information, and then whether the vehicle actually moved in accordance with the information in the control section so that the service succeeded. The result of each step is judged by collecting and analyzing logs on the vehicle side.
 
-The first comprehensive performance evaluation section is about 7 km from Yangji IC to Deokpyeong IC. The comprehensive performance evaluation section, made up of 10 services (one round trip), was driven 22 round trips, and after vehicle-level considerations such as power, communication speed, and vibration were applied, an integrated test of the LDM, V2X, and vehicles was carried out. The results are shown in Table 21.
+The first comprehensive performance evaluation section is about 7 km from Yangji IC to Deokpyeong IC. The comprehensive performance evaluation section, made up of 10 services (one round trip), was driven 22 round trips, and after vehicle-level considerations such as power, communication speed, and vibration were applied, an integrated test of the LDM, V2X, and vehicles was carried out. The results are shown in Table 16.
 
 | Symbol | Judgment Criterion | Result (Times) | Ratio (%) |
 |:-----|:-----|-----:|-----:|
@@ -1017,52 +731,19 @@ The first comprehensive performance evaluation section is about 7 km from Yangji
 | X | The expected message was not received | 11 | 5.0 |
 | Total | | 220 | 100.0 |
 
-*Table 21. Results of the comprehensive performance evaluation of the smart road system for cooperative automated driving*
+*Table 16. Results of the comprehensive performance evaluation of the smart road system for cooperative automated driving*
 
 The total number of trials is $10 \times 22 = 220$ because 10 services were driven 22 round trips. Each ratio is the number of results divided by 220; for example, O is $196 / 220 \approx 0.891$, that is, 89.1%. Adding the three results gives $196 + 13 + 11 = 220$ trials. Because the cases in which the message was not received or a wrong message was mixed in add up to about 10.9%, it can be seen that controlling vehicles with V2X information alone in a real road environment requires decision logic that prepares for reception failures and errors (for example, cross-checking with sensor information).
 
 ### 3.7 Public Road Test Sections and Proving Grounds
 
-Korea has several public road sections and proving grounds (PG) where automated driving and V2X can be tested.
-
-| Public Road Test Section | Size |
-|:-----|-----:|
-| Pangyo Zero City | 19 km |
-| Daegu area highway | 15 km |
-| Daegu Alpha City | 980,000 m² |
-| Gyeongbu Expressway | 7 km |
-| Gyeongbu Expressway | 40 km |
-| Daejeon and Sejong C-ITS test bed | 87.8 km |
-
-*Table 22. Public road test sections for automated driving in Korea*
-
-![Figure 36. Proving grounds for automated driving in Korea](../../images/Week12_12-3_p26.png)
-
-*Figure 36. Proving grounds for automated driving in Korea*
-
-Figure 36 shows the proving grounds operated by K-City, KATECH, the Korea Intelligent Automotive Parts Promotion Institute (KIAPI) in Daegu, and vehicle and parts manufacturers. Proving grounds allow dangerous scenarios to be tested repeatedly in a controlled environment without ordinary vehicles, and public road sections allow systems to be verified amid real traffic and infrastructure. The two environments complement each other.
+Korea has public-road test sections such as Pangyo Zero City (19 km), the Daejeon and Sejong C-ITS testbed (87.8 km), and sections of the Gyeongbu Expressway, and proving grounds (PG) such as K-City, KATECH, and the Korea Intelligent Automotive Parts Promotion Institute (KIAPI) in Daegu. A proving ground allows dangerous scenarios to be tested repeatedly in a controlled environment without ordinary vehicles, while a public-road section allows the system to be verified within real traffic and infrastructure, so the two environments complement each other.
 
 ### 3.8 K-City
 
 **K-City (an experimental city for automated driving)** is a dedicated proving ground for automated driving built at the Korea Automobile Testing and Research Institute (KATRI) of the Korea Transportation Safety Authority in Hwaseong, Gyeonggi Province.
 
-![Figure 37. Overall view of K-City, the experimental city for automated driving](../../images/Week12_12-3_p29.png)
-
-*Figure 37. Overall view of K-City, the experimental city for automated driving*
-
-K-City reproduces real road environments in five zones.
-
-| Zone | Facilities |
-|:-----|:-----|
-| Urban roads | 7 signalized intersections, 1 bus-only lane, 4 building facades, 2 bus and taxi stops |
-| Community roads | 2 signalized intersections, 5 non-signalized intersections, 1 school zone, 1 roundabout, 1 bicycle road, 1 pedestrian road, 1 shoulder parking facility |
-| Motorway | 1 driving lane, 3 gates, 1 median barrier, 1 noise barrier, 2 diverging and merging sections |
-| Suburban roads | 2 signalized intersections, 4 non-signalized intersections, 1 communication shadow area, 1 GPS blockage (tunnel), 1 tree-lined road, 1 construction road, 1 roundabout, 1 railroad crossing |
-| Automated parking facility | 1 automated parking facility |
-
-*Table 23. Zones and facilities of K-City*
-
-It is important that communication shadow and GPS blockage zones were built on purpose. Connected automated driving depends on communication and satellite positioning, so how the system responds when these are cut off must be tested.
+K-City reproduces real road environments in five zones: urban roads, community roads (school zone, roundabout, bicycle lane, and so on), a motorway, suburban roads (railroad crossing, construction road, tunnel, and so on), and an automated parking facility. Among them, it is important that a communication shadow zone and a GPS-blocking tunnel were built on purpose. Because connected automated driving depends on communication and satellite positioning, how the system responds when these are lost must be tested.
 
 K-City was completed in December 2018 and opened to companies, universities, and research institutes developing automated vehicles.
 
@@ -1070,58 +751,19 @@ K-City was completed in December 2018 and opened to companies, universities, and
 
 **C-ITS pilot project.** The Ministry of Land, Infrastructure and Transport carried out the C-ITS pilot project around Daejeon and Sejong from July 2014 to July 2017. It defined 15 services that needed to be introduced first and applied them to an 87.8 km section of expressways, national roads, urban roads, and so on.
 
-![Figure 38. Construction area of the C-ITS pilot project](../../images/Week12_12-3_p30a.png)
+In the pilot, the traffic information center sent real-time data collected by roadside infrastructure devices to WAVE base stations to disseminate incidents and traffic conditions to vehicles, and vehicles exchanged sudden deceleration and stop notifications, vehicle approach notifications, and rear-end collision warnings with each other.
 
-*Figure 38. Construction area of the C-ITS pilot project*
+The 15 services were listed in Week 11, Section 1.4. They overlap considerably with the V2V and V2I services of the U.S. VSC seen in Section 1.6, but they include services tailored to Korea's traffic environment, such as yellow bus (school bus) operation guidance and speed control in school zones and silver zones.
 
-Adding the section lengths in Figure 38 gives the total length. Expressways total 26.0 km, the Daejeon-Dangjin line (18.5 km) plus the Honam branch line (7.5 km); national roads total 2.9 km on National Route 1; and urban roads total 58.9 km, downtown Sejong (13.1 km) plus downtown Daejeon (45.8 km).
-
-```math
-26.0 + 2.9 + 58.9 = 87.8\ \text{km}
-```
-
-![Figure 39. Service concept of the C-ITS pilot project](../../images/Week12_12-3_p30b.png)
-
-*Figure 39. Service concept of the C-ITS pilot project*
-
-Figure 39 is the operating concept of C-ITS. Infrastructure devices on the road collect real-time data and send them to the traffic information center, and the traffic information center sends traffic information to WAVE base stations. When an unexpected incident occurs ahead, vehicle-to-infrastructure communication spreads real-time traffic conditions and incident information, collects vehicle status information, and provides precise position information. Vehicle-to-vehicle communication exchanges notifications of hard deceleration and stops, approaching vehicle notifications, and rear-end collision warnings. A vehicle that receives the information can display it inside the vehicle and take a detour.
-
-![Figure 40. The 15 C-ITS services of the Ministry of Land, Infrastructure and Transport](../../images/Week12_12-3_p31.png)
-
-*Figure 40. The 15 C-ITS services of the Ministry of Land, Infrastructure and Transport*
-
-The 15 services in Figure 40 were listed in Week 11, Section 1.4. They overlap considerably with the V2V and V2I services of the U.S. VSC seen in Section 1.6, but they include services tailored to Korea's traffic environment, such as yellow bus (school bus) operation guidance and speed control in school zones and silver zones.
-
-**C-ITS demonstration projects.** Following the pilot project, regional demonstration projects were carried out from 2018.
-
-| Item | Seoul C-ITS Demonstration (MOLIT and Seoul Metropolitan Government) | Jeju Special Self-Governing Province C-ITS Demonstration | Expressway C-ITS Demonstration |
-|:-----|:-----|:-----|:-----|
-| Period | 2018-01 ~ 2020-12 | 2018-01 ~ 2020-12 | 2018-05 ~ 2019-09 |
-| Overview | Building a cooperative automated driving pilot zone in the Sangam DMC area | Developing and implementing 15 basic C-ITS services and 4 Jeju-specific services on 300 km of main roads | Building C-ITS infrastructure on a total 85 km section and distributing C-ITS terminals to 500 commercial vehicles (buses, freight trucks) |
-| Goal | Preparing Seoul's future transportation by converging various communication infrastructures such as WAVE, C-V2X, and 5G | Building LTE-WAVE V2X that combines LTE and WAVE and developing an LTE-based precise positioning solution | Developing and verifying 17 C-ITS services suited to the actual expressway environment |
-
-*Table 24. C-ITS demonstration projects in Korea*
-
-The three demonstration projects tested different environments (dense downtown, the wide-area road network of a tourist region, expressways) and different communication methods. Seoul is characterized by the convergence of several communication methods, Jeju by the combination of LTE and WAVE, and the expressway project by the deployment of terminals centered on commercial vehicles. As seen in Week 1, this experience became the background of the process in which LTE-V2X was chosen as the single communication method for C-ITS in December 2023.
+**C-ITS demonstration projects.** Following the pilot, regional demonstration projects were carried out from 2018 in Seoul (the Sangam DMC area, convergence of several communication infrastructures such as WAVE, C-V2X, and 5G), Jeju (300 km of main roads, V2X combining LTE and WAVE and LTE-based precise positioning), and on expressways (an 85 km section, distribution of terminals to 500 commercial vehicles such as buses and trucks and verification of 17 C-ITS services). As seen in Week 1, this experience became the background for choosing LTE-V2X as the single communication method of C-ITS in December 2023.
 
 ### 3.10 Pangyo Zero City
 
-The **Pangyo Zero City automated driving demonstration complex project** built an automated driving demonstration complex in the second Pangyo Techno Valley (Zero City) in Seongnam, Gyeonggi Province.
-
-1. **Period:** November 2015-December 2019
-2. **Goal:** Create a 5G pilot network and infrastructure to make the world's first 5G automated driving demonstration complex targeting a residential area.
-3. **Communication:** Provide a hybrid V2X network service that can use dedicated LTE with enhanced security and WAVE at the same time.
-4. **Participating companies:** KT builds the hybrid V2X network service and the 5G pilot network, and Chemtronics provides hybrid V2X terminals that can use both LTE and WAVE.
-
-![Figure 41. The LTE-WAVE hybrid V2X network of Pangyo Zero City](../../images/Week12_12-3_p34.png)
-
-*Figure 41. The LTE-WAVE hybrid V2X network of Pangyo Zero City*
-
-In Figure 41, the automated driving control center communicates with the V2X terminals of vehicles over LTE, and vehicles communicate with each other directly over WAVE. LTE is used for wide-area control and information provision and WAVE for direct communication that requires low latency, a configuration that uses the strengths of both methods together. The technical differences between WAVE and LTE-V2X are covered in Weeks 13 and 14.
+The **Pangyo Zero City automated driving testbed project** (November 2015-December 2019) built a 5G automated driving testbed targeting a residential area in Pangyo 2nd Techno Valley, Seongnam, Gyeonggi-do. The automated driving control center communicated with the vehicles' V2X terminals over a dedicated LTE network with strengthened security, and vehicles communicated directly with each other over WAVE, in a hybrid V2X network. LTE is used for wide-area control and information provision and WAVE for direct communication that needs low latency, a configuration that uses the strengths of both methods. The technical differences between WAVE and LTE-V2X are covered in Weeks 13 and 14.
 
 ### 3.11 Comparison and Lessons from the Cases of Each Country
 
-Comparing the cases of the four regions by the same criteria gives Table 25.
+Comparing the cases of the four regions by the same criteria gives Table 17.
 
 | Item | United States | Europe | Japan | Korea |
 |:-----|:-----|:-----|:-----|:-----|
@@ -1130,9 +772,9 @@ Comparing the cases of the four regions by the same criteria gives Table 25.
 | Distinctive approach | Joint industry development of pre-competitive common technology, pilots that solve regional problems | Securing multinational standards and spectrum, staged services of Day 1, 2, 3 | Joint construction of the cooperative area of the dynamic map, separate paths for service and private vehicles | Building nationwide infrastructure, linking infrastructure information (traffic safety facilities, LDM) with vehicles |
 | Trend of communication methods | Transition from DSRC to C-V2X | Parallel discussion of ITS-G5 (based on IEEE 802.11p) and C-V2X | As of 2020, safety communication in the 760 MHz band, ETC2.0 at 5.8 GHz | Hybrid WAVE and LTE demonstrations, then unification on LTE-V2X |
 
-*Table 25. Comparison of how each country pursues connected automated driving*
+*Table 17. Comparison of how each country pursues connected automated driving*
 
-The lessons common to Table 25 are as follows.
+The lessons common to Table 17 are as follows.
 
 1. **Staged demonstration:** Every country went through proof of concept, field operational tests, pre-deployment, and deployment in order. The data obtained at each stage become the basis for the design and institutions of the next stage.
 2. **Penetration rate:** V2V is effective only when there are partners to communicate with, so the penetration rate determines the success of services. Because of the limited speed of fleet replacement, mandates, aftermarket devices, priority deployment in commercial vehicles, and infrastructure (V2I) services are needed together.
@@ -1158,7 +800,7 @@ Connect each situation with the concept that serves as the basis for judgment.
 | Each company builds its own high-definition map, duplicating costs. | **The cooperative area of the dynamic map.** The static base data are built jointly, and companies compete with additional services on top of the dynamic information. |
 | A work zone hidden behind the vehicle ahead cannot be seen by the own vehicle's sensors. | **V2V-based perception area expansion.** The sensor information of surrounding vehicles is shared as metadata and fused to widen the perception range. |
 
-*Table 26. Concepts to connect to each situation and the reasons*
+*Table 18. Concepts to connect to each situation and the reasons*
 
 **True/False Check:**
 
@@ -1169,7 +811,7 @@ Connect each situation with the concept that serves as the basis for judgment.
 | According to C2C-CC, traffic information sharing services need a higher penetration rate than active safety functions. | **F.** Traffic information sharing needs 5% or more, while active safety functions need 90% or more. |
 | In Japan's dynamic map, signal timing information belongs to the dynamic layer. | **T.** V2X information that changes in less than 1 second (surrounding vehicles, pedestrians, signal timing) is the dynamic layer. |
 | The winning city of the Smart City Challenge received USD 500 million from the DOT. | **F.** USD 500 million is the total of partnership pledges secured by the finalists, and the winner, Columbus, received up to USD 40 million from the DOT. |
-| The C-ITS pilot project of the Ministry of Land, Infrastructure and Transport tested 15 services on an 87.8 km section around Daejeon and Sejong. | **T.** It was carried out in 2014-2017 on a section combining 26.0 km of expressways, 2.9 km of national roads, and 58.9 km of urban roads. |
+| The C-ITS pilot project of the Ministry of Land, Infrastructure and Transport tested 15 services on an 87.8 km section around Daejeon and Sejong. | **T.** In 2014-2017 it tested 15 services that needed to be introduced first on an 87.8 km section combining expressways, national roads, and urban roads. |
 
 ---
 
@@ -1182,7 +824,7 @@ Connect each situation with the concept that serves as the basis for judgment.
 | Development stages | The United States, Europe, Japan, and Korea all prepared for connected automated driving in the order of proof of concept, field operational tests, pre-deployment, and deployment. |
 | U.S. framework | The DOT's ITS JPO coordinates several operating administrations, and the program progressed from VII and IntelliDrive to the Connected Vehicle program. |
 | CAMP and VSC | An automaker consortium jointly developed pre-competitive V2V technology, security, and test methods, and VSC defined 15 V2V and 19 V2I safety services. |
-| VSC-A and EEBL | V2V applications were mapped to crash scenarios, and V2X functions such as EEBL were also included as assessment items in the Euro NCAP 2025 Roadmap. |
+| VSC-A and EEBL | V2V applications were mapped to crash scenarios, and V2X functions such as EEBL were also included in the assessment plans of the Euro NCAP 2025 Roadmap. |
 | SPMD | In 2011-2014, about 3,000 DSRC vehicles in Ann Arbor measured the effects of V2V safety applications on real roads. |
 | CV pilots | They were carried out in New York City (urban safety and pedestrians), Wyoming (winter highway weather), and Tampa (downtown express lanes and transit) in three phases with progress gates. |
 | EU projects | Multinational projects running through FP6, FP7, and Horizon 2020 developed cooperative systems and automated driving, and C2C-CC led the standards on the vehicle side. |
@@ -1300,12 +942,12 @@ Connect each situation with the concept that serves as the basis for judgment.
 
     </details>
 
-12. **C-ITS pilot and demonstration projects:** Break down the 87.8 km section of the Daejeon and Sejong C-ITS pilot project by road type, and explain what each of the three later demonstration projects tested.
+12. **C-ITS pilot and demonstration projects:** Give the period, section length, and number of services of the Daejeon and Sejong C-ITS pilot project, and explain what each of the three later demonstration projects tested.
 
     <details>
     <summary>Answer</summary>
 
-    Expressways are 26.0 km (Daejeon-Dangjin line 18.5 km and Honam branch line 7.5 km), national roads 2.9 km (National Route 1), and urban roads 58.9 km (downtown Sejong 13.1 km and downtown Daejeon 45.8 km), and the sum is $26.0 + 2.9 + 58.9 = 87.8$ km. The Seoul demonstration tested the convergence of several communication infrastructures such as WAVE, C-V2X, and 5G in the Sangam DMC area, the Jeju demonstration tested V2X combining LTE and WAVE and LTE-based precise positioning on 300 km of main roads, and the expressway demonstration distributed terminals to 500 commercial vehicles on an 85 km section and tested 17 C-ITS services.
+    The pilot project tested 15 services that needed to be introduced first on an 87.8 km section combining expressways, national roads, and urban roads from July 2014 to July 2017. The Seoul demonstration tested the convergence of several communication infrastructures such as WAVE, C-V2X, and 5G in the Sangam DMC area, the Jeju demonstration tested V2X combining LTE and WAVE and LTE-based precise positioning on 300 km of main roads, and the expressway demonstration distributed terminals to 500 commercial vehicles on an 85 km section and tested 17 C-ITS services.
 
     </details>
 
@@ -1330,19 +972,20 @@ Connect each situation with the concept that serves as the basis for judgment.
 13. Tampa Hillsborough Expressway Authority, *Connected Vehicle Pilot Deployment Program: Data Management Plan, Tampa (THEA)*, U.S. Department of Transportation, Rep. FHWA-JPO-17-462, Oct. 2017.
 14. Qualcomm Technologies, "Panasonic, Qualcomm and Ford Join Forces on First U.S. Deployment for C-V2X Vehicle Communications in Colorado," press release, Jun. 2018. https://www.qualcomm.com/news/releases/2018/06/panasonic-qualcomm-and-ford-join-forces-first-us-deployment-c-v2x-vehicle
 15. Qualcomm Technologies, "5G NR based C-V2X," presentation. https://www.qualcomm.com/media/documents/files/5g-nr-based-c-v2x-presentation.pdf
-16. The White House, "FACT SHEET: Obama Administration Announces Columbus, OH Winner of the \$40 Million Smart City Challenge to Pioneer the Future of Transportation," Jun. 23, 2016. https://obamawhitehouse.archives.gov/the-press-office/2016/06/23/fact-sheet-obama-administration-announces-columbus-oh-winner-40-million
-17. 조순기, "국외 C-ITS 정책 및 기술개발 동향," *교통 기술과 정책*, vol. 12, no. 2, 2015. https://koreascience.kr/article/JAKO201515964635984.pdf
-18. ERTRAC Task Force Connectivity and Automated Driving, *Automated Driving Roadmap*, version 5.0, Brussels, Belgium, Jul. 2015.
-19. CAR 2 CAR Communication Consortium, *Guidance for Day 2 and Beyond Roadmap*, C2CCC_WP_2072, Jul. 2021. https://www.car-2-car.org/fileadmin/documents/General_Documents/C2CCC_WP_2072_RoadmapDay2AndBeyond_V1.2.pdf
-20. CAR 2 CAR Communication Consortium, *C2C-CC Manifesto: Overview of the C2C-CC System*, version 1.1, Aug. 2007.
-21. European Commission, *Horizon 2020 Work Programme 2016-2017* and *Horizon 2020 Work Programme 2018-2020*, Smart, green and integrated transport: Automated Road Transport calls.
-22. 5GAA, "5GAA C-V2X Workshop and Demonstration, 10 July 2018, Paris, France." https://5gaa.org/5gaa-c-v2x-workshop-and-demonstration-10-july-2018-paris-france/
-23. AdaptIVe Consortium, *AdaptIVe Final Report*, Deliverable D1.0, 2017. https://www.adaptive-ip.eu/files/adaptive/content/downloads/AdaptIVe-SP1-v1-0-DL-D1-0-Final_Report.pdf
-24. Daimler AG, "World premiere: Mercedes-Benz Future Bus with CityPilot," press release, Jul. 2016.
-25. Cabinet Office, Government of Japan, *SIP Automated Driving for Universal Services (SIP-adus) R&D Plan*, 2018.
-26. 自動走行ビジネス検討会, "自動走行の実現に向けた取組報告と方針 Version 4.0," 経済産業省, 国土交通省, May 2020.
-27. ETSI, *Intelligent Transport Systems (ITS); Vehicular Communications; Basic Set of Applications; Local Dynamic Map (LDM); Rationale for and guidance on standardization*, ETSI TR 102 863 V1.1.1, Jun. 2011.
-28. ITU-R, *Examples of arrangements for Intelligent Transport Systems deployments under the mobile service*, Report ITU-R M.2444-0, 2018.
-29. IT Strategic Headquarters, Government of Japan, *Public-Private ITS Initiative/Roadmaps 2020*, 2020.
-30. 자율주행기술개발혁신사업단(KADIF), "자율주행기술개발 혁신사업." https://www.kadif.kr/business/selfDrivingTech.php
-31. SAE International, *Taxonomy and Definitions for Terms Related to Cooperative Driving Automation for On-Road Motor Vehicles*, SAE J3216, 2020.
+16. N. Fletcher, "DOT Safety Plan Promotes Wireless Communications on Roadways," *Transport Topics*, Aug. 16, 2024. https://ttnews.com/articles/usdot-connected-infrastructure
+17. The White House, "FACT SHEET: Obama Administration Announces Columbus, OH Winner of the \$40 Million Smart City Challenge to Pioneer the Future of Transportation," Jun. 23, 2016. https://obamawhitehouse.archives.gov/the-press-office/2016/06/23/fact-sheet-obama-administration-announces-columbus-oh-winner-40-million
+18. 조순기, "국외 C-ITS 정책 및 기술개발 동향," *교통 기술과 정책*, vol. 12, no. 2, 2015. https://koreascience.kr/article/JAKO201515964635984.pdf
+19. ERTRAC Task Force Connectivity and Automated Driving, *Automated Driving Roadmap*, version 5.0, Brussels, Belgium, Jul. 2015.
+20. CAR 2 CAR Communication Consortium, *Guidance for Day 2 and Beyond Roadmap*, C2CCC_WP_2072, Jul. 2021. https://www.car-2-car.org/fileadmin/documents/General_Documents/C2CCC_WP_2072_RoadmapDay2AndBeyond_V1.2.pdf
+21. CAR 2 CAR Communication Consortium, *C2C-CC Manifesto: Overview of the C2C-CC System*, version 1.1, Aug. 2007.
+22. European Commission, *Horizon 2020 Work Programme 2016-2017* and *Horizon 2020 Work Programme 2018-2020*, Smart, green and integrated transport: Automated Road Transport calls.
+23. 5GAA, "5GAA C-V2X Workshop and Demonstration, 10 July 2018, Paris, France." https://5gaa.org/5gaa-c-v2x-workshop-and-demonstration-10-july-2018-paris-france/
+24. AdaptIVe Consortium, *AdaptIVe Final Report*, Deliverable D1.0, 2017. https://www.adaptive-ip.eu/files/adaptive/content/downloads/AdaptIVe-SP1-v1-0-DL-D1-0-Final_Report.pdf
+25. Daimler AG, "World premiere: Mercedes-Benz Future Bus with CityPilot," press release, Jul. 2016.
+26. Cabinet Office, Government of Japan, *SIP Automated Driving for Universal Services (SIP-adus) R&D Plan*, 2018.
+27. 自動走行ビジネス検討会, "自動走行の実現に向けた取組報告と方針 Version 4.0," 経済産業省, 国土交通省, May 2020.
+28. ETSI, *Intelligent Transport Systems (ITS); Vehicular Communications; Basic Set of Applications; Local Dynamic Map (LDM); Rationale for and guidance on standardization*, ETSI TR 102 863 V1.1.1, Jun. 2011.
+29. ITU-R, *Examples of arrangements for Intelligent Transport Systems deployments under the mobile service*, Report ITU-R M.2444-0, 2018.
+30. IT Strategic Headquarters, Government of Japan, *Public-Private ITS Initiative/Roadmaps 2020*, 2020.
+31. 자율주행기술개발혁신사업단(KADIF), "자율주행기술개발 혁신사업." https://www.kadif.kr/business/selfDrivingTech.php
+32. SAE International, *Taxonomy and Definitions for Terms Related to Cooperative Driving Automation for On-Road Motor Vehicles*, SAE J3216, 2020.
