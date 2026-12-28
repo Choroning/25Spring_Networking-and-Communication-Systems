@@ -1,4 +1,4 @@
-# 5주차 이론 — 프로토콜과 계층 구조
+# 5주차 이론 — 프로토콜과 계층구조
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 

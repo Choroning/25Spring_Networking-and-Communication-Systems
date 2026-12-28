@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../README.ko.md) | [English](README.md) | [한국어](README.ko.md)
 
-> **최종 수정일:** 2026-12-20
+> **최종 수정일:** 2026-12-29
 
 ## 강의 단원
 
@@ -12,7 +12,7 @@
 | [2주차 자동차 아키텍처 변화와 산업 변혁](Week02_Vehicle-Architecture-and-Industry-Transformation/) | 자율주행 레벨의 정의, 자율주행차 플랫폼과 산업 생태계, E/E 아키텍처, 대형버스용 자율주행 시스템 아키텍처와 네트워크 토폴로지, 차량 전장 기능과 하네스, IVN의 개념과 장점, X-by-wire 시스템(FBW, SBW, BBW), 실시간성과 전송 속도에 따른 IVN 분류, 한국자동차연구원(KATECH) | [강의 노트](Week02_Vehicle-Architecture-and-Industry-Transformation/Concepts_Lecture.ko.md) |
 | [3주차 CAN 버스 입문, 차량용 네트워크, 네트워크의 분류](Week03_Introduction-to-CAN-Bus/) | CAN 버스의 개요와 관련 표준, 비트 스터핑, 버스 신호 레벨과 종단 저항, CAN 2.0A와 2.0B 메시지 프레임, ID 기반 중재와 방송형 통신, 오류 검출, CAN 기반 바디 제어 시스템, 차량용 프로토콜 비교(LIN, FlexRay, MOST, KWP2000, OBD-II), WAN, MAN, LAN, 자율주행차의 물리적 구성 | [강의 노트](Week03_Introduction-to-CAN-Bus/Concepts_Lecture.ko.md) |
 | [4주차 데이터 통신의 용어와 인코딩, 전송 매체, 교환 방식](Week04_Data-Communication-Terms-Media-and-Switching/) | 데이터 통신의 주요 용어, 디지털 데이터와 아날로그 정보의 인코딩(ASK, FSK, PSK, NRZ, 바이페이즈 부호), 샘플링 정리와 PCM, FDM과 TDM, 유도 매체(꼬임쌍선, 동축 케이블, 광섬유)와 비유도 매체, 회선 교환과 패킷 교환, 프레임 릴레이와 ATM, 일본자동차연구소(JARI) | [강의 노트](Week04_Data-Communication-Terms-Media-and-Switching/Concepts_Lecture.ko.md) |
-| [5주차 프로토콜과 계층 구조](Week05_Protocols-and-Layered-Architecture/) | 네트워크 프로토콜, TCP/IP 계층과 데이터 전송, TCP 세그먼트와 IP 데이터그램의 헤더, 라우터의 역할, OSI 7계층 모델과 계층별 기능, OSI와 TCP/IP의 비교 | [강의 노트](Week05_Protocols-and-Layered-Architecture/Concepts_Lecture.ko.md) |
+| [5주차 프로토콜과 계층구조](Week05_Protocols-and-Layered-Architecture/) | 네트워크 프로토콜, TCP/IP 계층과 데이터 전송, TCP 세그먼트와 IP 데이터그램의 헤더, 라우터의 역할, OSI 7계층 모델과 계층별 기능, OSI와 TCP/IP의 비교 | [강의 노트](Week05_Protocols-and-Layered-Architecture/Concepts_Lecture.ko.md) |
 | [6주차 네트워크 토폴로지](Week06_Network-Topologies/) | 네트워크 연결 장비(리피터, 허브, 브리지, 스위치, 라우터, 게이트웨이), 버스, 트리, 링, 스타 토폴로지, 토폴로지와 전송 매체의 선택, 기저대역과 광대역 동축 케이블, 링 리피터와 타이밍 지터, 스타 LAN, 구조화된 케이블 시스템, 영국의 HORIBA MIRA | [강의 노트](Week06_Network-Topologies/Concepts_Lecture.ko.md) |
 | [7주차 LLC와 MAC, CSMA/CD, 브리지와 라우터, CRC](Week07_LLC-MAC-and-CSMA-CD/) | IEEE 802 참조 모델, LLC의 서비스와 주소 지정(LSAP, 그룹 주소), MAC의 제어 위치와 방식(라운드 로빈, 예약, 경합), ALOHA, CSMA, CSMA/CD, 브리지와 라우터, CRC, IEEE 802 표준 기술위원회 | [강의 노트](Week07_LLC-MAC-and-CSMA-CD/Concepts_Lecture.ko.md) |
 | [9주차 차량용 IVN 상세: LIN, FlexRay, 차량용 이더넷, CAN, CAN FD](Week09_In-Vehicle-Networks/) | 차량 전장 시스템과 도메인별 프로토콜 비교, LIN의 마스터/슬레이브 구조와 메시지 프레임, FlexRay의 프레임과 매체 접근 제어, 차량용 이더넷, CAN의 물리 계층, 프레임 형식, 중재, 오류 처리, CAN FD, 10BASE-T1S와 CAN XL | [강의 노트](Week09_In-Vehicle-Networks/Concepts_Lecture.ko.md) |
