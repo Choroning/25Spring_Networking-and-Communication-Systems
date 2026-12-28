@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Assignment-Explanation.md) | [한국어](Assignment-Explanation.ko.md)
 
-> **Last Updated:** 2026-12-17
+> **Last Updated:** 2026-12-29
 
 > **Learning Objectives:**
 > 1. Compare which property of the carrier ASK, FSK, and PSK change and the strengths and weaknesses of each method
