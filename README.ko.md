@@ -12,7 +12,7 @@
 
 - [레포지토리 소개](#about-this-repository)
 - [강의 정보](#course-information)
-- [사전 요구사항](#prerequisites)
+- [사전 요구 사항](#prerequisites)
 - [레포지토리 구조](#repository-structure)
 - [라이선스](#license)
 
@@ -43,10 +43,10 @@
 
 ### 과목 개요
 
-자율주행차의 차량 내부 유선 통신(CAN, LIN, FlexRay, 차량용 이더넷)과 C-ITS와 연계한 V2X 무선 통신(DSRC, WAVE, C-V2X, CALM)을 데이터 통신의 기초부터 배우는 전공선택 과목입니다. 교수자, 수업 일정, 평가, 수업 운영 규정, 진도는 [강의 정보 문서](Course-Information.ko.md)에 정리했습니다.
+자율 주행차의 차량 내부 유선 통신(CAN, LIN, FlexRay, 차량용 이더넷)과 C-ITS와 연계한 V2X 무선 통신(DSRC, WAVE, C-V2X, CALM)을 데이터 통신의 기초부터 배우는 전공선택 과목입니다. 교수자, 수업 일정, 평가, 수업 운영 규정, 진도는 [강의 정보 문서](Course-Information.ko.md)에 정리했습니다.
 
 <br><a name="prerequisites"></a>
-## ✅ 사전 요구사항
+## ✅ 사전 요구 사항
 
 - 지정된 선이수 과목은 없습니다.
 - 통신에 대한 기초 지식이 없어도 수강할 수 있도록 데이터 통신과 네트워크의 기초를 함께 다룹니다.
