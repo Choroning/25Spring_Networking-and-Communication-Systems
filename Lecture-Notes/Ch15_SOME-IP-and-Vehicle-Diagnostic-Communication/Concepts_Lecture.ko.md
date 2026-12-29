@@ -94,7 +94,7 @@ CAN FD의 64바이트는 9주차 3.20절에서 다루었다. **SOME/IP(Scalable 
 
 > **용어 정의:** **AUTOSAR(AUTomotive Open System ARchitecture)** 는 완성차 업체와 부품 업체가 함께 정하는 차량용 소프트웨어 플랫폼 표준이다. MCU 기반 ECU용 Classic Platform(CP), 고성능 컴퓨터용 Adaptive Platform(AP), 두 플랫폼이 함께 쓰는 프로토콜을 모은 Foundation(FO)으로 나뉜다. 여기의 AP는 2주차 1.9절의 AP(application processor)와 약어만 같다.
 
-> **[분산 시스템]** 원격 프로시저 호출(RPC, remote procedure call)은 다른 컴퓨터에 있는 함수를 자기 프로그램의 함수처럼 호출하는 방식이다. 호출하는 쪽은 함수의 식별자와 인자를 메시지로 직렬화하여 보내고, 호출받는 쪽은 함수를 실행한 결과를 응답 메시지로 돌려준다. SOME/IP의 메서드 호출이 이 방식이다.
+> **[분산시스템]** 원격 프로시저 호출(RPC, remote procedure call)은 다른 컴퓨터에 있는 함수를 자기 프로그램의 함수처럼 호출하는 방식이다. 호출하는 쪽은 함수의 식별자와 인자를 메시지로 직렬화하여 보내고, 호출받는 쪽은 함수를 실행한 결과를 응답 메시지로 돌려준다. SOME/IP의 메서드 호출이 이 방식이다.
 
 ### 1.3 서비스 통신과 진단 통신의 프로토콜 스택
 
